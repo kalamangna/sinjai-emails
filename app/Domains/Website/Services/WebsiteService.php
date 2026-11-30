@@ -189,11 +189,27 @@ class WebsiteService
         }
 
         // 3. Check connectivity
-        // Jika IP domain sama dengan IP server ini sendiri, website pasti aktif karena di-host di server yang sama.
+        // Jika IP domain sama dengan IP publik server ini, website pasti aktif karena di-host di server yang sama.
         // fsockopen ke IP publik server sendiri akan selalu ditolak (Connection refused) oleh firewall loopback.
-        $serverIp = gethostbyname(gethostname());
+        // gethostbyname(gethostname()) mengembalikan IP internal, sehingga IP publik diambil dari variabel env SERVER_IP
+        // atau dari file konfigurasi sebagai fallback.
+        $serverPublicIp = env('SERVER_PUBLIC_IP') ?: '';
+        if (empty($serverPublicIp)) {
+            // Fallback: ambil semua interface IP dari hostname dan cek apakah salah satunya adalah IP publik yang diketahui
+            $serverIps = gethostbynamel(gethostname()) ?: [];
+            // Tambahkan juga IP dari DNS record hostname server
+            $hostDns = @dns_get_record(gethostname(), DNS_A);
+            if (!empty($hostDns)) {
+                foreach ($hostDns as $rec) {
+                    if (!empty($rec['ip'])) $serverIps[] = $rec['ip'];
+                }
+            }
+            $serverPublicIp = implode(',', array_unique($serverIps));
+        }
+        $serverIpList = array_filter(array_map('trim', explode(',', $serverPublicIp)));
+
         $status = 'NONAKTIF';
-        if ($ip === $serverIp) {
+        if (!empty($ip) && in_array($ip, $serverIpList, true)) {
             $status = 'AKTIF';
         } else {
             $connection = @fsockopen($cleanDomain, 443, $errno, $errstr, 1.0);
