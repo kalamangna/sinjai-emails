@@ -1278,6 +1278,195 @@ class EmailService
             ->findAll();
     }
 
+    /**
+     * Mencocokkan sub-unit kerja (anak unit) di bawah $targetUnit berdasarkan jabatan dan jabatan_grup dari SIMPEG.
+     * Digunakan secara seragam untuk unit kerja definitif maupun unit kerja Plt.
+     */
+    private function resolveSubUnitKerja(array $targetUnit, string $rawJabatan, string $rawJabatanGrup = ''): array
+    {
+        $resolvedUnitId = $targetUnit['id'];
+        $resolvedUnitName = $targetUnit['nama_unit_kerja'];
+
+        $normalizeForMatching = function ($str) {
+            $s = mb_strtoupper((string)$str, 'UTF-8');
+            $s = preg_replace('/\b(KAB\.\s*SINJAI|KABUPATEN\s*SINJAI|KAB\s*SINJAI)\b/i', '', $s);
+            $s = preg_replace('/\b((UPTD\s+)?(SD\s*NEG\.?\s*NO\.?|SD\s*NEGERI\s*NO\.?|SD\s*NEGERI|SD\s*NEG\.?|SDN\s*NO\.?|SDN))\b/i', 'SDN ', $s);
+            $s = preg_replace('/\b((UPTD\s+)?(SMP\s*NEGERI|SMPN))\b/i', 'SMPN ', $s);
+            $s = preg_replace('/\b((UPTD\s+)?(SMA\s*NEGERI|SMAN))\b/i', 'SMAN ', $s);
+            $s = preg_replace('/\b((UPTD\s+)?(TK\s*NEGERI|TK\s*PERTIWI|TK\s*PGRI|TK\s*DHARMA\s*WANITA|TK\s*AISYIYAH|TKN|TK\s*NEG\.?))\b/i', 'TKN ', $s);
+            $s = preg_replace('/\b(UPTD\s*PUSKESMAS|PUSKESMAS)\b/i', 'PUSKESMAS ', $s);
+            $s = preg_replace('/\b(UPTD\s*RSUD|RSUD)\b/i', 'RSUD ', $s);
+            $s = preg_replace('/\b(UPTD\s*LABKESDA|LABORATORIUM\s*KESEHATAN\s*DAERAH|LABKESDA)\b/i', 'LABKESDA ', $s);
+            $s = preg_replace('/\b(UPTD\s*IFK|INSTALASI\s*FARMASI\s*KABUPATEN|INSTALASI\s*FARMASI|IFK|GFK)\b/i', 'IFK ', $s);
+            $s = preg_replace('/\b(KANTOR\s*KELURAHAN|KELURAHAN|LURAH)\b/i', 'KELURAHAN ', $s);
+            $s = preg_replace('/\b(BAGIAN)\b/i', 'BAGIAN ', $s);
+            $s = preg_replace('/\b(KEC\.|KECAMATAN|KEC)\b/i', '', $s);
+            $s = preg_replace('/\bTK\.?\s*(?=[IVXLCDM\d])/i', 'TINGKAT ', $s);
+            $s = str_replace(['/', '-', '.', ',', 'NO.'], ' ', $s);
+
+            $spellingFix = [
+                'SANGIASERRI'    => 'SANGIASSERI',
+                'SAOTENGAH'      => 'SATENGAH',
+                '253 TARANGKEKE' => '235 TARANGKEKE',
+                'PAOLOTONGE'     => 'PALOTTONGNGENG',
+                'PAALOTONNGE'    => 'PALOTTONGNGENG',
+                'MACCONGGI'      => 'MACCONGI',
+                'CONGOE'         => 'CONGKOE',
+                'BATULEPPA'      => 'BATU LAPPA',
+                'PUSSANTI'       => 'PUSANTI',
+                '277 BALANG'     => '227 BALANG',
+                'BULUPACCING'    => 'BULUPANCING',
+            ];
+            foreach ($spellingFix as $wrong => $correct) {
+                $s = str_ireplace($wrong, $correct, $s);
+            }
+
+            $romanMap = [
+                '/\bXII\b/' => '12', '/\bXI\b/' => '11', '/\bX\b/' => '10',
+                '/\bIX\b/'  => '9',  '/\bVIII\b/' => '8', '/\bVII\b/' => '7',
+                '/\bVI\b/'  => '6',  '/\bV\b/' => '5',   '/\bIV\b/' => '4',
+                '/\bIII\b/' => '3',  '/\bII\b/' => '2',  '/\bI\b/' => '1',
+            ];
+            $s = preg_replace(array_keys($romanMap), array_values($romanMap), $s);
+            $s = preg_replace('/\s+/', ' ', $s);
+            return trim($s);
+        };
+
+        $normSearch = $normalizeForMatching($rawJabatan . ' ' . $rawJabatanGrup);
+        $normGrup = $normalizeForMatching($rawJabatanGrup);
+        $cleanGrupStripped = trim(preg_replace('/^(SDN|SMPN|SMAN|TKN|PUSKESMAS|RSUD|LABKESDA|IFK|KELURAHAN|BAGIAN)\s+/i', '', $normGrup));
+
+        $childUnits = $this->unitKerjaModel->where('parent_id', $targetUnit['id'])->findAll();
+        if (empty($childUnits) || empty($normSearch)) {
+            return ['id' => $resolvedUnitId, 'nama_unit_kerja' => $resolvedUnitName];
+        }
+
+        foreach ($childUnits as $child) {
+            $childName = strtoupper($child['nama_unit_kerja']);
+            $normChild = $normalizeForMatching($childName);
+
+            $searchIsTk = (strpos($normSearch, 'TKN') !== false || preg_match('/\bTK\s+(?!TINGKAT)/i', $normSearch));
+            $searchIsSmp = (strpos($normSearch, 'SMPN') !== false || strpos($normSearch, 'SMP ') !== false);
+            $searchIsSd = (strpos($normSearch, 'SDN') !== false || strpos($normSearch, 'SD ') !== false);
+
+            $childIsTk = (strpos($normChild, 'TKN') !== false || strpos($childName, 'TK ') !== false);
+            $childIsSmp = (strpos($normChild, 'SMPN') !== false || strpos($childName, 'SMP') !== false);
+            $childIsSd = (strpos($normChild, 'SDN') !== false || strpos($childName, 'SD') !== false);
+
+            if ($searchIsTk && !$childIsTk) continue;
+            if ($searchIsSmp && !$childIsSmp) continue;
+            if ($searchIsSd && !$childIsSd) continue;
+
+            $cleanChildStripped = trim(preg_replace('/^(SDN|SMPN|SMAN|TKN|PUSKESMAS|RSUD|LABKESDA|IFK|KELURAHAN|BAGIAN)\s+/i', '', $normChild));
+
+            if (stripos($normSearch, $normChild) !== false
+                || (!empty($cleanChildStripped) && preg_match('/\b' . preg_quote($cleanChildStripped, '/') . '\b/i', $normSearch))
+                || (!empty($cleanChildStripped) && strlen($cleanChildStripped) >= 5 && stripos($normSearch, $cleanChildStripped) !== false)) {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+
+            if ($searchIsSd && $childIsSd) {
+                if (preg_match('/\bSDN\s*(?:NO\s*)?(\d+)\b/i', $normSearch, $mSearch)
+                    && preg_match('/\bSDN\s*(?:NO\s*)?(\d+)\b/i', $normChild, $mChild)) {
+                    if ((int)$mSearch[1] === (int)$mChild[1]) {
+                        return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+                    }
+                }
+            }
+
+            if (!empty($normGrup) && strlen($normGrup) >= 5 && stripos($normChild, $normGrup) !== false) {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+            if (!empty($cleanGrupStripped) && strlen($cleanGrupStripped) >= 4 && stripos($cleanChildStripped, $cleanGrupStripped) !== false) {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+
+            if ((int)$targetUnit['id'] === 600) {
+                $setdaBagianMap = [
+                    'PROTOKOL'     => '/\b(PROTOKOL|KOMUNIKASI PIMPINAN|DOKUMENTASI PIMPINAN|PRANATA HUMAS|HUMAS)\b/i',
+                    'PENGADAAN'    => '/\b(PENGADAAN|BARANG\s*(?:DAN\s*)?JASA|BARANG\/JASA|PBJ|LPSE)\b/i',
+                    'UMUM'         => '/\b(RUMAH TANGGA|PERLENGKAPAN|TU PIMPINAN|TATA USAHA PIMPINAN|TATA USAHA DAN KEPEGAWAIAN|KEPEGAWAIAN SETDA|BAGIAN UMUM)\b/i',
+                    'ORGANISASI'   => '/\b(ORGANISASI|KELEMBAGAAN|TATA LAKSANA|REFORMASI BIROKRASI|ANJAB)\b/i',
+                    'KESRA'        => '/\b(KESRA|KEMASYARAKATAN|KESEJAHTERAAN|BINA MENTAL|SPIRITUAL|SOSIAL KEMASYARAKATAN)\b/i',
+                    'PEREKONOMIAN' => '/\b(PEREKONOMIAN|BUMD|BLUD|BADAN USAHA MILIK DAERAH|BADAN LAYANAN UMUM|SDA|SUMBER DAYA ALAM)\b/i',
+                    'PEMERINTAHAN' => '/\b(PEMERINTAHAN|KEWILAYAHAN|OTONOMI DAERAH)\b/i',
+                    'PEMBANGUNAN'  => '/\b(PEMBANGUNAN|PENYUSUNAN PROGRAM|PENYUSUN PROGRAM|PENGENDALIAN PROGRAM|EVALUASI PROGRAM|EVALUASI DAN PELAPORAN)\b/i',
+                    'HUKUM'        => '/\b(HUKUM|PERUNDANG-UNDANGAN|BANTUAN HUKUM|DOKUMENTASI HUKUM|PENYULUH HUKUM|ANALIS HUKUM)\b/i',
+                    'PERENCANAAN'  => '/\b(PERENCANAAN|KEUANGAN|PERBENDAHARAAN|AKUNTANSI|PERENCANA)\b/i',
+                ];
+                foreach ($setdaBagianMap as $bagianKey => $pattern) {
+                    if (strpos($childName, $bagianKey) !== false && preg_match($pattern, $normSearch)) {
+                        return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+                    }
+                }
+            }
+
+            if ($searchIsSmp && $childIsSmp) {
+                $smpDistrictMap = [
+                    'TELLULIMPOE'    => ['1' => 'UPTD SMP NEGERI 10 SINJAI', '2' => 'UPTD SMP NEGERI 19 SINJAI', '3' => 'UPTD SMP NEGERI 20 SINJAI', '4' => 'UPTD SMP NEGERI 33 SINJAI'],
+                    'BULUPODDO'      => ['1' => 'UPTD SMP NEGERI 9 SINJAI', '2' => 'UPTD SMP NEGERI 13 SINJAI', '3' => 'UPTD SMP NEGERI 21 SINJAI', '4' => 'UPTD SMP NEGERI 36 SINJAI'],
+                    'PULAU SEMBILAN' => ['1' => 'UPTD SMP NEGERI 14 SINJAI'],
+                    'SINJAI BARAT'   => ['1' => 'UPTD SMP NEGERI 8 SINJAI', '2' => 'UPTD SMP NEGERI 12 SINJAI', '3' => 'UPTD SMP NEGERI 17 SINJAI', '4' => 'UPTD SMP NEGERI 26 SINJAI'],
+                    'SINJAI BORONG'  => ['1' => 'UPTD SMP NEGERI 11 SINJAI', '2' => 'UPTD SMP NEGERI 18 SINJAI', '3' => 'UPTD SMP NEGERI 23 SINJAI'],
+                    'SINJAI SELATAN' => ['1' => 'UPTD SMP NEGERI 3 SINJAI', '2' => 'UPTD SMP NEGERI 7 SINJAI', '3' => 'UPTD SMP NEGERI 15 SINJAI', '4' => 'UPTD SMP NEGERI 22 SINJAI', '5' => 'UPTD SMP NEGERI 24 SINJAI', '6' => 'UPTD SMP NEGERI 29 SINJAI', '7' => 'UPTD SMP NEGERI 30 SINJAI'],
+                    'SINJAI TENGAH'  => ['1' => 'UPTD SMP NEGERI 5 SINJAI', '2' => 'UPTD SMP NEGERI 16 SINJAI', '3' => 'UPTD SMP NEGERI 34 SINJAI'],
+                    'SINJAI TIMUR'   => ['1' => 'UPTD SMP NEGERI 4 SINJAI', '2' => 'UPTD SMP NEGERI 6 SINJAI', '3' => 'UPTD SMP NEGERI 27 SINJAI', '4' => 'UPTD SMP NEGERI 32 SINJAI'],
+                    'SINJAI UTARA'   => ['1' => 'UPTD SMP NEGERI 1 SINJAI', '2' => 'UPTD SMP NEGERI 2 SINJAI', '3' => 'UPTD SMP NEGERI 3 SINJAI'],
+                ];
+                foreach ($smpDistrictMap as $kecKeyword => $numMap) {
+                    if (strpos($normSearch, $kecKeyword) !== false) {
+                        foreach ($numMap as $num => $targetName) {
+                            if (preg_match('/\b(SMPN|SMP)\s*' . $num . '\b/i', $normSearch) && $childName === $targetName) {
+                                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+                            }
+                        }
+                    }
+                }
+
+                $satapMap = [
+                    'KARANGKO'      => 'UPTD SMP NEGERI 28 SINJAI',
+                    'KANRUNG'       => 'UPTD SMP NEGERI 28 SINJAI',
+                    'SINJAI TENGAH' => 'UPTD SMP NEGERI 28 SINJAI',
+                    'PATTONGKO'     => 'UPTD SMP NEGERI 33 SINJAI',
+                    'BURUNG LOE'    => 'UPTD SMP NEGERI 38 SINJAI',
+                    'BURUNG LOE I'  => 'UPTD SMP NEGERI 38 SINJAI',
+                    'BURUNGLOE'     => 'UPTD SMP NEGERI 38 SINJAI',
+                    'KANALO'        => 'UPTD SMP NEGERI 35 SINJAI',
+                    'KANALO I'      => 'UPTD SMP NEGERI 35 SINJAI',
+                    'KANALO II'     => 'UPTD SMP NEGERI 35 SINJAI',
+                    'BALAPPANGI'    => 'UPTD SMP NEGERI 36 SINJAI',
+                    'PALANGKA'      => 'UPTD SMP NEGERI 37 SINJAI',
+                    'BIKERU'        => 'UPTD SMP NEGERI 37 SINJAI',
+                    'BARAMBANG'     => 'UPTD SMP NEGERI 39 SINJAI',
+                    'TASOSSO'       => 'UPTD SMP NEGERI 39 SINJAI',
+                    'TASSOSO'       => 'UPTD SMP NEGERI 39 SINJAI',
+                    'TERASA'        => 'UPTD SMP NEGERI 40 SINJAI',
+                    'PUNCAK'        => 'UPTD SMP NEGERI 40 SINJAI',
+                ];
+                foreach ($satapMap as $keyword => $targetName) {
+                    if (strpos($normSearch, $keyword) !== false && $childName === $targetName) {
+                        return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+                    }
+                }
+            }
+
+            if ($searchIsTk && $childIsTk && strpos($normSearch, 'MANGARABOMBANG') !== false && $childName === 'TK NEGERI V SINJAI TIMUR') {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+
+            if (strpos($childName, 'PRATAMA') !== false && (strpos($normSearch, 'BULUPANCING') !== false || strpos($normSearch, 'BULUPACCING') !== false || strpos($normSearch, 'PRATAMA') !== false || strpos($normSearch, 'KELAS D') !== false)) {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+
+            if ((strpos($childName, 'LABKESDA') !== false || strpos($childName, 'LABORATORIUM') !== false)
+                && (strpos($normSearch, 'LABORATORIUM') !== false || strpos($normSearch, 'LABKESDA') !== false)) {
+                return ['id' => $child['id'], 'nama_unit_kerja' => $child['nama_unit_kerja']];
+            }
+        }
+
+        return ['id' => $resolvedUnitId, 'nama_unit_kerja' => $resolvedUnitName];
+    }
+
     public function syncPegawaiFromApi(string $nip, ?string $fallbackEmail = null): array
     {
         $builder = $this->emailModel
@@ -1341,8 +1530,21 @@ class EmailService
             }
         }
 
+        $preferredApiUnitId = null;
+        if ($currentUnitId > 0) {
+            $uLocal = $this->unitKerjaModel->find($currentUnitId);
+            if (!empty($uLocal['api_unit_id'])) {
+                $preferredApiUnitId = (string)$uLocal['api_unit_id'];
+            } elseif (!empty($uLocal['parent_id'])) {
+                $uParent = $this->unitKerjaModel->find($uLocal['parent_id']);
+                if (!empty($uParent['api_unit_id'])) {
+                    $preferredApiUnitId = (string)$uParent['api_unit_id'];
+                }
+            }
+        }
+
         $pegawaiApi = new \App\Shared\Libraries\PegawaiApi();
-        $result     = $pegawaiApi->getPegawaiData($nip);
+        $result     = $pegawaiApi->getPegawaiData($nip, $preferredApiUnitId);
 
         if (!$result['success']) {
             $isRateLimit = ($result['code'] ?? 0) === 429 
@@ -1434,10 +1636,15 @@ class EmailService
 
         // 2. Sync Unit Kerja jika terjadi mutasi / pindah tugas di SIMPEG
         // Dilewati untuk PNS di Satuan Pendidikan Dinas Pendidikan karena data mutasi sekolah di SIMPEG belum terbarui
+        // Dilewati juga jika API hanya mengembalikan data Plt tanpa jabatan definitif sementara DB lokal sudah punya data definitif
+        $preserveLocalDefinitif = !empty($source['_plt_only_no_definitif'])
+            && !empty($currentEmail['jabatan'])
+            && !empty($currentEmail['unit_kerja_id']);
+
         $rawJabatan = $source['jabatan_nama'] ?? $source['jabatan'] ?? ($currentEmail['jabatan'] ?? null);
         $resolvedUnitName = $currentEmail['nama_unit_kerja'] ?? '';
 
-        if (!$isDisdikSatuanPendidikan && !empty($source['unit_id'])) {
+        if (!$isDisdikSatuanPendidikan && !$preserveLocalDefinitif && !empty($source['unit_id'])) {
             $targetUnit = $this->unitKerjaModel->where('api_unit_id', $source['unit_id'])->first();
             if ($targetUnit) {
                 $resolvedUnitId = $targetUnit['id'];
@@ -1454,286 +1661,11 @@ class EmailService
                     $isTopSetdaLeader = true;
                 }
 
-                // Cek apakah jabatan atau jabatan_grup dari API menyebutkan sub-unit khusus (misal Sekolah, Puskesmas, Kelurahan, Bagian) di bawah targetUnit
                 $rawJabatanGrup = $source['jabatan_grup'] ?? '';
-                $normalizeForMatching = function($str) {
-                    $s = mb_strtoupper((string)$str, 'UTF-8');
-                    $s = preg_replace('/\b(KAB\.\s*SINJAI|KABUPATEN\s*SINJAI|KAB\s*SINJAI)\b/i', '', $s);
-                    $s = preg_replace('/\b((UPTD\s+)?(SD\s*NEG\.?\s*NO\.?|SD\s*NEGERI\s*NO\.?|SD\s*NEGERI|SD\s*NEG\.?|SDN\s*NO\.?|SDN))\b/i', 'SDN ', $s);
-                    $s = preg_replace('/\b((UPTD\s+)?(SMP\s*NEGERI|SMPN))\b/i', 'SMPN ', $s);
-                    $s = preg_replace('/\b((UPTD\s+)?(SMA\s*NEGERI|SMAN))\b/i', 'SMAN ', $s);
-                    $s = preg_replace('/\b((UPTD\s+)?(TK\s*NEGERI|TK\s*PERTIWI|TK\s*PGRI|TK\s*DHARMA\s*WANITA|TK\s*AISYIYAH|TKN|TK\s*NEG\.?))\b/i', 'TKN ', $s);
-                    $s = preg_replace('/\b(UPTD\s*PUSKESMAS|PUSKESMAS)\b/i', 'PUSKESMAS ', $s);
-                    $s = preg_replace('/\b(UPTD\s*RSUD|RSUD)\b/i', 'RSUD ', $s);
-                    $s = preg_replace('/\b(UPTD\s*LABKESDA|LABORATORIUM\s*KESEHATAN\s*DAERAH|LABKESDA)\b/i', 'LABKESDA ', $s);
-                    $s = preg_replace('/\b(UPTD\s*IFK|INSTALASI\s*FARMASI\s*KABUPATEN|INSTALASI\s*FARMASI|IFK|GFK)\b/i', 'IFK ', $s);
-                    $s = preg_replace('/\b(KANTOR\s*KELURAHAN|KELURAHAN|LURAH)\b/i', 'KELURAHAN ', $s);
-                    $s = preg_replace('/\b(BAGIAN)\b/i', 'BAGIAN ', $s);
-                    $s = preg_replace('/\b(KEC\.|KECAMATAN|KEC)\b/i', '', $s);
-                    // Disambiguasi "Tk." / "Tk" (Tingkat/Level pangkat, misal "Guru Dewasa Tk. I", "Guru Muda tk I") agar tidak
-                    // terbaca sebagai "TK" (Taman Kanak-kanak) setelah str_replace('.')
-                    $s = preg_replace('/\bTK\.?\s*(?=[IVXLCDM\d])/i', 'TINGKAT ', $s);
-                    $s = str_replace(['/', '-', '.', ',', 'NO.'], ' ', $s);
-                    // Perbaikan ejaan nama tempat yang terkadang berbeda di SIMPEG vs data resmi
-                    $spellingFix = [
-                        'SANGIASERRI'   => 'SANGIASSERI',   // TK Pertiwi III Sangiaserri Sinjai Selatan
-                        'SAOTENGAH'     => 'SATENGAH',      // SDN No. 10 Saotengah (DB: SATENGAH)
-                        '253 TARANGKEKE'=> '235 TARANGKEKE',
-                        'PAOLOTONGE'    => 'PALOTTONGNGENG',
-                        'PAALOTONNGE'   => 'PALOTTONGNGENG',
-                        'MACCONGGI'     => 'MACCONGI',
-                        'CONGOE'        => 'CONGKOE',
-                        'BATULEPPA'     => 'BATU LAPPA',
-                        'PUSSANTI'      => 'PUSANTI',
-                        '277 BALANG'    => '227 BALANG',
-                        'BULUPACCING'   => 'BULUPANCING',
-                    ];
-                    foreach ($spellingFix as $wrong => $correct) {
-                        $s = str_ireplace($wrong, $correct, $s);
-                    }
-                    // Konversi angka romawi baku ke arab untuk konsistensi penomoran sekolah (misal: TK I -> TK 1, TK XII -> TK 12)
-                    $romanMap = [
-                        '/\bXII\b/' => '12', '/\bXI\b/' => '11', '/\bX\b/' => '10',
-                        '/\bIX\b/' => '9', '/\bVIII\b/' => '8', '/\bVII\b/' => '7',
-                        '/\bVI\b/' => '6', '/\bV\b/' => '5', '/\bIV\b/' => '4',
-                        '/\bIII\b/' => '3', '/\bII\b/' => '2', '/\bI\b/' => '1'
-                    ];
-                    $s = preg_replace(array_keys($romanMap), array_values($romanMap), $s);
-                    $s = preg_replace('/\s+/', ' ', $s);
-                    return trim($s);
-                };
-
-                $normSearch = $normalizeForMatching(($rawJabatan ?? '') . ' ' . $rawJabatanGrup);
-                $normGrup = $normalizeForMatching($rawJabatanGrup ?? '');
-                $cleanGrupStripped = trim(preg_replace('/^(SDN|SMPN|SMAN|TKN|PUSKESMAS|RSUD|LABKESDA|IFK|KELURAHAN|BAGIAN)\s+/i', '', $normGrup));
-
-                $childUnits = !$isTopSetdaLeader ? $this->unitKerjaModel->where('parent_id', $targetUnit['id'])->findAll() : [];
-                if (!empty($childUnits) && !empty($normSearch)) {
-                    foreach ($childUnits as $child) {
-                        $childName = strtoupper($child['nama_unit_kerja']);
-                        $normChild = $normalizeForMatching($childName);
-
-                        // Cegah cross-type mismatch (TK mencocokkan SMP/SD, SMP mencocokkan SD/TK, dsb)
-                        $searchIsTk = (strpos($normSearch, 'TKN') !== false || preg_match('/\bTK\s+(?!TINGKAT)/i', $normSearch));
-                        $searchIsSmp = (strpos($normSearch, 'SMPN') !== false || strpos($normSearch, 'SMP ') !== false);
-                        $searchIsSd = (strpos($normSearch, 'SDN') !== false || strpos($normSearch, 'SD ') !== false);
-
-                        $childIsTk = (strpos($normChild, 'TKN') !== false || strpos($childName, 'TK ') !== false);
-                        $childIsSmp = (strpos($normChild, 'SMPN') !== false || strpos($childName, 'SMP') !== false);
-                        $childIsSd = (strpos($normChild, 'SDN') !== false || strpos($childName, 'SD') !== false);
-
-                        if ($searchIsTk && !$childIsTk) continue;
-                        if ($searchIsSmp && !$childIsSmp) continue;
-                        if ($searchIsSd && !$childIsSd) continue;
-
-                        $cleanChildStripped = trim(preg_replace('/^(SDN|SMPN|SMAN|TKN|PUSKESMAS|RSUD|LABKESDA|IFK|KELURAHAN|BAGIAN)\s+/i', '', $normChild));
-
-                        if (stripos($normSearch, $normChild) !== false 
-                            || (!empty($cleanChildStripped) && preg_match('/\b' . preg_quote($cleanChildStripped, '/') . '\b/i', $normSearch))
-                            || (!empty($cleanChildStripped) && strlen($cleanChildStripped) >= 5 && stripos($normSearch, $cleanChildStripped) !== false)) {
-                            $resolvedUnitId = $child['id'];
-                            $resolvedUnitName = $child['nama_unit_kerja'];
-                            break;
-                        }
-
-                        // SD number-based matching: cocokkan nomor SD dari SIMPEG ke format DB
-                        if ($searchIsSd && $childIsSd) {
-                            if (preg_match('/\bSDN\s*(?:NO\s*)?(\d+)\b/i', $normSearch, $mSearch)
-                                && preg_match('/\bSDN\s*(?:NO\s*)?(\d+)\b/i', $normChild, $mChild)) {
-                                if ((int)$mSearch[1] === (int)$mChild[1]) {
-                                    $resolvedUnitId = $child['id'];
-                                    $resolvedUnitName = $child['nama_unit_kerja'];
-                                    break;
-                                }
-                            }
-                        }
-
-                        // Reverse matching jika di database memuat nama kecamatan (misal: 'TK NEGERI BALLE SINJAI UTARA' sementara di SIMPEG hanya 'TK NEGERI BALLE')
-                        if (!empty($normGrup) && strlen($normGrup) >= 5 && stripos($normChild, $normGrup) !== false) {
-                            $resolvedUnitId = $child['id'];
-                            $resolvedUnitName = $child['nama_unit_kerja'];
-                            break;
-                        }
-                        if (!empty($cleanGrupStripped) && strlen($cleanGrupStripped) >= 4 && stripos($cleanChildStripped, $cleanGrupStripped) !== false) {
-                            $resolvedUnitId = $child['id'];
-                            $resolvedUnitName = $child['nama_unit_kerja'];
-                            break;
-                        }
-
-                        // Mapping komprehensif Subbagian dan Jabatan Fungsional ke 10 Bagian Setda
-                        if ((int)$targetUnit['id'] === 600) {
-                            if (strpos($childName, 'PROTOKOL') !== false && preg_match('/\b(PROTOKOL|KOMUNIKASI PIMPINAN|DOKUMENTASI PIMPINAN|PRANATA HUMAS|HUMAS)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'PENGADAAN') !== false && preg_match('/\b(PENGADAAN|BARANG\s*(?:DAN\s*)?JASA|BARANG\/JASA|PBJ|LPSE)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'UMUM') !== false && preg_match('/\b(RUMAH TANGGA|PERLENGKAPAN|TU PIMPINAN|TATA USAHA PIMPINAN|TATA USAHA DAN KEPEGAWAIAN|KEPEGAWAIAN SETDA|BAGIAN UMUM)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'ORGANISASI') !== false && preg_match('/\b(ORGANISASI|KELEMBAGAAN|TATA LAKSANA|REFORMASI BIROKRASI|ANJAB)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'KESRA') !== false && preg_match('/\b(KESRA|KEMASYARAKATAN|KESEJAHTERAAN|BINA MENTAL|SPIRITUAL|SOSIAL KEMASYARAKATAN)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'PEREKONOMIAN') !== false && preg_match('/\b(PEREKONOMIAN|BUMD|BLUD|BADAN USAHA MILIK DAERAH|BADAN LAYANAN UMUM|SDA|SUMBER DAYA ALAM)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'PEMERINTAHAN') !== false && preg_match('/\b(PEMERINTAHAN|KEWILAYAHAN|OTONOMI DAERAH)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'PEMBANGUNAN') !== false && preg_match('/\b(PEMBANGUNAN|PENYUSUNAN PROGRAM|PENYUSUN PROGRAM|PENGENDALIAN PROGRAM|EVALUASI PROGRAM|EVALUASI DAN PELAPORAN)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'HUKUM') !== false && preg_match('/\b(HUKUM|PERUNDANG-UNDANGAN|BANTUAN HUKUM|DOKUMENTASI HUKUM|PENYULUH HUKUM|ANALIS HUKUM)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                            if (strpos($childName, 'PERENCANAAN') !== false && preg_match('/\b(PERENCANAAN|KEUANGAN|PERBENDAHARAAN|AKUNTANSI|PERENCANA)\b/i', $normSearch)) {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                        }
-
-                        // Mapping alias penomoran SMP per-kecamatan format lama SIMPEG
-                        if ($searchIsSmp && $childIsSmp) {
-                            // Tabel: [keyword_kecamatan => [nomor_kecamatan => nama_UPTD_kabupaten]]
-                            $smpDistrictMap = [
-                                'TELLULIMPOE'    => [
-                                    '1' => 'UPTD SMP NEGERI 10 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 19 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 20 SINJAI',
-                                    '4' => 'UPTD SMP NEGERI 33 SINJAI',
-                                ],
-                                'BULUPODDO'      => [
-                                    '1' => 'UPTD SMP NEGERI 9 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 13 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 21 SINJAI',
-                                    '4' => 'UPTD SMP NEGERI 36 SINJAI',
-                                ],
-                                'PULAU SEMBILAN' => [
-                                    '1' => 'UPTD SMP NEGERI 14 SINJAI',
-                                ],
-                                'SINJAI BARAT'   => [
-                                    '1' => 'UPTD SMP NEGERI 8 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 12 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 17 SINJAI',
-                                    '4' => 'UPTD SMP NEGERI 26 SINJAI',
-                                ],
-                                'SINJAI BORONG'  => [
-                                    '1' => 'UPTD SMP NEGERI 11 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 18 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 23 SINJAI',
-                                ],
-                                'SINJAI SELATAN' => [
-                                    '1' => 'UPTD SMP NEGERI 3 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 7 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 15 SINJAI',
-                                    '4' => 'UPTD SMP NEGERI 22 SINJAI',
-                                    '5' => 'UPTD SMP NEGERI 24 SINJAI',
-                                    '6' => 'UPTD SMP NEGERI 29 SINJAI',
-                                    '7' => 'UPTD SMP NEGERI 30 SINJAI',
-                                ],
-                                'SINJAI TENGAH'  => [
-                                    '1' => 'UPTD SMP NEGERI 5 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 16 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 34 SINJAI',
-                                ],
-                                'SINJAI TIMUR'   => [
-                                    '1' => 'UPTD SMP NEGERI 4 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 6 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 27 SINJAI',
-                                    '4' => 'UPTD SMP NEGERI 32 SINJAI',
-                                ],
-                                'SINJAI UTARA'   => [
-                                    '1' => 'UPTD SMP NEGERI 1 SINJAI',
-                                    '2' => 'UPTD SMP NEGERI 2 SINJAI',
-                                    '3' => 'UPTD SMP NEGERI 3 SINJAI',
-                                ],
-                            ];
-                            foreach ($smpDistrictMap as $kecKeyword => $numMap) {
-                                if (strpos($normSearch, $kecKeyword) !== false) {
-                                    foreach ($numMap as $num => $targetName) {
-                                        if (preg_match('/\b(SMPN|SMP)\s*' . $num . '\b/i', $normSearch) && $childName === $targetName) {
-                                            $resolvedUnitId = $child['id'];
-                                            $resolvedUnitName = $child['nama_unit_kerja'];
-                                            break 3;
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Mapping SMP Satap (Satu Atap) ke UPTD SMP Negeri Sinjai
-                            $satapMap = [
-                                'KARANGKO'      => 'UPTD SMP NEGERI 28 SINJAI',
-                                'KANRUNG'       => 'UPTD SMP NEGERI 28 SINJAI',
-                                'SINJAI TENGAH' => 'UPTD SMP NEGERI 28 SINJAI',
-                                'PATTONGKO'     => 'UPTD SMP NEGERI 33 SINJAI',
-                                'BURUNG LOE'    => 'UPTD SMP NEGERI 38 SINJAI',
-                                'BURUNG LOE I'  => 'UPTD SMP NEGERI 38 SINJAI',
-                                'BURUNGLOE'     => 'UPTD SMP NEGERI 38 SINJAI',
-                                'KANALO'        => 'UPTD SMP NEGERI 35 SINJAI',
-                                'KANALO I'      => 'UPTD SMP NEGERI 35 SINJAI',
-                                'KANALO II'     => 'UPTD SMP NEGERI 35 SINJAI',
-                                'BALAPPANGI'    => 'UPTD SMP NEGERI 36 SINJAI',
-                                'PALANGKA'      => 'UPTD SMP NEGERI 37 SINJAI',
-                                'BIKERU'        => 'UPTD SMP NEGERI 37 SINJAI',
-                                'BARAMBANG'     => 'UPTD SMP NEGERI 39 SINJAI',
-                                'TASOSSO'       => 'UPTD SMP NEGERI 39 SINJAI',
-                                'TASSOSO'       => 'UPTD SMP NEGERI 39 SINJAI',
-                                'TERASA'        => 'UPTD SMP NEGERI 40 SINJAI',
-                                'PUNCAK'        => 'UPTD SMP NEGERI 40 SINJAI',
-                            ];
-                            foreach ($satapMap as $keyword => $targetName) {
-                                if (strpos($normSearch, $keyword) !== false && $childName === $targetName) {
-                                    $resolvedUnitId = $child['id'];
-                                    $resolvedUnitName = $child['nama_unit_kerja'];
-                                    break 2;
-                                }
-                            }
-                        }
-
-                        // Mapping khusus TK Negeri
-                        if ($searchIsTk && $childIsTk) {
-                            if (strpos($normSearch, 'MANGARABOMBANG') !== false && $childName === 'TK NEGERI V SINJAI TIMUR') {
-                                $resolvedUnitId = $child['id'];
-                                $resolvedUnitName = $child['nama_unit_kerja'];
-                                break;
-                            }
-                        }
-                        // Mapping khusus RSUD Pratama Bulupancing di bawah Dinas Kesehatan
-                        if (strpos($childName, 'PRATAMA') !== false && (strpos($normSearch, 'BULUPANCING') !== false || strpos($normSearch, 'BULUPACCING') !== false || strpos($normSearch, 'PRATAMA') !== false || strpos($normSearch, 'KELAS D') !== false)) {
-                            $resolvedUnitId = $child['id'];
-                            $resolvedUnitName = $child['nama_unit_kerja'];
-                            break;
-                        }
-                        // Mapping khusus UPTD Labkesda di bawah Dinas Kesehatan
-                        if ((strpos($childName, 'LABKESDA') !== false || strpos($childName, 'LABORATORIUM') !== false) && 
-                            (strpos($normSearch, 'LABORATORIUM') !== false || strpos($normSearch, 'LABKESDA') !== false)) {
-                            $resolvedUnitId = $child['id'];
-                            $resolvedUnitName = $child['nama_unit_kerja'];
-                            break;
-                        }
-                    }
+                if (!$isTopSetdaLeader) {
+                    $resolvedSub = $this->resolveSubUnitKerja($targetUnit, (string)($rawJabatan ?? ''), (string)$rawJabatanGrup);
+                    $resolvedUnitId = $resolvedSub['id'];
+                    $resolvedUnitName = $resolvedSub['nama_unit_kerja'];
                 }
 
                 // Cek apakah jabatan atau jabatan_grup merupakan divisi internal OPD (Sub Bagian, Bidang, Seksi, Sekretariat)
@@ -1755,7 +1687,7 @@ class EmailService
         }
 
         // 3. Sync Jabatan & Normalisasi Berdasarkan Unit yang Sudah Ter-resolve
-        if ($rawJabatan) {
+        if (!$preserveLocalDefinitif && $rawJabatan) {
             $cleanJab = $this->normalizeJabatanName($rawJabatan, $resolvedUnitName, $isPimpinan);
             if ($cleanJab) {
                 $updateData['jabatan'] = $cleanJab;
@@ -1795,25 +1727,9 @@ class EmailService
                     // Hanya cari sub-unit anak jika jabatan Plt BUKAN divisi internal OPD/Kecamatan (misal bukan Sub Bagian, Bidang, Seksi, Sekretariat)
                     $isOpdInternalPlt = preg_match('/\b(SUB\s*BAGIAN|BIDANG|SEKSI|SEKRETARIAT|KASUBAG|KABID|KASI|SEKRETARIS|BENDAHARA)\b/i', $source['jabatan_plt']);
                     if ($targetPltUnit && !$isOpdInternalPlt) {
-                        $pltChildren = $this->unitKerjaModel->where('parent_id', $targetPltUnit['id'])->findAll();
-                        $cleanSearchPlt = strtoupper($source['jabatan_plt']);
-                        $cleanSearchPlt = preg_replace('/\bBARANG\s*\/\s*JASA\b/i', 'BARANG DAN JASA', $cleanSearchPlt);
-                        $cleanSearchPlt = preg_replace('/\s*\/\s*/', ' ', $cleanSearchPlt);
-                        $cleanSearchPltNorm = preg_replace('/\bKEUANGAN\s+DAN\s+PERENCANAAN\b/i', 'PERENCANAAN DAN KEUANGAN', $cleanSearchPlt);
-                        foreach ($pltChildren as $pChild) {
-                            $pChildName = strtoupper($pChild['nama_unit_kerja']);
-                            $pChildNameNorm = preg_replace('/\bKEUANGAN\s+DAN\s+PERENCANAAN\b/i', 'PERENCANAAN DAN KEUANGAN', $pChildName);
-                            $strippedChild = trim(preg_replace('/^(BAGIAN|BIDANG|SEKRETARIAT|UPTD|KANTOR|KELURAHAN|DESA)\s+/i', '', $pChildName));
-                            $strippedChildNorm = preg_replace('/\bKEUANGAN\s+DAN\s+PERENCANAAN\b/i', 'PERENCANAAN DAN KEUANGAN', $strippedChild);
-                            if (strpos($cleanSearchPlt, $pChildName) !== false || 
-                                strpos($cleanSearchPltNorm, $pChildNameNorm) !== false || 
-                                (!empty($strippedChild) && strpos($cleanSearchPlt, $strippedChild) !== false) || 
-                                (!empty($strippedChildNorm) && strpos($cleanSearchPltNorm, $strippedChildNorm) !== false)) {
-                                $resolvedPltUnitId = $pChild['id'];
-                                $targetPltUnitName = $pChild['nama_unit_kerja'];
-                                break;
-                            }
-                        }
+                        $resolvedPltSub = $this->resolveSubUnitKerja($targetPltUnit, (string)$source['jabatan_plt']);
+                        $resolvedPltUnitId = $resolvedPltSub['id'];
+                        $targetPltUnitName = $resolvedPltSub['nama_unit_kerja'];
                     }
                     $updateData['unit_kerja_plt_id'] = $resolvedPltUnitId;
                 } else {
@@ -1821,7 +1737,15 @@ class EmailService
                 }
 
                 $cleanPlt = $this->normalizeJabatanName($source['jabatan_plt'], $targetPltUnitName, true);
-                $updateData['jabatan_plt'] = 'PLT. ' . preg_replace('/^(PLT|PLH|PJ|PJS)\.?\s+/i', '', (string)$cleanPlt);
+                $strippedPlt = !empty($cleanPlt)
+                    ? trim((string)preg_replace('/^(PLT|PLH|PJ|PJS)\.?\s+/i', '', (string)$cleanPlt))
+                    : '';
+                if (!empty($strippedPlt)) {
+                    $updateData['jabatan_plt'] = 'PLT. ' . $strippedPlt;
+                } else {
+                    $updateData['jabatan_plt'] = null;
+                    $updateData['unit_kerja_plt_id'] = null;
+                }
             } else {
                 $updateData['jabatan_plt'] = null;
                 $updateData['unit_kerja_plt_id'] = null;
