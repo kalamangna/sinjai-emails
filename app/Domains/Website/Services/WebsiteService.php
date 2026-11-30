@@ -213,57 +213,75 @@ class WebsiteService
      */
     protected function resolveIspProvider(string $ip, string $domain): ?string
     {
-        // Berdasarkan uji diagnostik production:
-        // - ipwhois.app (HTTPS/443) : ✅ BEKERJA
-        // - ip-api.com  (HTTP/80)   : ❌ Port 80 diblokir di server production
-        // - ipinfo.io   (HTTPS/443) : ❌ Timeout di server production
-        // Hanya menggunakan ipwhois.app dengan 3x retry + exponential backoff.
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            return null;
+        }
 
-        $url     = 'https://ipwhois.app/json/' . $ip;
-        $client  = Services::curlrequest();
-        $timeout = 5;    // timeout per percobaan (detik)
-        $maxRetry = 3;   // jumlah maksimal percobaan
+        $endpoints = [
+            [
+                'name'    => 'ipwho.is',
+                'url'     => 'https://ipwho.is/' . $ip,
+                'extract' => static fn (array $body): ?string => $body['connection']['isp']
+                    ?? $body['connection']['org']
+                    ?? $body['isp']
+                    ?? $body['org']
+                    ?? null,
+            ],
+            [
+                'name'    => 'api.ipapi.is',
+                'url'     => 'https://api.ipapi.is/?q=' . $ip,
+                'extract' => static fn (array $body): ?string => $body['company']['name']
+                    ?? $body['asn']['org']
+                    ?? null,
+            ],
+        ];
 
-        for ($attempt = 1; $attempt <= $maxRetry; $attempt++) {
-            try {
-                $response = $client->request('GET', $url, [
-                    'timeout'     => $timeout,
-                    'http_errors' => false,
-                ]);
+        $client   = Services::curlrequest();
+        $timeout  = 5;
+        $maxRetry = 2;
 
-                if ($response->getStatusCode() === 200) {
-                    $body   = json_decode($response->getBody(), true);
-                    $result = $body['isp'] ?? $body['org'] ?? null;
-                    if (!empty($result)) {
-                        return $result;
+        foreach ($endpoints as $endpoint) {
+            for ($attempt = 1; $attempt <= $maxRetry; $attempt++) {
+                try {
+                    $response = $client->request('GET', $endpoint['url'], [
+                        'timeout'     => $timeout,
+                        'http_errors' => false,
+                    ]);
+
+                    if ($response->getStatusCode() === 200) {
+                        $body = json_decode($response->getBody(), true);
+                        if (is_array($body)) {
+                            $result = $endpoint['extract']($body);
+                            if (!empty($result)) {
+                                return $result;
+                            }
+                        }
+
+                        log_message('warning', sprintf(
+                            'IP-API Error for %s [%s]: ISP kosong di respons (percobaan %d/%d)',
+                            $domain, $endpoint['name'], $attempt, $maxRetry
+                        ));
+                        break;
                     }
-                    // Respons 200 tapi ISP kosong — tidak perlu retry
+
                     log_message('warning', sprintf(
-                        'IP-API Error for %s [ipwhois.app]: ISP kosong di respons (percobaan %d/%d)',
-                        $domain, $attempt, $maxRetry
+                        'IP-API Error for %s [%s]: HTTP %d (percobaan %d/%d)',
+                        $domain, $endpoint['name'], $response->getStatusCode(), $attempt, $maxRetry
                     ));
-                    break;
+                } catch (\Throwable $e) {
+                    log_message('warning', sprintf(
+                        'IP-API Error for %s [%s]: %s (percobaan %d/%d)',
+                        $domain, $endpoint['name'], $e->getMessage(), $attempt, $maxRetry
+                    ));
                 }
 
-                log_message('warning', sprintf(
-                    'IP-API Error for %s [ipwhois.app]: HTTP %d (percobaan %d/%d)',
-                    $domain, $response->getStatusCode(), $attempt, $maxRetry
-                ));
-
-            } catch (\Throwable $e) {
-                log_message('warning', sprintf(
-                    'IP-API Error for %s [ipwhois.app]: %s (percobaan %d/%d)',
-                    $domain, $e->getMessage(), $attempt, $maxRetry
-                ));
-            }
-
-            // Exponential backoff sebelum retry berikutnya
-            if ($attempt < $maxRetry) {
-                sleep((int) pow(2, $attempt)); // 2s → 4s
+                if ($attempt < $maxRetry) {
+                    sleep((int) pow(2, $attempt));
+                }
             }
         }
 
-        log_message('warning', 'IP lookup gagal untuk ' . $domain . ' (IP: ' . $ip . ') setelah ' . $maxRetry . ' percobaan');
+        log_message('warning', 'IP lookup gagal untuk ' . $domain . ' (IP: ' . $ip . ') pada semua endpoint');
         return null;
     }
 }

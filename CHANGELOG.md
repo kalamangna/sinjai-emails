@@ -5,6 +5,9 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [30 November 2026] — Penyeragaman Resolusi Sub-Unit Kerja Definitif dan Plt
 
+- **Perbaikan Resolusi Provider Hosting Website**:
+  - Mengganti endpoint lookup IP di [`WebsiteService::resolveIspProvider()`](app/Domains/Website/Services/WebsiteService.php) ke `ipwho.is` dengan fallback `api.ipapi.is` serta menambahkan guard untuk IP private/loopback agar tidak menghasilkan status `UNKNOWN` akibat timeout `ipwhois.app`.
+
 - **Perombakan Resolusi Sub-Unit Kerja**:
   - Mengekstrak logika pencocokan sub-unit kerja (normalisasi nama sekolah, puskesmas, kelurahan, bagian, perbaikan ejaan, angka romawi, dan pemetaan alias Setda/SMP/Satap/RSUD/Labkesda) ke helper `resolveSubUnitKerja()` pada [`EmailService.php`](app/Domains/Email/Services/EmailService.php).
   - Menggunakan `resolveSubUnitKerja()` secara seragam untuk penentuan unit kerja definitif maupun unit kerja Plt di [`EmailService::syncPegawaiFromApi()`](app/Domains/Email/Services/EmailService.php).
