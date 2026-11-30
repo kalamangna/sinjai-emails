@@ -160,8 +160,14 @@ class WebsiteService
         $cleanDomain = preg_replace('#^https?://#', '', $domain);
         $cleanDomain = rtrim($cleanDomain, '/');
 
-        // 1. Resolve IP
+        // 1. Resolve IP (gunakan dns_get_record jika gethostbyname mengembalikan IP lokal dari /etc/hosts)
         $ip = @gethostbyname($cleanDomain);
+        if ($ip === $cleanDomain || filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            $dnsRecords = @dns_get_record($cleanDomain, DNS_A);
+            if (!empty($dnsRecords[0]['ip']) && filter_var($dnsRecords[0]['ip'], FILTER_VALIDATE_IP) !== false) {
+                $ip = $dnsRecords[0]['ip'];
+            }
+        }
         if ($ip === $cleanDomain || filter_var($ip, FILTER_VALIDATE_IP) === false) {
             return [
                 'ip'       => null,
