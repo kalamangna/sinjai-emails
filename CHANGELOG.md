@@ -8,6 +8,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Perbaikan Resolusi Provider Hosting Website**:
   - Mengganti endpoint lookup IP di [`WebsiteService::resolveIspProvider()`](app/Domains/Website/Services/WebsiteService.php) ke `ipwho.is` dengan fallback `api.ipapi.is` serta menambahkan guard untuk IP private/loopback agar tidak menghasilkan status `UNKNOWN` akibat timeout `ipwhois.app`.
   - Menambahkan fallback `dns_get_record(..., DNS_A)` pada [`WebsiteService::getHostingInfo()`](app/Domains/Website/Services/WebsiteService.php) ketika `gethostbyname()` mengembalikan IP lokal/private dari `/etc/hosts`.
+  - Menambahkan deteksi IP server sendiri pada [`WebsiteService::getHostingInfo()`](app/Domains/Website/Services/WebsiteService.php) agar domain yang di-host di server yang sama langsung ditandai `AKTIF` tanpa `fsockopen` yang selalu gagal akibat blokir loopback firewall.
 
 - **Perombakan Resolusi Sub-Unit Kerja**:
   - Mengekstrak logika pencocokan sub-unit kerja (normalisasi nama sekolah, puskesmas, kelurahan, bagian, perbaikan ejaan, angka romawi, dan pemetaan alias Setda/SMP/Satap/RSUD/Labkesda) ke helper `resolveSubUnitKerja()` pada [`EmailService.php`](app/Domains/Email/Services/EmailService.php).

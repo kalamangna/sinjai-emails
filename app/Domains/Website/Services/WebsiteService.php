@@ -189,16 +189,23 @@ class WebsiteService
         }
 
         // 3. Check connectivity
+        // Jika IP domain sama dengan IP server ini sendiri, website pasti aktif karena di-host di server yang sama.
+        // fsockopen ke IP publik server sendiri akan selalu ditolak (Connection refused) oleh firewall loopback.
+        $serverIp = gethostbyname(gethostname());
         $status = 'NONAKTIF';
-        $connection = @fsockopen($cleanDomain, 443, $errno, $errstr, 1.0);
-        if (is_resource($connection)) {
-            fclose($connection);
+        if ($ip === $serverIp) {
             $status = 'AKTIF';
         } else {
-            $connection = @fsockopen($cleanDomain, 80, $errno, $errstr, 1.0);
+            $connection = @fsockopen($cleanDomain, 443, $errno, $errstr, 1.0);
             if (is_resource($connection)) {
                 fclose($connection);
                 $status = 'AKTIF';
+            } else {
+                $connection = @fsockopen($cleanDomain, 80, $errno, $errstr, 1.0);
+                if (is_resource($connection)) {
+                    fclose($connection);
+                    $status = 'AKTIF';
+                }
             }
         }
 
