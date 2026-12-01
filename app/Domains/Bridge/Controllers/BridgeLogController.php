@@ -23,9 +23,19 @@ class BridgeLogController extends BaseController
         $search       = trim($this->request->getGet('search') ?? '');
         $filterStatus = trim($this->request->getGet('status') ?? '');
         $filterMethod = strtoupper(trim($this->request->getGet('method') ?? ''));
+        $filterUser   = trim($this->request->getGet('user') ?? '');
 
         $ipAgencyMap = $this->getIpToAgencyMap();
         $rawEntries  = $this->readLogLines($ipAgencyMap);
+        $userOptions = [];
+
+        foreach ($rawEntries as $entry) {
+            $user = trim((string) ($entry['user'] ?? ''));
+            $userOptions[$user !== '' ? $user : '-'] = true;
+        }
+
+        $userOptions = array_keys($userOptions);
+        sort($userOptions, SORT_NATURAL | SORT_FLAG_CASE);
 
         // 1. Hitung Ringkasan Metrik Keseluruhan
         $totalRequests = count($rawEntries);
@@ -45,7 +55,7 @@ class BridgeLogController extends BaseController
         }
 
         // 2. Terapkan Filter Pencarian
-        $filtered = array_filter($rawEntries, function ($row) use ($search, $filterStatus, $filterMethod) {
+        $filtered = array_filter($rawEntries, function ($row) use ($search, $filterStatus, $filterMethod, $filterUser) {
             if (!empty($search)) {
                 $q = strtolower($search);
                 $matchSearch = str_contains(strtolower($row['ip']), $q)
@@ -78,6 +88,11 @@ class BridgeLogController extends BaseController
                 return false;
             }
 
+            $rowUser = trim((string) ($row['user'] ?? ''));
+            if ($filterUser !== '' && ($rowUser !== '' ? $rowUser : '-') !== $filterUser) {
+                return false;
+            }
+
             return true;
         });
 
@@ -101,6 +116,8 @@ class BridgeLogController extends BaseController
             'search'         => $search,
             'filterStatus'   => $filterStatus,
             'filterMethod'   => $filterMethod,
+            'filterUser'     => $filterUser,
+            'userOptions'    => $userOptions,
             'page'           => $page,
             'perPage'        => $perPage,
             'totalFiltered'  => $totalFiltered,

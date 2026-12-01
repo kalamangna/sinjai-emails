@@ -51,7 +51,7 @@
             <form method="GET" action="<?= site_url('bridge/log') ?>" class="grid grid-cols-1 md:grid-cols-12 gap-y-4 gap-x-4 items-end">
                 
                 <!-- Pencarian -->
-                <div class="md:col-span-5">
+                <div class="md:col-span-4">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Cari Entri</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
@@ -62,7 +62,7 @@
                 </div>
 
                 <!-- Status Kode -->
-                <div class="md:col-span-3">
+                <div class="md:col-span-2">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status Kode</label>
                     <select name="status" class="block w-full px-3 py-2 bg-white border <?= !empty($filterStatus) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
@@ -84,6 +84,17 @@
                         <option value="">Semua Metode</option>
                         <option value="GET" <?= $filterMethod === 'GET' ? 'selected' : '' ?>>GET</option>
                         <option value="POST" <?= $filterMethod === 'POST' ? 'selected' : '' ?>>POST</option>
+                    </select>
+                </div>
+
+                <!-- Filter User -->
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">User</label>
+                    <select name="user" class="block w-full px-3 py-2 bg-white border <?= !empty($filterUser) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
+                        <option value="">Semua User</option>
+                        <?php foreach ($userOptions as $userOption): ?>
+                            <option value="<?= esc($userOption) ?>" <?= $filterUser === $userOption ? 'selected' : '' ?>><?= $userOption === '-' ? 'Tanpa user (-)' : esc($userOption) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
