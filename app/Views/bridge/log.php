@@ -101,11 +101,12 @@
 
         <!-- Tabel Data -->
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm min-w-[650px]">
+            <table class="w-full text-left text-sm min-w-[760px]">
                 <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] font-bold tracking-widest">
                     <tr>
                         <th class="px-6 py-3 border-b border-slate-200 whitespace-nowrap">Waktu</th>
                         <th class="px-6 py-3 border-b border-slate-200 whitespace-nowrap">Instansi</th>
+                        <th class="px-6 py-3 border-b border-slate-200 whitespace-nowrap">User</th>
                         <th class="px-6 py-3 border-b border-slate-200 whitespace-nowrap">Alamat IP</th>
                         <th class="px-6 py-3 border-b border-slate-200">Endpoint</th>
                         <th class="px-6 py-3 border-b border-slate-200 whitespace-nowrap text-center">Status</th>
@@ -114,7 +115,7 @@
                 <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
                     <?php if (empty($logs)): ?>
                         <tr>
-                            <td colspan="5" class="px-6 py-20 text-center">
+                            <td colspan="6" class="px-6 py-20 text-center">
                                 <div class="flex flex-col items-center justify-center">
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-search text-slate-300 text-lg"></i>
@@ -147,6 +148,9 @@
                                     <?php else: ?>
                                         <span class="text-slate-400 font-mono">-</span>
                                     <?php endif; ?>
+                                </td>
+                                <td class="px-6 py-4 font-mono text-[11px] font-semibold text-slate-700 whitespace-nowrap">
+                                    <?= esc($row['user'] ?? '-') ?>
                                 </td>
                                 <td class="px-6 py-4 font-mono text-[11px] font-bold text-slate-800 whitespace-nowrap">
                                     <?= esc($row['ip']) ?>
