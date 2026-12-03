@@ -295,6 +295,7 @@ class SyncAllCommand extends BaseCommand
                 }
                 if ($domainSync['is_auto_renew']) {
                     $updateData['status'] = 'NONAKTIF';
+                    $updateData['keterangan'] = 'Domain / hosting expired';
                 }
                 if ($hostingInfo) {
                     $updateData['ip_address'] = $hostingInfo['ip'];

@@ -11,6 +11,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Memperbarui [`WebDesaKelurahanController.php`](app/Domains/Website/Controllers/WebDesaKelurahanController.php) (`index`, `update`, dan `syncExpiration`) serta [`SyncAllCommand.php`](app/Commands/SyncAllCommand.php) (`syncWebExpirations`) agar domain berstatus `auto renew period` otomatis dipetakan ke `NONAKTIF` dan menyimpan penanda `is_auto_renew`.
   - Menampilkan keterangan `Auto Renew` di bawah kolom Tanggal Berakhir (baik render awal maupun setelah sinkronisasi AJAX) pada [`index.php`](app/Views/web_desa_kelurahan/index.php).
 - **Perbaikan**: Mengganti loading state tombol Sync dan baris tabel pada [`index.php`](app/Views/web_desa_kelurahan/index.php) dari ikon spinner menjadi pola skeleton (`animate-pulse`) disertai progres sinkronisasi.
+- **Fitur**: Memetakan kolom `keterangan` menjadi `Domain / hosting expired` untuk domain berstatus `auto renew` pada [`WebDesaKelurahanController.php`](app/Domains/Website/Controllers/WebDesaKelurahanController.php) dan [`SyncAllCommand.php`](app/Commands/SyncAllCommand.php), serta memperbarui tampilan kolom Keterangan via AJAX pada [`index.php`](app/Views/web_desa_kelurahan/index.php).
 
 ---
 

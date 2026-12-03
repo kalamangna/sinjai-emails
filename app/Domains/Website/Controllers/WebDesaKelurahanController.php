@@ -162,7 +162,7 @@ class WebDesaKelurahanController extends BaseController
             'is_auto_renew'    => $domainSync['is_auto_renew'] ? 1 : 0,
             'platform_id'      => $this->request->getPost('platform_id') ?: null,
             'dikelola_kominfo' => $this->request->getPost('dikelola_kominfo'),
-            'keterangan'       => $this->request->getPost('keterangan'),
+            'keterangan'       => $domainSync['is_auto_renew'] ? 'Domain / hosting expired' : $this->request->getPost('keterangan'),
         ];
 
         if ($hostingInfo) {
@@ -204,6 +204,7 @@ class WebDesaKelurahanController extends BaseController
         }
         if ($domainSync['is_auto_renew']) {
             $updateData['status'] = 'NONAKTIF';
+            $updateData['keterangan'] = 'Domain / hosting expired';
         }
         
         if ($hostingInfo) {
@@ -226,6 +227,7 @@ class WebDesaKelurahanController extends BaseController
             'hosting_status' => $updatedWebsite['hosting_status'] ?: 'UNKNOWN',
             'web_status' => $updatedWebsite['status'] ?: 'NONAKTIF',
             'is_auto_renew' => (bool) ($updatedWebsite['is_auto_renew'] ?? false),
+            'keterangan' => $updatedWebsite['keterangan'] ?: '',
             'message' => 'Data website dan hosting berhasil disinkronkan'
         ]);
     }

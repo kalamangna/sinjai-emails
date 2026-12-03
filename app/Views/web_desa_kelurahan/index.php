@@ -265,7 +265,7 @@
                                 <?php endif; ?>
                             </td>
                             <td class="px-6 py-4">
-                                <span class="text-[10px] text-slate-700 font-medium tracking-tight"><?= esc($web['keterangan'] ?: '') ?></span>
+                                <span class="text-[10px] text-slate-700 font-medium tracking-tight" id="keterangan-cell-<?= $web['id'] ?>"><?= esc($web['keterangan'] ?: '') ?></span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
                                 <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
@@ -544,11 +544,13 @@
         const ipCell = document.getElementById('ip-cell-' + id);
         const providerCell = document.getElementById('provider-cell-' + id);
         const hostDot = document.getElementById('host-status-dot-' + id);
+        const keteranganCell = document.getElementById('keterangan-cell-' + id);
 
         const prevProviderHtml = providerCell ? providerCell.innerHTML : '';
         const prevHostClass = hostDot ? hostDot.className : '';
         const prevHostTitle = hostDot ? hostDot.title : '';
         const prevStatusHtml = statusCell ? statusCell.innerHTML : '';
+        const prevKeteranganHtml = keteranganCell ? keteranganCell.innerHTML : '';
 
         if (hostDot) {
             hostDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-200 animate-pulse inline-block';
@@ -558,6 +560,7 @@
         if (providerCell) providerCell.innerHTML = '<span class="inline-block h-2.5 w-32 rounded bg-slate-200 animate-pulse mt-1"></span>';
         if (dateCell) dateCell.innerHTML = '<div class="flex flex-col gap-1"><span class="inline-block h-3 w-24 rounded bg-slate-200 animate-pulse"></span><span class="inline-block h-2.5 w-16 rounded bg-slate-100 animate-pulse"></span></div>';
         if (statusCell) statusCell.innerHTML = '<span class="inline-block h-5 w-16 rounded-full bg-slate-200 animate-pulse"></span>';
+        if (keteranganCell) keteranganCell.innerHTML = '<span class="inline-block h-3 w-28 rounded bg-slate-200 animate-pulse"></span>';
         
         try {
             const r = await fetch('<?= site_url('web_desa_kelurahan/sync_expiration/') ?>' + id);
@@ -569,6 +572,7 @@
                 }
                 if (ipCell) ipCell.innerHTML = d.ip_address;
                 if (providerCell) providerCell.innerHTML = d.hosting_provider;
+                if (keteranganCell) keteranganCell.textContent = d.keterangan || '';
                 
                 if (hostDot) {
                     hostDot.className = 'w-2.5 h-2.5 rounded-full inline-block ' + (d.hosting_status === 'AKTIF' ? 'bg-emerald-500' : (d.hosting_status === 'NONAKTIF' ? 'bg-rose-500' : 'bg-slate-300'));
@@ -593,6 +597,7 @@
         }
         if (providerCell) providerCell.innerHTML = prevProviderHtml;
         if (statusCell) statusCell.innerHTML = prevStatusHtml;
+        if (keteranganCell) keteranganCell.innerHTML = prevKeteranganHtml;
         if (dateCell) dateCell.innerHTML = '<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Gagal</span>';
         if (ipCell) ipCell.innerHTML = '-';
         return false;
