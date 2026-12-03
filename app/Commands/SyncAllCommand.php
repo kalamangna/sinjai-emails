@@ -293,8 +293,10 @@ class SyncAllCommand extends BaseCommand
                     $updateData['tanggal_berakhir'] = $newDate;
                     $updateData['sisa_hari'] = $websiteService->calculateDaysRemaining($newDate);
                 }
-                if ($domainSync['is_auto_renew']) {
+                if ($domainSync['is_auto_renew'] || ($hostingInfo && ($hostingInfo['status'] ?? '') === 'NONAKTIF')) {
                     $updateData['status'] = 'NONAKTIF';
+                }
+                if ($domainSync['is_auto_renew'] || !empty($hostingInfo['is_hosting_expired'])) {
                     $updateData['keterangan'] = 'Domain / hosting expired';
                 }
                 if ($hostingInfo) {
@@ -306,7 +308,8 @@ class SyncAllCommand extends BaseCommand
                 if (!empty($updateData)) {
                     $webDesaModel->update($website['id'], $updateData);
                     $rdapNote = $domainSync['is_auto_renew'] ? ' | RDAP: AUTO RENEW -> NONAKTIF' : '';
-                    CLI::write(($newDate ?: 'No Expir') . " | IP: " . ($hostingInfo['ip'] ?: 'None') . " | ISP: " . ($hostingInfo['provider'] ?: 'None') . " | Port: " . $hostingInfo['status'] . $rdapNote, 'green');
+                    $hostNote = !empty($hostingInfo['is_hosting_expired']) ? ' | HOSTING: EXPIRED' : '';
+                    CLI::write(($newDate ?: 'No Expir') . " | IP: " . ($hostingInfo['ip'] ?: 'None') . " | ISP: " . ($hostingInfo['provider'] ?: 'None') . " | Port: " . $hostingInfo['status'] . $rdapNote . $hostNote, 'green');
                     $this->syncStats['website']['success']++;
                 } else {
                     CLI::write('FAILED', 'red');

@@ -235,9 +235,10 @@ class WebsiteService
         }
         if ($ip === $cleanDomain || filter_var($ip, FILTER_VALIDATE_IP) === false) {
             return [
-                'ip'       => null,
-                'provider' => 'TIDAK TERRESOLUSI',
-                'status'   => 'NONAKTIF'
+                'ip'                 => null,
+                'provider'           => 'TIDAK TERRESOLUSI',
+                'status'             => 'NONAKTIF',
+                'is_hosting_expired' => false,
             ];
         }
 
@@ -274,27 +275,90 @@ class WebsiteService
         $serverIpList = array_filter(array_map('trim', explode(',', $serverPublicIp)));
 
         $status = 'NONAKTIF';
+        $isHostingExpired = false;
         if (!empty($ip) && in_array($ip, $serverIpList, true)) {
             $status = 'AKTIF';
         } else {
-            $connection = @fsockopen($cleanDomain, 443, $errno, $errstr, 1.0);
-            if (is_resource($connection)) {
-                fclose($connection);
-                $status = 'AKTIF';
-            } else {
-                $connection = @fsockopen($cleanDomain, 80, $errno, $errstr, 1.0);
-                if (is_resource($connection)) {
-                    fclose($connection);
-                    $status = 'AKTIF';
-                }
-            }
+            $health = $this->checkWebsiteHttpHealth($cleanDomain);
+            $status = $health['status'];
+            $isHostingExpired = $health['is_hosting_expired'];
         }
 
         return [
-            'ip'       => $ip,
-            'provider' => $provider,
-            'status'   => $status
+            'ip'                 => $ip,
+            'provider'           => $provider,
+            'status'             => $status,
+            'is_hosting_expired' => $isHostingExpired,
         ];
+    }
+
+    /**
+     * Periksa kesehatan HTTP website eksternal untuk mendeteksi hosting expired,
+     * akun ditangguhkan, atau server error meskipun port 80/443 terbuka.
+     *
+     * @return array{status: string, is_hosting_expired: bool}
+     */
+    protected function checkWebsiteHttpHealth(string $cleanDomain): array
+    {
+        $fetchUrl = static function (string $url): array {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_MAXREDIRS      => 5,
+                CURLOPT_TIMEOUT        => 5,
+                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_SSL_VERIFYPEER => false,
+                CURLOPT_SSL_VERIFYHOST => false,
+                CURLOPT_USERAGENT      => 'Mozilla/5.0 (compatible; SinjaiMonitor/1.0)',
+            ]);
+            $body = curl_exec($ch);
+            $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $finalUrl = (string) curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
+            curl_close($ch);
+
+            return [
+                'code'     => $code,
+                'finalUrl' => $finalUrl,
+                'body'     => is_string($body) ? $body : '',
+            ];
+        };
+
+        $res = $fetchUrl('https://' . $cleanDomain);
+        if ($res['code'] === 0) {
+            $res = $fetchUrl('http://' . $cleanDomain);
+        }
+
+        $haystack = strtolower($res['finalUrl'] . ' ' . substr($res['body'], 0, 4096));
+        $expiredPatterns = [
+            'landing.domain.go.id',
+            'domain.go.id/expired',
+            '/cgi-sys/suspendedpage.cgi',
+            '/cgi-sys/defaultwebpage.cgi',
+            'situs dalam pengawasan',
+            'account suspended',
+            'this account has been suspended',
+            'hosting expired',
+            'website expired',
+            'domain has expired',
+            'akun ditangguhkan',
+        ];
+
+        foreach ($expiredPatterns as $pattern) {
+            if (str_contains($haystack, $pattern)) {
+                return ['status' => 'NONAKTIF', 'is_hosting_expired' => true];
+            }
+        }
+
+        if (in_array($res['code'], [403, 503, 521, 522, 523, 525, 526, 530], true)) {
+            return ['status' => 'NONAKTIF', 'is_hosting_expired' => true];
+        }
+
+        if ($res['code'] === 0 || $res['code'] >= 400) {
+            return ['status' => 'NONAKTIF', 'is_hosting_expired' => false];
+        }
+
+        return ['status' => 'AKTIF', 'is_hosting_expired' => false];
     }
 
     /**

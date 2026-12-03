@@ -155,14 +155,17 @@ class WebDesaKelurahanController extends BaseController
         $expirationDate = $domainSync['expiration_date'];
         $hostingInfo = $this->websiteService->getHostingInfo($domain, $website['ip_address'] ?? null, $website['hosting_provider'] ?? null);
 
+        $isHostingNonaktif = $hostingInfo && ($hostingInfo['status'] ?? '') === 'NONAKTIF';
+        $isExpired = $domainSync['is_auto_renew'] || !empty($hostingInfo['is_hosting_expired']);
+
         $data = [
             'domain'           => $domain,
-            'status'           => $domainSync['is_auto_renew'] ? 'NONAKTIF' : $this->request->getPost('status'),
+            'status'           => ($domainSync['is_auto_renew'] || $isHostingNonaktif) ? 'NONAKTIF' : $this->request->getPost('status'),
             'tanggal_berakhir' => $expirationDate,
             'is_auto_renew'    => $domainSync['is_auto_renew'] ? 1 : 0,
             'platform_id'      => $this->request->getPost('platform_id') ?: null,
             'dikelola_kominfo' => $this->request->getPost('dikelola_kominfo'),
-            'keterangan'       => $domainSync['is_auto_renew'] ? 'Domain / hosting expired' : $this->request->getPost('keterangan'),
+            'keterangan'       => $isExpired ? 'Domain / hosting expired' : $this->request->getPost('keterangan'),
         ];
 
         if ($hostingInfo) {
@@ -202,8 +205,10 @@ class WebDesaKelurahanController extends BaseController
             $updateData['tanggal_berakhir'] = $newDate;
             $updateData['sisa_hari'] = $this->websiteService->calculateDaysRemaining($newDate);
         }
-        if ($domainSync['is_auto_renew']) {
+        if ($domainSync['is_auto_renew'] || ($hostingInfo && ($hostingInfo['status'] ?? '') === 'NONAKTIF')) {
             $updateData['status'] = 'NONAKTIF';
+        }
+        if ($domainSync['is_auto_renew'] || !empty($hostingInfo['is_hosting_expired'])) {
             $updateData['keterangan'] = 'Domain / hosting expired';
         }
         
