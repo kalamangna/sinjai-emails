@@ -178,9 +178,10 @@ class WebsiteService
         // Custom sort order: Kominfo, Sideka, OpenSID, Pihak Ketiga, Tidak Terdaftar
         usort($platform_stats, function ($a, $b) {
             $order = [
-                'KOMINFO'        => 1,
-                'MANDIRI'        => 2,
-                'TIDAK TERDAFTAR' => 3,
+                'KOMINFO'         => 1,
+                'SIDEKA-NG'       => 2,
+                'MANDIRI'         => 3,
+                'TIDAK TERDAFTAR' => 4,
             ];
             
             $nameA = strtoupper($a['nama_platform']);

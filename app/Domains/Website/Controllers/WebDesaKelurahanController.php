@@ -90,7 +90,7 @@ class WebDesaKelurahanController extends BaseController
             'stats' => $stats,
             'platform_stats' => $platform_stats,
             'kecamatan_list' => $kecamatan_list,
-            'platforms' => $platformModel->orderBy("FIELD(nama_platform, 'KOMINFO', 'MANDIRI')")->asArray()->findAll(),
+            'platforms' => $platformModel->orderBy("FIELD(nama_platform, 'KOMINFO', 'SIDEKA-NG', 'MANDIRI')")->asArray()->findAll(),
             'title' => 'Website Desa dan Kelurahan',
             'search' => $search,
             'filterKecamatan' => $filterKecamatan,
@@ -135,7 +135,7 @@ class WebDesaKelurahanController extends BaseController
             return redirect()->to('web_desa_kelurahan')->with('error', 'Data desa tidak ditemukan.');
         }
 
-        $data['platforms'] = $platformModel->orderBy("FIELD(nama_platform, 'KOMINFO', 'SIDEKA-NG', 'OPENSID', 'PIHAK KETIGA')")->findAll();
+        $data['platforms'] = $platformModel->orderBy("FIELD(nama_platform, 'KOMINFO', 'SIDEKA-NG', 'MANDIRI')")->findAll();
         $data['title'] = 'Edit Website Desa & Kelurahan';
         return view('web_desa_kelurahan/form', $data);
     }
