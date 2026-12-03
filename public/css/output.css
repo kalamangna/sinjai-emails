@@ -2531,6 +2531,10 @@ input::placeholder,
   width: 7rem;
 }
 
+.w-3 {
+  width: 0.75rem;
+}
+
 .w-32 {
   width: 8rem;
 }

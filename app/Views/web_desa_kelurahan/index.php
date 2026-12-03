@@ -544,9 +544,20 @@
         const ipCell = document.getElementById('ip-cell-' + id);
         const providerCell = document.getElementById('provider-cell-' + id);
         const hostDot = document.getElementById('host-status-dot-' + id);
-        
-        if (dateCell) dateCell.innerHTML = '<i class="fas fa-spinner fa-spin text-slate-700 text-[10px]"></i>';
-        if (ipCell) ipCell.innerHTML = '<i class="fas fa-spinner fa-spin text-slate-700 text-[10px]"></i>';
+
+        const prevProviderHtml = providerCell ? providerCell.innerHTML : '';
+        const prevHostClass = hostDot ? hostDot.className : '';
+        const prevHostTitle = hostDot ? hostDot.title : '';
+        const prevStatusHtml = statusCell ? statusCell.innerHTML : '';
+
+        if (hostDot) {
+            hostDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-200 animate-pulse inline-block';
+            hostDot.title = 'Memeriksa konektivitas...';
+        }
+        if (ipCell) ipCell.innerHTML = '<span class="inline-block h-3 w-24 rounded bg-slate-200 animate-pulse align-middle"></span>';
+        if (providerCell) providerCell.innerHTML = '<span class="inline-block h-2.5 w-32 rounded bg-slate-200 animate-pulse mt-1"></span>';
+        if (dateCell) dateCell.innerHTML = '<div class="flex flex-col gap-1"><span class="inline-block h-3 w-24 rounded bg-slate-200 animate-pulse"></span><span class="inline-block h-2.5 w-16 rounded bg-slate-100 animate-pulse"></span></div>';
+        if (statusCell) statusCell.innerHTML = '<span class="inline-block h-5 w-16 rounded-full bg-slate-200 animate-pulse"></span>';
         
         try {
             const r = await fetch('<?= site_url('web_desa_kelurahan/sync_expiration/') ?>' + id);
@@ -576,6 +587,12 @@
         } catch (e) {
             console.error(e);
         }
+        if (hostDot) {
+            hostDot.className = prevHostClass;
+            hostDot.title = prevHostTitle;
+        }
+        if (providerCell) providerCell.innerHTML = prevProviderHtml;
+        if (statusCell) statusCell.innerHTML = prevStatusHtml;
         if (dateCell) dateCell.innerHTML = '<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Gagal</span>';
         if (ipCell) ipCell.innerHTML = '-';
         return false;
@@ -586,16 +603,18 @@
         const btn = document.getElementById('batchSyncBtn');
         const originalBtnContent = btn.innerHTML;
 
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sinkronisasi...';
-
         const rows = [...document.querySelectorAll('.website-row')];
         const total = rows.length;
         let success = 0;
         let failed  = 0;
 
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+        btn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full bg-white/50 animate-pulse"></span><span>Menyinkronkan 0 dari ${total}</span></span>`;
+
         for (let i = 0; i < total; i++) {
             const row = rows[i];
+            btn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full bg-white/50 animate-pulse"></span><span>Menyinkronkan ${i + 1} dari ${total}</span></span>`;
             row.scrollIntoView({ behavior: 'smooth', block: 'center' });
             row.classList.add('bg-slate-100');
 
@@ -610,6 +629,7 @@
         }
 
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
         btn.innerHTML = originalBtnContent;
 
         showSyncResult(total, success, failed);
