@@ -210,9 +210,9 @@
 
                 $pName = strtoupper($website['platform_name'] ?? '');
                 $pColor = '#475569';
-                if ($pName === 'SIDEKA-NG') $pColor = '#2563eb';
-                elseif ($pName === 'OPENSID') $pColor = '#059669';
-                elseif ($pName === 'PIHAK KETIGA') $pColor = '#d97706';
+                if ($pName === 'KOMINFO') $pColor = '#2563eb';
+                elseif ($pName === 'SIDEKA-NG') $pColor = '#7c3aed';
+                elseif ($pName === 'MANDIRI') $pColor = '#d97706';
             ?>
                 <tr class="<?= $row_class ?>">
                     <td style="text-align: center; color: #64748b;"><?= $nomor++ ?></td>
