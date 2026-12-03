@@ -2641,6 +2641,10 @@ input::placeholder,
   min-width: 700px;
 }
 
+.min-w-\[760px\] {
+  min-width: 760px;
+}
+
 .max-w-2xl {
   max-width: 42rem;
 }

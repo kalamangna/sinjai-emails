@@ -229,13 +229,18 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap" id="date-cell-<?= $web['id'] ?>">
-                                <span class="text-xs font-medium text-slate-700">
-                                    <?php if (stripos($web['desa_kelurahan'], 'KELURAHAN') !== false): ?>
-                                        <?= formatTanggal('2027-02-01') ?>
-                                    <?php else: ?>
-                                        <?= formatTanggal($web['tanggal_berakhir']) ?>
+                                <div class="flex flex-col">
+                                    <span class="text-xs font-medium text-slate-700">
+                                        <?php if (stripos($web['desa_kelurahan'], 'KELURAHAN') !== false): ?>
+                                            <?= formatTanggal('2027-02-01') ?>
+                                        <?php else: ?>
+                                            <?= formatTanggal($web['tanggal_berakhir']) ?>
+                                        <?php endif; ?>
+                                    </span>
+                                    <?php if (!empty($web['is_auto_renew'])): ?>
+                                        <span class="text-[10px] font-bold text-amber-700 uppercase tracking-tight mt-0.5">Auto Renew</span>
                                     <?php endif; ?>
-                                </span>
+                                </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap" id="status-cell-<?= $web['id'] ?>">
                                 <?php
@@ -547,7 +552,10 @@
             const r = await fetch('<?= site_url('web_desa_kelurahan/sync_expiration/') ?>' + id);
             const d = await r.json();
             if (d.status === 'success') {
-                if (dateCell) dateCell.innerHTML = `<span class="text-xs font-medium text-slate-700">${d.date}</span>`;
+                if (dateCell) {
+                    const autoRenewNote = d.is_auto_renew ? '<span class="text-[10px] font-bold text-amber-700 uppercase tracking-tight mt-0.5">Auto Renew</span>' : '';
+                    dateCell.innerHTML = `<div class="flex flex-col"><span class="text-xs font-medium text-slate-700">${d.date}</span>${autoRenewNote}</div>`;
+                }
                 if (ipCell) ipCell.innerHTML = d.ip_address;
                 if (providerCell) providerCell.innerHTML = d.hosting_provider;
                 

@@ -15,56 +15,121 @@ class WebsiteService
         require_once APPPATH . 'Shared/Helpers/TanggalHelper.php';
     }
 
-    public function determineExpirationDate($desaKelurahan, $domain, $manualDate)
+    /**
+     * Periksa apakah daftar status RDAP menandakan domain berada dalam masa auto renew period.
+     *
+     * @param array<int, string> $statuses
+     */
+    public function isAutoRenewStatus(array $statuses): bool
+    {
+        foreach ($statuses as $status) {
+            if (str_contains(strtolower(trim((string) $status)), 'auto renew')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Tentukan data sinkronisasi domain (tanggal berakhir, status RDAP, dan penanda auto renew).
+     *
+     * @return array{expiration_date: ?string, statuses: array<int, string>, is_auto_renew: bool}
+     */
+    public function determineDomainSyncData($desaKelurahan, $domain, $manualDate = null): array
     {
         // Rule for Kelurahan: Expire in 2/1/2027
-        if (stripos($desaKelurahan, 'KELURAHAN') !== false) {
-            return '2027-02-01';
+        if (stripos((string) $desaKelurahan, 'KELURAHAN') !== false) {
+            return [
+                'expiration_date' => '2027-02-01',
+                'statuses'        => [],
+                'is_auto_renew'   => false,
+            ];
         }
 
         // Rule for Desa: Check PANDI RDAP
         if (!empty($domain)) {
-            $cleanDomain = preg_replace('#^https?://#', '', $domain);
+            $cleanDomain = preg_replace('#^https?://#', '', (string) $domain);
             $cleanDomain = rtrim($cleanDomain, '/');
 
-            $fetchedDate = $this->fetchPandiExpiration($cleanDomain);
-            if ($fetchedDate) {
-                return $fetchedDate;
+            $domainInfo = $this->fetchPandiDomainInfo($cleanDomain);
+            if ($domainInfo !== null) {
+                return [
+                    'expiration_date' => $domainInfo['expiration_date'] ?: ($manualDate ?: null),
+                    'statuses'        => $domainInfo['statuses'],
+                    'is_auto_renew'   => $domainInfo['is_auto_renew'],
+                ];
             }
         }
 
-        return $manualDate ?: null;
+        return [
+            'expiration_date' => $manualDate ?: null,
+            'statuses'        => [],
+            'is_auto_renew'   => false,
+        ];
     }
 
-    public function fetchPandiExpiration($domain)
+    public function determineExpirationDate($desaKelurahan, $domain, $manualDate)
+    {
+        return $this->determineDomainSyncData($desaKelurahan, $domain, $manualDate)['expiration_date'];
+    }
+
+    /**
+     * Ambil tanggal berakhir dan daftar status domain dari PANDI RDAP.
+     *
+     * @return array{expiration_date: ?string, statuses: array<int, string>, is_auto_renew: bool}|null
+     */
+    public function fetchPandiDomainInfo(string $domain): ?array
     {
         try {
             $client = Services::curlrequest();
             $baseUrl = env('PANDI_BASE_URL') ?: 'https://rdap.pandi.id';
             $url = rtrim($baseUrl, '/') . '/rdap/domain/' . $domain;
-            
+
             $response = $client->request('GET', $url, [
-                'timeout' => 5,
-                'http_errors' => false
+                'timeout'     => 5,
+                'http_errors' => false,
             ]);
 
             if ($response->getStatusCode() === 200) {
                 $body = json_decode($response->getBody(), true);
+                if (!is_array($body)) {
+                    return null;
+                }
+
+                $expirationDate = null;
                 if (isset($body['events']) && is_array($body['events'])) {
                     foreach ($body['events'] as $event) {
-                        if (isset($event['eventAction']) && $event['eventAction'] === 'expiration') {
-                            if (isset($event['eventDate'])) {
-                                return formatIsiInput($event['eventDate']);
-                            }
+                        if (isset($event['eventAction']) && $event['eventAction'] === 'expiration' && isset($event['eventDate'])) {
+                            $expirationDate = formatIsiInput($event['eventDate']);
+                            break;
                         }
                     }
                 }
+
+                $statuses = [];
+                if (isset($body['status']) && is_array($body['status'])) {
+                    $statuses = array_values(array_map('strval', $body['status']));
+                }
+
+                return [
+                    'expiration_date' => $expirationDate,
+                    'statuses'        => $statuses,
+                    'is_auto_renew'   => $this->isAutoRenewStatus($statuses),
+                ];
             }
         } catch (\Throwable $e) {
             log_message('error', 'PANDI RDAP Error: ' . $e->getMessage());
         }
 
         return null;
+    }
+
+    public function fetchPandiExpiration($domain)
+    {
+        $info = $this->fetchPandiDomainInfo((string) $domain);
+
+        return $info['expiration_date'] ?? null;
     }
 
     public function calculateDaysRemaining($date)

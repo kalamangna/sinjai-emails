@@ -35,7 +35,7 @@ class WebDesaKelurahanController extends BaseController
         $platform_stats = $this->websiteService->getDesaKelurahanPlatformStats();
 
         // Build Query with Join for the table
-        $model->select('web_desa_kelurahan.id, web_desa_kelurahan.desa_kelurahan, web_desa_kelurahan.kecamatan, web_desa_kelurahan.domain, web_desa_kelurahan.ip_address, web_desa_kelurahan.hosting_provider, web_desa_kelurahan.hosting_status, web_desa_kelurahan.status, web_desa_kelurahan.tanggal_berakhir, web_desa_kelurahan.sisa_hari, web_desa_kelurahan.dikelola_kominfo, web_desa_kelurahan.keterangan, platforms.nama_platform as platform_name')
+        $model->select('web_desa_kelurahan.id, web_desa_kelurahan.desa_kelurahan, web_desa_kelurahan.kecamatan, web_desa_kelurahan.domain, web_desa_kelurahan.ip_address, web_desa_kelurahan.hosting_provider, web_desa_kelurahan.hosting_status, web_desa_kelurahan.status, web_desa_kelurahan.tanggal_berakhir, web_desa_kelurahan.is_auto_renew, web_desa_kelurahan.sisa_hari, web_desa_kelurahan.dikelola_kominfo, web_desa_kelurahan.keterangan, platforms.nama_platform as platform_name')
             ->join('platforms', 'platforms.id = web_desa_kelurahan.platform_id', 'left');
 
         if ($search !== '') {
@@ -151,13 +151,15 @@ class WebDesaKelurahanController extends BaseController
 
         $domain = $this->request->getPost('domain');
 
-        $expirationDate = $this->websiteService->determineExpirationDate($website['desa_kelurahan'], $domain, null);
+        $domainSync = $this->websiteService->determineDomainSyncData($website['desa_kelurahan'], $domain, null);
+        $expirationDate = $domainSync['expiration_date'];
         $hostingInfo = $this->websiteService->getHostingInfo($domain, $website['ip_address'] ?? null, $website['hosting_provider'] ?? null);
 
         $data = [
             'domain'           => $domain,
-            'status'           => $this->request->getPost('status'),
+            'status'           => $domainSync['is_auto_renew'] ? 'NONAKTIF' : $this->request->getPost('status'),
             'tanggal_berakhir' => $expirationDate,
+            'is_auto_renew'    => $domainSync['is_auto_renew'] ? 1 : 0,
             'platform_id'      => $this->request->getPost('platform_id') ?: null,
             'dikelola_kominfo' => $this->request->getPost('dikelola_kominfo'),
             'keterangan'       => $this->request->getPost('keterangan'),
@@ -186,16 +188,22 @@ class WebDesaKelurahanController extends BaseController
             return $this->response->setJSON(['status' => 'error', 'message' => 'Data not found']);
         }
 
-        // 1. Sync Domain Expiration
-        $newDate = $this->websiteService->determineExpirationDate($website['desa_kelurahan'], $website['domain'], null);
+        // 1. Sync Domain Expiration & RDAP Status
+        $domainSync = $this->websiteService->determineDomainSyncData($website['desa_kelurahan'], $website['domain'], null);
+        $newDate = $domainSync['expiration_date'];
         
         // 2. Sync Hosting Info
         $hostingInfo = $this->websiteService->getHostingInfo($website['domain'], $website['ip_address'] ?? null, $website['hosting_provider'] ?? null);
 
-        $updateData = [];
+        $updateData = [
+            'is_auto_renew' => $domainSync['is_auto_renew'] ? 1 : 0,
+        ];
         if ($newDate) {
             $updateData['tanggal_berakhir'] = $newDate;
             $updateData['sisa_hari'] = $this->websiteService->calculateDaysRemaining($newDate);
+        }
+        if ($domainSync['is_auto_renew']) {
+            $updateData['status'] = 'NONAKTIF';
         }
         
         if ($hostingInfo) {
@@ -217,6 +225,7 @@ class WebDesaKelurahanController extends BaseController
             'hosting_provider' => $updatedWebsite['hosting_provider'] ?: '-',
             'hosting_status' => $updatedWebsite['hosting_status'] ?: 'UNKNOWN',
             'web_status' => $updatedWebsite['status'] ?: 'NONAKTIF',
+            'is_auto_renew' => (bool) ($updatedWebsite['is_auto_renew'] ?? false),
             'message' => 'Data website dan hosting berhasil disinkronkan'
         ]);
     }

@@ -21,6 +21,7 @@ class WebDesaKelurahanModel extends Model
         'hosting_status',
         'status',
         'tanggal_berakhir',
+        'is_auto_renew',
         'sisa_hari',
         'platform_id',
         'dikelola_kominfo',

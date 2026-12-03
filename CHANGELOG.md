@@ -3,6 +3,16 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [3 Desember 2026] — Pemetaan Status RDAP Auto Renew pada Website Desa
+
+- **Fitur**: Pemetaan status RDAP PANDI `auto renew period` menjadi status `NONAKTIF` dan penambahan penanda `Auto Renew` di bawah tanggal berakhir pada modul Website Desa dan Kelurahan:
+  - Menambahkan `fetchPandiDomainInfo()`, `isAutoRenewStatus()`, dan `determineDomainSyncData()` pada [`WebsiteService.php`](app/Domains/Website/Services/WebsiteService.php) untuk membaca array `status` dari RDAP PANDI selain tanggal kedaluwarsa.
+  - Menambahkan kolom `is_auto_renew` melalui migrasi [`2026-12-03-085000_AddIsAutoRenewToWebDesaKelurahan.php`](app/Database/Migrations/2026-12-03-085000_AddIsAutoRenewToWebDesaKelurahan.php) serta mendaftarkannya pada [`WebDesaKelurahanModel.php`](app/Domains/Website/Models/WebDesaKelurahanModel.php).
+  - Memperbarui [`WebDesaKelurahanController.php`](app/Domains/Website/Controllers/WebDesaKelurahanController.php) (`index`, `update`, dan `syncExpiration`) serta [`SyncAllCommand.php`](app/Commands/SyncAllCommand.php) (`syncWebExpirations`) agar domain berstatus `auto renew period` otomatis dipetakan ke `NONAKTIF` dan menyimpan penanda `is_auto_renew`.
+  - Menampilkan keterangan `Auto Renew` di bawah kolom Tanggal Berakhir (baik render awal maupun setelah sinkronisasi AJAX) pada [`index.php`](app/Views/web_desa_kelurahan/index.php).
+
+---
+
 # [30 November 2026] — Penyeragaman Resolusi Sub-Unit Kerja Definitif dan Plt
 
 - **Perbaikan Resolusi Provider Hosting Website**:

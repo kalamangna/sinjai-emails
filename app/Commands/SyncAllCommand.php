@@ -282,13 +282,19 @@ class SyncAllCommand extends BaseCommand
                 $existingIp       = $website['ip_address'] ?? null;
                 $existingProvider = $website['hosting_provider'] ?? null;
 
-                $newDate     = $websiteService->determineExpirationDate($website['desa_kelurahan'], $website['domain'], null);
+                $domainSync  = $websiteService->determineDomainSyncData($website['desa_kelurahan'], $website['domain'], null);
+                $newDate     = $domainSync['expiration_date'];
                 $hostingInfo = $websiteService->getHostingInfo($website['domain'], $existingIp, $existingProvider);
 
-                $updateData = [];
+                $updateData = [
+                    'is_auto_renew' => $domainSync['is_auto_renew'] ? 1 : 0,
+                ];
                 if ($newDate) {
                     $updateData['tanggal_berakhir'] = $newDate;
                     $updateData['sisa_hari'] = $websiteService->calculateDaysRemaining($newDate);
+                }
+                if ($domainSync['is_auto_renew']) {
+                    $updateData['status'] = 'NONAKTIF';
                 }
                 if ($hostingInfo) {
                     $updateData['ip_address'] = $hostingInfo['ip'];
@@ -298,7 +304,8 @@ class SyncAllCommand extends BaseCommand
 
                 if (!empty($updateData)) {
                     $webDesaModel->update($website['id'], $updateData);
-                    CLI::write(($newDate ?: 'No Expir') . " | IP: " . ($hostingInfo['ip'] ?: 'None') . " | ISP: " . ($hostingInfo['provider'] ?: 'None') . " | Port: " . $hostingInfo['status'], 'green');
+                    $rdapNote = $domainSync['is_auto_renew'] ? ' | RDAP: AUTO RENEW -> NONAKTIF' : '';
+                    CLI::write(($newDate ?: 'No Expir') . " | IP: " . ($hostingInfo['ip'] ?: 'None') . " | ISP: " . ($hostingInfo['provider'] ?: 'None') . " | Port: " . $hostingInfo['status'] . $rdapNote, 'green');
                     $this->syncStats['website']['success']++;
                 } else {
                     CLI::write('FAILED', 'red');
