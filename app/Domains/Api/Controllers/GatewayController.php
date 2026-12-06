@@ -238,4 +238,99 @@ class GatewayController extends BaseController
 
         return $builder;
     }
+
+    /**
+     * Daftar website OPD, Kecamatan, Kelurahan, dan Desa untuk sinkronisasi WebMon.
+     */
+    public function listWebsites()
+    {
+        $db = \Config\Database::connect();
+
+        $desaKelurahan = $db->table('web_desa_kelurahan w')
+            ->select('w.kecamatan, w.desa_kelurahan, w.domain, w.status, w.keterangan, p.nama_platform as platform')
+            ->join('platforms p', 'p.id = w.platform_id', 'left')
+            ->where('w.domain IS NOT NULL')
+            ->where('w.domain !=', '')
+            ->get()
+            ->getResultArray();
+
+        $opdRows = $db->table('web_opd w')
+            ->select('uk.nama_unit_kerja, w.domain, w.status, w.keterangan, p.nama_platform as platform')
+            ->join('unit_kerja uk', 'uk.id = w.unit_kerja_id', 'inner')
+            ->join('platforms p', 'p.id = w.platform_id', 'left')
+            ->where('w.domain IS NOT NULL')
+            ->where('w.domain !=', '')
+            ->get()
+            ->getResultArray();
+
+        $websites = [];
+
+        foreach ($desaKelurahan as $row) {
+            $domain = strtolower(trim((string) preg_replace('#^https?://#i', '', (string) $row['domain']), "/ \t\r\n"));
+            if ($domain === '') {
+                continue;
+            }
+
+            $isKelurahan = stripos((string) $row['desa_kelurahan'], 'KELURAHAN') !== false;
+            $category = $isKelurahan ? 'kelurahan' : 'desa';
+            $kecamatan = ucwords(strtolower(trim((string) $row['kecamatan'])));
+            $parentRegion = str_starts_with(strtolower($kecamatan), 'kecamatan') ? $kecamatan : "Kecamatan {$kecamatan}";
+
+            $platform = $row['platform'] ?: null;
+            if ($platform === 'KOMINFO') {
+                $platform = $isKelurahan ? 'CMS Kelurahan' : 'CMS Desa';
+            }
+
+            $websites[] = [
+                'name' => $this->formatTitleName((string) $row['desa_kelurahan']),
+                'domain' => $domain,
+                'category' => $category,
+                'parent_region' => $parentRegion,
+                'platform' => $platform,
+                'status' => strtoupper(trim((string) $row['status'])),
+                'keterangan' => $row['keterangan'] ?: null,
+            ];
+        }
+
+        foreach ($opdRows as $row) {
+            $domain = strtolower(trim((string) preg_replace('#^https?://#i', '', (string) $row['domain']), "/ \t\r\n"));
+            if ($domain === '') {
+                continue;
+            }
+
+            $rawName = (string) $row['nama_unit_kerja'];
+            $isKecamatan = preg_match('/^(kantor\s+)?kecamatan\b/i', trim($rawName)) === 1;
+
+            $websites[] = [
+                'name' => $this->formatTitleName($rawName),
+                'domain' => $domain,
+                'category' => $isKecamatan ? 'kecamatan' : 'opd',
+                'parent_region' => $isKecamatan ? 'Kabupaten Sinjai' : 'Pemerintah Kabupaten Sinjai',
+                'platform' => $row['platform'] ?: ($isKecamatan ? 'CMS Kecamatan' : 'CMS OPD'),
+                'status' => strtoupper(trim((string) $row['status'])),
+                'keterangan' => $row['keterangan'] ?: null,
+            ];
+        }
+
+        return $this->respond([
+            'status' => 'success',
+            'count' => count($websites),
+            'data' => $websites,
+        ]);
+    }
+
+    /**
+     * Merapikan kapitalisasi nama instansi atau wilayah dengan menjaga kata hubung dan akronim.
+     */
+    private function formatTitleName(string $raw): string
+    {
+        $title = ucwords(mb_strtolower(trim($raw)));
+        $title = str_replace(' Dan ', ' dan ', $title);
+
+        return (string) preg_replace_callback(
+            '/\b(Rsud|Dprd|Bpbd|Bappeda|Bpkad|Bkpsdma|Dukcapil|Ppid|Ukm|Sdm|Sda)\b/i',
+            static fn (array $matches): string => strtoupper($matches[1]),
+            $title
+        );
+    }
 }

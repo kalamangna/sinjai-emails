@@ -3,6 +3,10 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [6 Desember 2026] — Endpoint Daftar Website untuk WebMon
+
+- **Fitur**: Menambahkan rute `GET /api/v1/websites` pada [`Routes.php`](app/Config/Routes.php) dan `GatewayController::listWebsites()` pada [`GatewayController.php`](app/Domains/Api/Controllers/GatewayController.php) untuk menyediakan daftar domain OPD, Kecamatan, Kelurahan, dan Desa beserta platform dan statusnya melalui API Gateway.
+
 # [3 Desember 2026] — Pemetaan Status RDAP Auto Renew pada Website Desa
 
 - **Fitur**: Pemetaan status RDAP PANDI `auto renew period` menjadi status `NONAKTIF` dan penambahan penanda `Auto Renew` di bawah tanggal berakhir pada modul Website Desa dan Kelurahan:

@@ -54,6 +54,7 @@ $routes->group('api/v1', ['filter' => ['api_gateway', 'throttle']], function ($r
     $routes->get('pppk-pw', '\App\Domains\Api\Controllers\GatewayController::listPppkParuh');
     $routes->get('pns', '\App\Domains\Api\Controllers\GatewayController::listPns');
     $routes->get('unit/(:num)', '\App\Domains\Api\Controllers\GatewayController::listByUnit/$1');
+    $routes->get('websites', '\App\Domains\Api\Controllers\GatewayController::listWebsites');
 });
 
 // Eksekusi Antrean Asinkron Internal (Khusus Admin & Super Admin)
