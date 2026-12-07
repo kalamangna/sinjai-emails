@@ -43,17 +43,17 @@
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex items-center justify-center p-6">
+<body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-sm">
         <!-- Branding -->
-        <div class="text-center mb-8">
+        <div class="text-center mb-6 sm:mb-8">
             <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-12 h-12 object-contain mx-auto mb-4">
             <h1 class="text-xl font-bold text-slate-800 uppercase tracking-tight">sinjai<span class="text-slate-700">emails</span></h1>
             <p class="text-[10px] font-bold text-slate-700 uppercase tracking-widest mt-1">identitas digital</p>
         </div>
 
         <!-- Login Card -->
-        <div class="bg-white border border-slate-200 rounded-lg p-8 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm">
             <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2">Masuk ke Sistem</h2>
 
             <form action="<?= site_url('auth/attemptLogin') ?>" method="POST" class="space-y-4">
@@ -66,7 +66,7 @@
                             <i class="fas fa-user text-xs"></i>
                         </span>
                         <input type="text" name="username" id="username" value="<?= old('username') ?>" required autofocus
-                            class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
+                            class="block w-full h-10 pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
                             placeholder="admin">
                     </div>
                 </div>
@@ -78,7 +78,7 @@
                             <i class="fas fa-lock text-xs"></i>
                         </span>
                         <input type="password" name="password" id="password" required
-                            class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
+                            class="block w-full h-10 pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
                             placeholder="••••••••">
                     </div>
                 </div>

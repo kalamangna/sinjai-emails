@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="<?= $meta_robots ?? 'noindex, follow' ?>">
     <title><?= $title ?? 'Helpdesk' ?> | Sistem Identitas Digital</title>
 

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? 'Sistem Identitas Digital' ?> | Pemerintah Kabupaten Sinjai</title>
 
     <meta name="description" content="Portal Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai. Akses layanan integrasi data email, verifikasi dokumen TTE, dan helpdesk.">
@@ -55,7 +55,7 @@
 
     <!-- Header / Navbar -->
     <header class="w-full bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shrink-0">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <img src="<?= base_url('logo.png') ?>" alt="Logo Kabupaten Sinjai" class="w-10 h-10 object-contain drop-shadow-sm">
                 <div>
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <div>
-                <a href="<?= site_url('login') ?>" id="nav-login-btn" class="btn btn-solid flex items-center gap-2">
+                <a href="<?= site_url('login') ?>" id="nav-login-btn" class="btn btn-solid h-10 inline-flex items-center gap-2 px-4">
                     <i class="fas fa-sign-in-alt text-[10px]"></i> Masuk
                 </a>
             </div>
@@ -72,7 +72,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="w-full max-w-5xl mx-auto px-6 py-12 flex-grow flex flex-col items-center justify-center z-10 relative">
+    <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-grow flex flex-col items-center justify-center z-10 relative">
         
         <!-- Hero Section -->
         <div class="text-center max-w-3xl space-y-4 mb-10">

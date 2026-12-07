@@ -8,8 +8,8 @@
         @apply text-slate-400 font-normal;
     }
 
-    /* Cegah auto-zoom browser mobile saat fokus ke elemen form */
-    @media (max-width: 767px) {
+    /* Cegah auto-zoom browser mobile dan tablet saat fokus ke elemen form */
+    @media (max-width: 1023px) {
         :root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
         :root select,
         :root textarea,

@@ -3,6 +3,12 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [7 Desember 2026] — Perapian Responsivitas Mobile dan Tablet
+
+- **Perbaikan**: Menghapus penguncian zoom (`maximum-scale=1.0, user-scalable=no`) pada 8 halaman publik dan autentikasi (`landing.php`, `verify_pdf.php`, `verify.php`, `portal_pk_login.php`, `public_success.php`, `public_form.php`, `portal_pk_dashboard.php`, `error.php`) serta memperluas aturan anti auto-zoom `font-size: 16px` pada [`input.css`](public/css/input.css) hingga `max-width: 1023px`.
+- **Perbaikan**: Memperbesar target sentuh pagination mobile (`40px`, `flex-wrap`) pada [`slate.php`](app/Views/Pagers/slate.php), menambahkan padding kontainer pada `#global-loading` ([`main.php`](app/Views/layouts/main.php), [`verify_pdf.php`](app/Views/email/verify_pdf.php)), serta merapikan spasi dan tinggi kontrol pada [`landing.php`](app/Views/home/landing.php) dan [`login.php`](app/Views/auth/login.php).
+- **Perbaikan**: Menyesuaikan grid filter pada layar tablet (`md:col-span-6`) pada [`email/index.php`](app/Views/email/index.php) dan [`web_desa_kelurahan/index.php`](app/Views/web_desa_kelurahan/index.php) agar tombol dan dropdown memiliki ruang proporsional.
+
 # [6 Desember 2026] — Endpoint Daftar Website untuk WebMon
 
 - **Fitur**: Menambahkan rute `GET /api/v1/websites` pada [`Routes.php`](app/Config/Routes.php) dan `GatewayController::listWebsites()` pada [`GatewayController.php`](app/Domains/Api/Controllers/GatewayController.php) untuk menyediakan daftar domain OPD, Kecamatan, Kelurahan, dan Desa beserta platform dan statusnya melalui API Gateway.

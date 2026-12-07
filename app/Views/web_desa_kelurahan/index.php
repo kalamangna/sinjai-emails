@@ -124,7 +124,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
         <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                <div class="md:col-span-4 lg:col-span-4">
+                <div class="md:col-span-6 lg:col-span-4">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Pencarian</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
@@ -134,7 +134,7 @@
                     </div>
                 </div>
 
-                <div class="md:col-span-2 lg:col-span-2">
+                <div class="md:col-span-6 lg:col-span-2">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Tipe</label>
                     <select id="filter-type" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                         <option value="">Semua Tipe</option>
@@ -143,7 +143,7 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-3 lg:col-span-3">
+                <div class="md:col-span-6 lg:col-span-3">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Platform</label>
                     <select id="filter-platform" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                         <option value="">Semua Platform</option>
@@ -154,7 +154,7 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-3 lg:col-span-3">
+                <div class="md:col-span-6 lg:col-span-3">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Status</label>
                     <div class="flex items-center gap-2">
                         <select id="filter-status" class="flex-1 block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">

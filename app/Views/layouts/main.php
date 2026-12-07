@@ -187,7 +187,7 @@
         });
     </script>
     <!-- Global Loading Overlay -->
-    <div id="global-loading" class="fixed inset-0 z-[9999] hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
+    <div id="global-loading" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
         <div class="bg-white p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 max-w-xs w-full border border-white/20">
             <div class="relative">
                 <div class="w-12 h-12 border-4 border-slate-100 rounded-full"></div>

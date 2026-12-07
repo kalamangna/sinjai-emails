@@ -1070,9 +1070,9 @@ input::placeholder,
   color: rgb(148 163 184 / var(--tw-text-opacity, 1));
 }
 
-/* Cegah auto-zoom browser mobile saat fokus ke elemen form */
+/* Cegah auto-zoom browser mobile dan tablet saat fokus ke elemen form */
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   :root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
         :root select,
         :root textarea,
@@ -2095,10 +2095,6 @@ input::placeholder,
   margin-bottom: 1.5rem;
 }
 
-.mb-8 {
-  margin-bottom: 2rem;
-}
-
 .ml-0\.5 {
   margin-left: 0.125rem;
 }
@@ -2633,8 +2629,8 @@ input::placeholder,
   min-width: 280px;
 }
 
-.min-w-\[32px\] {
-  min-width: 32px;
+.min-w-\[40px\] {
+  min-width: 40px;
 }
 
 .min-w-\[650px\] {
@@ -4599,6 +4595,11 @@ input::placeholder,
   padding-bottom: 0.75rem;
 }
 
+.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
@@ -4612,6 +4613,11 @@ input::placeholder,
 .py-6 {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
+}
+
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 }
 
 .pb-1 {
@@ -6284,6 +6290,10 @@ input::placeholder,
     display: none;
   }
 
+  .sm\:\!h-8 {
+    height: 2rem !important;
+  }
+
   .sm\:h-16 {
     height: 4rem;
   }
@@ -6308,6 +6318,10 @@ input::placeholder,
     max-height: 450px;
   }
 
+  .sm\:\!w-8 {
+    width: 2rem !important;
+  }
+
   .sm\:w-1\/2 {
     width: 50%;
   }
@@ -6318,6 +6332,10 @@ input::placeholder,
 
   .sm\:w-auto {
     width: auto;
+  }
+
+  .sm\:min-w-\[32px\] {
+    min-width: 32px;
   }
 
   .sm\:max-w-\[180px\] {
@@ -6393,6 +6411,16 @@ input::placeholder,
   .sm\:py-0 {
     padding-top: 0px;
     padding-bottom: 0px;
+  }
+
+  .sm\:py-12 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .sm\:py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
 
   .sm\:pr-2 {

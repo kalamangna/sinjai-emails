@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="<?= $meta_robots ?? 'noindex, follow' ?>">
     <title><?= $title ?? 'Verifikasi PDF' ?> | Sistem Identitas Digital</title>
 
@@ -81,7 +81,7 @@
                         <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-2">Sandi (Opsional)</label>
                         <input type="password" id="password" name="password" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Sandi PDF jika terenkripsi">
                     </div>
-                    <button type="submit" class="w-full sm:w-auto btn btn-solid flex items-center justify-center gap-2 h-[38px] shrink-0">
+                    <button type="submit" class="w-full sm:w-auto btn btn-solid flex items-center justify-center gap-2 h-10 shrink-0">
                         <i class="fas fa-shield-alt text-xs"></i> Verifikasi PDF
                     </button>
                 </div>
@@ -101,7 +101,7 @@
     </div>
 
     <!-- Global Loading Overlay -->
-    <div id="global-loading" class="fixed inset-0 z-[9999] hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
+    <div id="global-loading" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
         <div class="bg-white p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-4 max-w-xs w-full border border-white/20">
             <div class="relative">
                 <div class="w-12 h-12 border-4 border-slate-100 rounded-full"></div>
