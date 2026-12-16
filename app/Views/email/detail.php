@@ -636,9 +636,9 @@ if ((int)$parentId === 348) {
             const pltProfileUrl = `${profileUrl}/plt`;
             const qrBaseUrl = '<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>';
             const qrBaseClean = qrBaseUrl.replace(/\/$/, '');
-            if (qrcodeImage) qrcodeImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(profileUrl)}`;
+            if (qrcodeImage) qrcodeImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&ecc=H&data=${encodeURIComponent(profileUrl)}`;
             if (qrcodeLink) qrcodeLink.href = profileUrl;
-            if (qrcodePltImage) qrcodePltImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pltProfileUrl)}`;
+            if (qrcodePltImage) qrcodePltImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&ecc=H&data=${encodeURIComponent(pltProfileUrl)}`;
             if (qrcodePltLink) qrcodePltLink.href = pltProfileUrl;
             if (qrcodeCard) qrcodeCard.classList.remove('hidden');
         } else if (qrcodeCard) {
@@ -724,7 +724,7 @@ if ((int)$parentId === 348) {
                 ? `<?= site_url('verifikasi/') ?>${hash}/plt`
                 : `<?= site_url('verifikasi/') ?>${hash}`;
             const qrBaseClean = ('<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>').replace(/\/$/, '');
-            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=600x600&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=600x600&ecc=H&margin=6&data=${encodeURIComponent(verifyUrl)}`;
             const logoSrc = '<?= base_url('logo.png') ?>';
 
             const [qrImg, logoImg] = await Promise.all([
@@ -746,7 +746,7 @@ if ((int)$parentId === 348) {
             const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
 
             const scale = 3;
-            const width = 760;
+            const width = 600;
             const height = 220;
             const canvas = document.createElement('canvas');
             canvas.width = width * scale;
@@ -765,7 +765,7 @@ if ((int)$parentId === 348) {
 
             // Backing putih di area QR agar tetap mudah dipindai di atas kertas berwarna
             const qrSize = 168;
-            const qrX = 24;
+            const qrX = 20;
             const qrY = 26;
             drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 10);
             ctx.fillStyle = '#ffffff';
@@ -773,11 +773,11 @@ if ((int)$parentId === 348) {
             ctx.imageSmoothingEnabled = false;
             ctx.drawImage(qrImg, qrX + 4, qrY + 4, qrSize - 8, qrSize - 8);
 
-            // Logo tengah QR
-            const badgeSize = 42;
+            // Logo tengah QR (ukuran dibatasi agar tetap mudah dipindai dengan ECC High)
+            const badgeSize = 34;
             const badgeX = qrX + (qrSize - badgeSize) / 2;
             const badgeY = qrY + (qrSize - badgeSize) / 2;
-            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 8);
+            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 6);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.strokeStyle = '#e2e8f0';
@@ -785,11 +785,11 @@ if ((int)$parentId === 348) {
             ctx.stroke();
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(logoImg, badgeX + 5, badgeY + 5, badgeSize - 10, badgeSize - 10);
+            ctx.drawImage(logoImg, badgeX + 4, badgeY + 4, badgeSize - 8, badgeSize - 8);
 
             // Blok teks (Jabatan + Nama)
-            const textX = 216;
-            const maxTextWidth = width - textX - 24;
+            const textX = 208;
+            const maxTextWidth = width - textX - 20;
 
             const labelFont = '500 14px Inter, system-ui, -apple-system, sans-serif';
             const jabatanFont = '600 17px Inter, system-ui, -apple-system, sans-serif';
