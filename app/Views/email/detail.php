@@ -746,9 +746,10 @@ if ((int)$parentId === 348) {
             const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
 
             const scale = 3;
-            const width = 420;
-            const padX = 14;
-            const padY = 14;
+            const width = 450;
+            const borderInset = 6;
+            const padX = borderInset + 12;
+            const padY = borderInset + 10;
             const qrTextGap = 14;
 
             const labelFont = '500 11.5px Inter, system-ui, -apple-system, sans-serif';
@@ -772,29 +773,28 @@ if ((int)$parentId === 348) {
             };
 
             // Pass 1: estimasi awal ukuran QR agar tinggi QR sejajar dengan tinggi blok teks
-            let qrSize = 104;
+            let qrSize = 96;
             let layout = computeTextLayout(width - (padX * 2) - qrSize - qrTextGap);
-            qrSize = Math.max(96, layout.blockH + 6);
+            qrSize = Math.max(92, layout.blockH + 6);
 
             // Pass 2: hitung ulang wrapping teks dengan lebar akhir setelah qrSize menyesuaikan
             const textX = padX + qrSize + qrTextGap;
             const maxTextWidth = width - textX - padX;
             layout = computeTextLayout(maxTextWidth);
-            qrSize = Math.max(96, layout.blockH + 6);
+            qrSize = Math.max(92, layout.blockH + 6);
 
-            // Minimal rasio 2.8:1 (420x150) agar seluruh border masuk utuh ke cropper BeSign/SRIKANDI
-            const height = Math.max(150, qrSize + (padY * 2));
+            // Rasio ~3.21:1 (450x140) dengan borderInset 6px agar seluruh border aman di dalam cropper
+            const height = Math.max(140, qrSize + (padY * 2));
             const canvas = document.createElement('canvas');
             canvas.width = width * scale;
             canvas.height = height * scale;
             const ctx = canvas.getContext('2d');
             ctx.scale(scale, scale);
 
-            // Latar putih solid dengan sudut membulat dan border tipis
-            ctx.clearRect(0, 0, width, height);
-            drawRoundedRectPath(ctx, 2, 2, width - 4, height - 4, 12);
+            // Latar putih penuh agar hasil crop selalu bersih, plus border dengan margin luar 6px
             ctx.fillStyle = '#ffffff';
-            ctx.fill();
+            ctx.fillRect(0, 0, width, height);
+            drawRoundedRectPath(ctx, borderInset, borderInset, width - (borderInset * 2), height - (borderInset * 2), 10);
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 2;
             ctx.stroke();
