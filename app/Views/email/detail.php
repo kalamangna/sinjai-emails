@@ -496,14 +496,14 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <div class="flex flex-col gap-2 w-full">
-                            <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1">
                                 <i class="fas fa-qrcode"></i>
-                                <span><?= !empty($email['jabatan_plt']) ? 'Unduh QR Definitif' : 'Unduh QR PNG' ?></span>
+                                <span>Unduh QR</span>
                             </button>
-                            <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1">
                                 <i class="fas fa-download"></i>
-                                <span><?= !empty($email['jabatan_plt']) ? 'Unduh Spesimen Definitif' : 'Unduh Spesimen PNG' ?></span>
+                                <span>Unduh Spesimen</span>
                             </button>
                         </div>
                     </div>
@@ -519,14 +519,14 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <div class="flex flex-col gap-2 w-full">
-                            <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1">
                                 <i class="fas fa-qrcode"></i>
-                                <span>Unduh QR Plt</span>
+                                <span>Unduh QR</span>
                             </button>
-                            <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1">
                                 <i class="fas fa-download"></i>
-                                <span>Unduh Spesimen Plt</span>
+                                <span>Unduh Spesimen</span>
                             </button>
                         </div>
                     </div>
@@ -781,6 +781,8 @@ if ((int)$parentId === 348) {
         try {
             const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
             const size = 600;
+            const borderInset = 12;
+            const qrPad = 28;
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
@@ -788,7 +790,12 @@ if ((int)$parentId === 348) {
 
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, size, size);
-            drawQrWithLogo(ctx, qrImg, logoImg, 0, 0, size);
+            drawRoundedRectPath(ctx, borderInset, borderInset, size - (borderInset * 2), size - (borderInset * 2), 24);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            drawQrWithLogo(ctx, qrImg, logoImg, qrPad, qrPad, size - (qrPad * 2));
 
             const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
             const suffix = isPlt ? '_plt' : '';

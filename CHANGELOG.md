@@ -5,6 +5,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
 
+- **Perbaikan**: Memperkecil ukuran tombol unduh QR dan spesimen menjadi `btn-xs` sejajar horizontal serta menambahkan border sudut membulat (`#334155`) pada hasil unduhan QR Code di [`detail.php`](app/Views/email/detail.php).
 - **Fitur**: Menambahkan tombol unduh QR Code saja (`Unduh QR PNG`, atau terpisah `Unduh QR Definitif` dan `Unduh QR Plt` bila memiliki Plt) berukuran `600x600` px berlogo Pemkab dengan `ecc=H` pada [`detail.php`](app/Views/email/detail.php).
 - **Perbaikan**: Menyesuaikan kanvas spesimen TTE pada [`detail.php`](app/Views/email/detail.php) ke rasio `3.21:1` (`450x140`, output 3x `1350x420` px) dengan margin luar `6px` di sekeliling border agar keempat sisi border masuk utuh ke dalam *cropper* BeSign/SRIKANDI.
 - **Perbaikan**: Menyesuaikan rasio minimum spesimen TTE pada [`detail.php`](app/Views/email/detail.php) menjadi `2.8:1` (`420x150`, output 3x `1260x450` px) agar seluruh border masuk utuh ke dalam *cropper* BeSign/SRIKANDI tanpa terpotong.
