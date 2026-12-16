@@ -496,10 +496,16 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center gap-1.5">
-                            <i class="fas fa-download"></i>
-                            <span><?= !empty($email['jabatan_plt']) ? 'Unduh Spesimen Definitif' : 'Unduh Spesimen PNG' ?></span>
-                        </button>
+                        <div class="flex flex-col gap-2 w-full">
+                            <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="fas fa-qrcode"></i>
+                                <span><?= !empty($email['jabatan_plt']) ? 'Unduh QR Definitif' : 'Unduh QR PNG' ?></span>
+                            </button>
+                            <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="fas fa-download"></i>
+                                <span><?= !empty($email['jabatan_plt']) ? 'Unduh Spesimen Definitif' : 'Unduh Spesimen PNG' ?></span>
+                            </button>
+                        </div>
                     </div>
                     <?php if (!empty($email['jabatan_plt'])): ?>
                     <div id="qrcode-plt-wrapper" class="flex flex-col items-center gap-2">
@@ -513,10 +519,16 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center gap-1.5">
-                            <i class="fas fa-download"></i>
-                            <span>Unduh Spesimen Plt</span>
-                        </button>
+                        <div class="flex flex-col gap-2 w-full">
+                            <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="fas fa-qrcode"></i>
+                                <span>Unduh QR Plt</span>
+                            </button>
+                            <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="fas fa-download"></i>
+                                <span>Unduh Spesimen Plt</span>
+                            </button>
+                        </div>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -710,6 +722,85 @@ if ((int)$parentId === 348) {
         ctx.closePath();
     }
 
+    async function fetchQrAndLogoAssets(mode, hash) {
+        const isPlt = (mode === 'plt');
+        const verifyUrl = isPlt
+            ? `<?= site_url('verifikasi/') ?>${hash}/plt`
+            : `<?= site_url('verifikasi/') ?>${hash}`;
+        const qrBaseClean = ('<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>').replace(/\/$/, '');
+        const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=600x600&ecc=H&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+        const logoSrc = '<?= base_url('logo.png') ?>';
+
+        const [qrImg, logoImg] = await Promise.all([
+            loadImageCors(qrSrc),
+            loadImageCors(logoSrc)
+        ]);
+
+        return { isPlt, qrImg, logoImg };
+    }
+
+    function drawQrWithLogo(ctx, qrImg, logoImg, qrX, qrY, qrSize) {
+        drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(qrImg, qrX + 2, qrY + 2, qrSize - 4, qrSize - 4);
+
+        // Logo tengah QR proporsional (~21% lebar QR agar aman dipindai dengan ECC High)
+        const badgeSize = Math.max(20, Math.round(qrSize * 0.21));
+        const badgeX = qrX + (qrSize - badgeSize) / 2;
+        const badgeY = qrY + (qrSize - badgeSize) / 2;
+        drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(logoImg, badgeX + 2, badgeY + 2, badgeSize - 4, badgeSize - 4);
+    }
+
+    function triggerCanvasDownload(canvas, filename) {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }
+
+    async function downloadQrOnly(mode, btn) {
+        const hash = '<?= esc($verification_hash ?? '', 'js') ?>';
+        if (!hash) return;
+
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyiapkan...</span>';
+
+        try {
+            const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
+            const size = 600;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            drawQrWithLogo(ctx, qrImg, logoImg, 0, 0, size);
+
+            const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
+            const suffix = isPlt ? '_plt' : '';
+            triggerCanvasDownload(canvas, `qr_${username}${suffix}.png`);
+        } catch (err) {
+            alert('QR Code gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+    }
+
     async function downloadSpecimen(mode, btn) {
         const hash = '<?= esc($verification_hash ?? '', 'js') ?>';
         if (!hash) return;
@@ -719,18 +810,7 @@ if ((int)$parentId === 348) {
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyiapkan...</span>';
 
         try {
-            const isPlt = (mode === 'plt');
-            const verifyUrl = isPlt
-                ? `<?= site_url('verifikasi/') ?>${hash}/plt`
-                : `<?= site_url('verifikasi/') ?>${hash}`;
-            const qrBaseClean = ('<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>').replace(/\/$/, '');
-            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=600x600&ecc=H&margin=6&data=${encodeURIComponent(verifyUrl)}`;
-            const logoSrc = '<?= base_url('logo.png') ?>';
-
-            const [qrImg, logoImg] = await Promise.all([
-                loadImageCors(qrSrc),
-                loadImageCors(logoSrc)
-            ]);
+            const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
 
             const toTitleCase = (str) => str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
             const rawName = ('<?= esc($email['name'] ?? '', 'js') ?>'.trim()).toUpperCase();
@@ -802,25 +882,7 @@ if ((int)$parentId === 348) {
             // Area QR terpusat vertikal dan tingginya mengikuti tinggi blok teks
             const qrX = padX;
             const qrY = Math.round((height - qrSize) / 2);
-            drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 6);
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
-            ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(qrImg, qrX + 2, qrY + 2, qrSize - 4, qrSize - 4);
-
-            // Logo tengah QR proporsional (~21% lebar QR agar aman dipindai dengan ECC High)
-            const badgeSize = Math.max(20, Math.round(qrSize * 0.21));
-            const badgeX = qrX + (qrSize - badgeSize) / 2;
-            const badgeY = qrY + (qrSize - badgeSize) / 2;
-            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 4);
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(logoImg, badgeX + 2, badgeY + 2, badgeSize - 4, badgeSize - 4);
+            drawQrWithLogo(ctx, qrImg, logoImg, qrX, qrY, qrSize);
 
             // Blok teks (Jabatan + Nama) sejajar vertikal dengan QR
             let cursorY = qrY + Math.round((qrSize - layout.blockH) / 2) + 12;
@@ -847,12 +909,7 @@ if ((int)$parentId === 348) {
 
             const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
             const suffix = isPlt ? '_plt' : '';
-            const link = document.createElement('a');
-            link.download = `spesimen_${username}${suffix}.png`;
-            link.href = canvas.toDataURL('image/png');
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+            triggerCanvasDownload(canvas, `spesimen_${username}${suffix}.png`);
         } catch (err) {
             alert('Spesimen gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
         } finally {
