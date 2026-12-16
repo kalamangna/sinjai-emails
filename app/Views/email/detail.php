@@ -496,6 +496,10 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
+                        <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-download"></i>
+                            <span><?= !empty($email['jabatan_plt']) ? 'Unduh Spesimen Definitif' : 'Unduh Spesimen PNG' ?></span>
+                        </button>
                     </div>
                     <?php if (!empty($email['jabatan_plt'])): ?>
                     <div id="qrcode-plt-wrapper" class="flex flex-col items-center gap-2">
@@ -509,6 +513,10 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
+                        <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline h-10 px-3 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-download"></i>
+                            <span>Unduh Spesimen Plt</span>
+                        </button>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -662,6 +670,165 @@ if ((int)$parentId === 348) {
             badgePimpinan: document.getElementById('badge-pimpinan-opd')
         };
         syncSinglePegawai(nip, btn, elements, email);
+    }
+
+    function loadImageCors(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Gagal memuat gambar'));
+            img.src = src;
+        });
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return ['-'];
+        const lines = [];
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+            const test = current + ' ' + words[i];
+            if (ctx.measureText(test).width <= maxWidth) {
+                current = test;
+            } else {
+                lines.push(current);
+                current = words[i];
+            }
+        }
+        lines.push(current);
+        return lines;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    async function downloadSpecimen(mode, btn) {
+        const hash = '<?= esc($verification_hash ?? '', 'js') ?>';
+        if (!hash) return;
+
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyiapkan...</span>';
+
+        try {
+            const isPlt = (mode === 'plt');
+            const verifyUrl = isPlt
+                ? `<?= site_url('verifikasi/') ?>${hash}/plt`
+                : `<?= site_url('verifikasi/') ?>${hash}`;
+            const qrBaseClean = ('<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>').replace(/\/$/, '');
+            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=320x320&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+            const logoSrc = '<?= base_url('logo.png') ?>';
+
+            const [qrImg, logoImg] = await Promise.all([
+                loadImageCors(qrSrc),
+                loadImageCors(logoSrc)
+            ]);
+
+            const rawName = '<?= esc($email['name'] ?? '', 'js') ?>'.trim();
+            const gelarDepan = '<?= esc($email['gelar_depan'] ?? '', 'js') ?>'.trim();
+            const gelarBelakang = '<?= esc($email['gelar_belakang'] ?? '', 'js') ?>'.trim();
+            const fullName = [
+                gelarDepan ? `${gelarDepan} ${rawName}` : rawName,
+                gelarBelakang
+            ].filter(Boolean).join(', ') || '-';
+
+            const jabatanDefinitif = '<?= esc($email['jabatan'] ?? '', 'js') ?>'.trim();
+            const jabatanPlt = '<?= esc($email['jabatan_plt'] ?? '', 'js') ?>'.trim();
+            const jabatanText = ((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-')).toUpperCase();
+
+            const width = 760;
+            const height = 220;
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            // Latar transparan dengan border tipis
+            ctx.clearRect(0, 0, width, height);
+            drawRoundedRectPath(ctx, 2, 2, width - 4, height - 4, 16);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Backing putih di area QR agar tetap mudah dipindai di atas kertas berwarna
+            const qrSize = 168;
+            const qrX = 24;
+            const qrY = 26;
+            drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 10);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.drawImage(qrImg, qrX + 4, qrY + 4, qrSize - 8, qrSize - 8);
+
+            // Logo tengah QR
+            const badgeSize = 42;
+            const badgeX = qrX + (qrSize - badgeSize) / 2;
+            const badgeY = qrY + (qrSize - badgeSize) / 2;
+            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 8);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.drawImage(logoImg, badgeX + 5, badgeY + 5, badgeSize - 10, badgeSize - 10);
+
+            // Blok teks (Jabatan + Nama)
+            const textX = 216;
+            const maxTextWidth = width - textX - 24;
+
+            ctx.font = '500 15px Inter, system-ui, -apple-system, sans-serif';
+            const jabatanFont = '700 19px Inter, system-ui, -apple-system, sans-serif';
+            const nameFont = '700 20px Inter, system-ui, -apple-system, sans-serif';
+
+            ctx.font = jabatanFont;
+            const jabatanLines = wrapCanvasText(ctx, jabatanText, maxTextWidth).slice(0, 2);
+            ctx.font = nameFont;
+            const nameLines = wrapCanvasText(ctx, fullName, maxTextWidth).slice(0, 2);
+
+            const totalHeight = 24 + (jabatanLines.length * 25) + 10 + (nameLines.length * 26);
+            let cursorY = Math.max(46, Math.round((height - totalHeight) / 2) + 14);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '500 15px Inter, system-ui, -apple-system, sans-serif';
+            ctx.fillText('Ditandatangani secara elektronik oleh:', textX, cursorY);
+            cursorY += 30;
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = jabatanFont;
+            jabatanLines.forEach((line) => {
+                ctx.fillText(line, textX, cursorY);
+                cursorY += 25;
+            });
+
+            cursorY += 8;
+            ctx.fillStyle = '#0f172a';
+            ctx.font = nameFont;
+            nameLines.forEach((line) => {
+                ctx.fillText(line, textX, cursorY);
+                cursorY += 26;
+            });
+
+            const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
+            const suffix = isPlt ? '_plt' : '';
+            const link = document.createElement('a');
+            link.download = `spesimen_${username}${suffix}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (err) {
+            alert('Spesimen gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

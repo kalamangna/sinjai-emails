@@ -5,6 +5,8 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
 
+- **Fitur**: Menambahkan tombol unduh template spesimen TTE per akun (PNG transparan dengan border berisi QR verifikasi berlogo, jabatan, dan nama lengkap) pada kartu QR Code di [`detail.php`](app/Views/email/detail.php), mendukung unduhan terpisah untuk spesimen Definitif (`Unduh Spesimen Definitif`) dan Plt (`Unduh Spesimen Plt`).
+
 - **Keamanan & Fitur**: Mengganti penggunaan NIK pada URL verifikasi publik (`/verifikasi/{token}`) dengan token acak 32 karakter heksadesimal:
   - Menambahkan kolom unik `verification_token` pada tabel `emails` melalui migrasi [`2026-12-16-094000_AddVerificationTokenToEmails.php`](app/Database/Migrations/2026-12-16-094000_AddVerificationTokenToEmails.php) beserta pengisian otomatis untuk seluruh akun yang sudah ada.
   - Memperbarui [`EmailModel.php`](app/Domains/Email/Models/EmailModel.php) untuk menghasilkan `verification_token` otomatis saat pembuatan akun baru (`ensureVerificationToken`) dan menyediakan `resolveVerificationToken()`, serta menyertakan `emails.verification_token` pada [`PkModel::withPegawaiDetails()`](app/Domains/Email/Models/PkModel.php).
