@@ -5,6 +5,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
 
+- **Perbaikan**: Meningkatkan resolusi generator spesimen TTE pada [`detail.php`](app/Views/email/detail.php) menjadi 3x (`2280x660` px, sumber QR `600x600`), menambah jarak antara jabatan dan nama (`28px`), membedakan format penulisan (jabatan *Title Case* `#334155`, nama `UPPERCASE` `#0f172a`), serta menggunakan latar putih solid dengan sudut membulat dan border tipis.
 - **Fitur**: Menambahkan tombol unduh template spesimen TTE per akun (PNG transparan dengan border berisi QR verifikasi berlogo, jabatan, dan nama lengkap) pada kartu QR Code di [`detail.php`](app/Views/email/detail.php), mendukung unduhan terpisah untuk spesimen Definitif (`Unduh Spesimen Definitif`) dan Plt (`Unduh Spesimen Plt`).
 
 - **Keamanan & Fitur**: Mengganti penggunaan NIK pada URL verifikasi publik (`/verifikasi/{token}`) dengan token acak 32 karakter heksadesimal:

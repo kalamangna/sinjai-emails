@@ -724,7 +724,7 @@ if ((int)$parentId === 348) {
                 ? `<?= site_url('verifikasi/') ?>${hash}/plt`
                 : `<?= site_url('verifikasi/') ?>${hash}`;
             const qrBaseClean = ('<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>').replace(/\/$/, '');
-            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=320x320&margin=6&data=${encodeURIComponent(verifyUrl)}`;
+            const qrSrc = `${qrBaseClean}/v1/create-qr-code/?size=600x600&margin=6&data=${encodeURIComponent(verifyUrl)}`;
             const logoSrc = '<?= base_url('logo.png') ?>';
 
             const [qrImg, logoImg] = await Promise.all([
@@ -732,7 +732,8 @@ if ((int)$parentId === 348) {
                 loadImageCors(logoSrc)
             ]);
 
-            const rawName = '<?= esc($email['name'] ?? '', 'js') ?>'.trim();
+            const toTitleCase = (str) => str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+            const rawName = ('<?= esc($email['name'] ?? '', 'js') ?>'.trim()).toUpperCase();
             const gelarDepan = '<?= esc($email['gelar_depan'] ?? '', 'js') ?>'.trim();
             const gelarBelakang = '<?= esc($email['gelar_belakang'] ?? '', 'js') ?>'.trim();
             const fullName = [
@@ -742,18 +743,22 @@ if ((int)$parentId === 348) {
 
             const jabatanDefinitif = '<?= esc($email['jabatan'] ?? '', 'js') ?>'.trim();
             const jabatanPlt = '<?= esc($email['jabatan_plt'] ?? '', 'js') ?>'.trim();
-            const jabatanText = ((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-')).toUpperCase();
+            const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
 
+            const scale = 3;
             const width = 760;
             const height = 220;
             const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = width * scale;
+            canvas.height = height * scale;
             const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
 
-            // Latar transparan dengan border tipis
+            // Latar putih solid dengan sudut membulat dan border tipis
             ctx.clearRect(0, 0, width, height);
             drawRoundedRectPath(ctx, 2, 2, width - 4, height - 4, 16);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 2;
             ctx.stroke();
@@ -765,6 +770,7 @@ if ((int)$parentId === 348) {
             drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 10);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
+            ctx.imageSmoothingEnabled = false;
             ctx.drawImage(qrImg, qrX + 4, qrY + 4, qrSize - 8, qrSize - 8);
 
             // Logo tengah QR
@@ -777,37 +783,40 @@ if ((int)$parentId === 348) {
             ctx.strokeStyle = '#e2e8f0';
             ctx.lineWidth = 1.5;
             ctx.stroke();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(logoImg, badgeX + 5, badgeY + 5, badgeSize - 10, badgeSize - 10);
 
             // Blok teks (Jabatan + Nama)
             const textX = 216;
             const maxTextWidth = width - textX - 24;
 
-            ctx.font = '500 15px Inter, system-ui, -apple-system, sans-serif';
-            const jabatanFont = '700 19px Inter, system-ui, -apple-system, sans-serif';
-            const nameFont = '700 20px Inter, system-ui, -apple-system, sans-serif';
+            const labelFont = '500 14px Inter, system-ui, -apple-system, sans-serif';
+            const jabatanFont = '600 17px Inter, system-ui, -apple-system, sans-serif';
+            const nameFont = '700 21px Inter, system-ui, -apple-system, sans-serif';
+            const jabatanNameGap = 28;
 
             ctx.font = jabatanFont;
             const jabatanLines = wrapCanvasText(ctx, jabatanText, maxTextWidth).slice(0, 2);
             ctx.font = nameFont;
             const nameLines = wrapCanvasText(ctx, fullName, maxTextWidth).slice(0, 2);
 
-            const totalHeight = 24 + (jabatanLines.length * 25) + 10 + (nameLines.length * 26);
-            let cursorY = Math.max(46, Math.round((height - totalHeight) / 2) + 14);
+            const totalHeight = 24 + (jabatanLines.length * 22) + jabatanNameGap + (nameLines.length * 26);
+            let cursorY = Math.max(40, Math.round((height - totalHeight) / 2) + 14);
 
-            ctx.fillStyle = '#475569';
-            ctx.font = '500 15px Inter, system-ui, -apple-system, sans-serif';
+            ctx.fillStyle = '#64748b';
+            ctx.font = labelFont;
             ctx.fillText('Ditandatangani secara elektronik oleh:', textX, cursorY);
-            cursorY += 30;
+            cursorY += 26;
 
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#334155';
             ctx.font = jabatanFont;
             jabatanLines.forEach((line) => {
                 ctx.fillText(line, textX, cursorY);
-                cursorY += 25;
+                cursorY += 22;
             });
 
-            cursorY += 8;
+            cursorY += jabatanNameGap;
             ctx.fillStyle = '#0f172a';
             ctx.font = nameFont;
             nameLines.forEach((line) => {
