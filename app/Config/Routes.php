@@ -21,6 +21,7 @@ $routes->post('auth/attemptLogin', '\App\Domains\Auth\Controllers\AuthController
 $routes->get('logout', '\App\Domains\Auth\Controllers\AuthController::logout');
 
 // Verifikasi Identitas & Profil Publik
+$routes->get('verifikasi/([^/]+)/plt', '\App\Domains\Email\Controllers\EmailController::profile/$1/plt');
 $routes->get('verifikasi/(:any)', '\App\Domains\Email\Controllers\EmailController::profile/$1');
 
 // Layanan Helpdesk Publik

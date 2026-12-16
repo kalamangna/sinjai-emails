@@ -58,10 +58,16 @@
                 <i class="fas fa-check-circle text-emerald-600 text-lg shrink-0 mt-0.5"></i>
                 <div>
                     <h2 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Identitas Terverifikasi</h2>
-                    <p class="text-[10px] text-emerald-700 leading-normal mt-0.5">Akun ini terdaftar resmi and memiliki Sertifikat Elektronik aktif di Pemerintah Kabupaten Sinjai.</p>
+                    <p class="text-[10px] text-emerald-700 leading-normal mt-0.5">Akun ini terdaftar resmi dan memiliki Sertifikat Elektronik aktif di Pemerintah Kabupaten Sinjai.</p>
                 </div>
             </div>
 
+            <?php
+            $isPlt = !empty($is_plt_mode) && !empty($email['jabatan_plt']);
+            $displayJabatan = $isPlt ? $email['jabatan_plt'] : ($email['jabatan'] ?? '');
+            $displayUnitKerja = $isPlt ? ($unit_kerja_plt ?? $unit_kerja) : $unit_kerja;
+            $displayParentUnitKerja = $isPlt ? ($unit_kerja_plt ? ($parent_unit_kerja_plt ?? null) : $parent_unit_kerja) : $parent_unit_kerja;
+            ?>
             <div class="divide-y divide-slate-100 text-xs">
                 <div class="py-3 flex justify-between gap-4">
                     <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">Nama</span>
@@ -73,15 +79,15 @@
                 </div>
                 <div class="py-3 flex justify-between gap-4">
                     <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">Jabatan</span>
-                    <span class="font-semibold text-slate-800 uppercase text-right"><?= esc($email['jabatan']) ?: '-' ?></span>
+                    <span class="font-semibold text-slate-800 uppercase text-right"><?= esc($displayJabatan) ?: '-' ?></span>
                 </div>
                 <div class="py-3 flex justify-between gap-4">
                     <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">Unit Kerja</span>
                     <span class="font-semibold text-slate-800 uppercase text-right text-wrap">
-                        <?php if (!empty($parent_unit_kerja)): ?>
-                            <span class="block text-[9px] text-slate-400 font-bold"><?= esc($parent_unit_kerja['nama_unit_kerja']) ?></span>
+                        <?php if (!empty($displayParentUnitKerja)): ?>
+                            <span class="block text-[9px] text-slate-400 font-bold"><?= esc($displayParentUnitKerja['nama_unit_kerja']) ?></span>
                         <?php endif; ?>
-                        <?= esc($unit_kerja['nama_unit_kerja'] ?? '-') ?>
+                        <?= esc($displayUnitKerja['nama_unit_kerja'] ?? '-') ?>
                     </span>
                 </div>
                 <div class="py-3 flex justify-between gap-4">

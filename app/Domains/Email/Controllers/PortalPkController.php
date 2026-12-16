@@ -236,7 +236,8 @@ class PortalPkController extends BaseController
         file_put_contents($tempPdfPath, $pdfResult['dompdf']->output());
 
         // 2. Hubungi API BSrE untuk TTE
-        $verifyUrl = site_url('verifikasi/' . $email['user']);
+        $token = $this->emailModel->resolveVerificationToken($email) ?? $email['user'];
+        $verifyUrl = site_url('verifikasi/' . $token);
         $signResult = $this->bsreApi->signPdf($tempPdfPath, $email['nik'], $passphrase, [
             'tag_koordinat' => '${ttd_pengirim1}',
             'linkQR'        => $verifyUrl,

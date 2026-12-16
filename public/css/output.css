@@ -5830,6 +5830,11 @@ input::placeholder,
   border-color: rgb(251 191 36 / var(--tw-border-opacity, 1));
 }
 
+.hover\:border-amber-600:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(217 119 6 / var(--tw-border-opacity, 1));
+}
+
 .hover\:border-rose-200:hover {
   --tw-border-opacity: 1;
   border-color: rgb(254 205 211 / var(--tw-border-opacity, 1));

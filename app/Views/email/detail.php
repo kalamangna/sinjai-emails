@@ -482,16 +482,35 @@ if ((int)$parentId === 348) {
                 <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
                     <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">QR Code</h3>
                 </div>
-                <div class="p-6 flex flex-col items-center gap-4">
-                    <a id="qrcode-link" href="" target="_blank" class="relative p-2 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-slate-800 hover:shadow-md transition-all group/qr">
-                        <img id="qrcode-image" src="" alt="QR Code" class="w-32 h-32">
-                        <!-- Logo Overlay -->
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="w-8 h-8 bg-white p-1 rounded-lg shadow-sm border border-slate-100">
-                                <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-full h-full object-contain">
+                <div class="p-6 flex <?= !empty($email['jabatan_plt']) ? 'flex-wrap justify-center gap-6' : 'flex-col items-center gap-4' ?>">
+                    <div class="flex flex-col items-center gap-2">
+                        <?php if (!empty($email['jabatan_plt'])): ?>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Definitif</span>
+                        <?php endif; ?>
+                        <a id="qrcode-link" href="" target="_blank" rel="noopener noreferrer" class="relative p-2 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-slate-800 hover:shadow-md transition-all group/qr">
+                            <img id="qrcode-image" src="" alt="QR Code Verifikasi Definitif" class="w-32 h-32">
+                            <!-- Logo Overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-8 h-8 bg-white p-1 rounded-lg shadow-sm border border-slate-100">
+                                    <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-full h-full object-contain">
+                                </div>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
+                    <?php if (!empty($email['jabatan_plt'])): ?>
+                    <div id="qrcode-plt-wrapper" class="flex flex-col items-center gap-2">
+                        <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Plt</span>
+                        <a id="qrcode-plt-link" href="" target="_blank" rel="noopener noreferrer" class="relative p-2 bg-white border border-amber-200 rounded-xl shadow-sm hover:border-amber-600 hover:shadow-md transition-all group/qr">
+                            <img id="qrcode-plt-image" src="" alt="QR Code Verifikasi Plt" class="w-32 h-32">
+                            <!-- Logo Overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-8 h-8 bg-white p-1 rounded-lg shadow-sm border border-slate-100">
+                                    <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-full h-full object-contain">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -600,13 +619,19 @@ if ((int)$parentId === 348) {
         const qrcodeCard = document.getElementById('qrcode-card');
         const qrcodeImage = document.getElementById('qrcode-image');
         const qrcodeLink = document.getElementById('qrcode-link');
+        const qrcodePltImage = document.getElementById('qrcode-plt-image');
+        const qrcodePltLink = document.getElementById('qrcode-plt-link');
         const hash = '<?= $verification_hash ?>';
 
         if (status === 'ISSUE' && hash) {
             const profileUrl = `<?= site_url('verifikasi/') ?>${hash}`;
+            const pltProfileUrl = `${profileUrl}/plt`;
             const qrBaseUrl = '<?= env('QR_BASE_URL') ?: 'https://api.qrserver.com' ?>';
-            if (qrcodeImage) qrcodeImage.src = `${qrBaseUrl.replace(/\/$/, '')}/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(profileUrl)}`;
+            const qrBaseClean = qrBaseUrl.replace(/\/$/, '');
+            if (qrcodeImage) qrcodeImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(profileUrl)}`;
             if (qrcodeLink) qrcodeLink.href = profileUrl;
+            if (qrcodePltImage) qrcodePltImage.src = `${qrBaseClean}/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pltProfileUrl)}`;
+            if (qrcodePltLink) qrcodePltLink.href = pltProfileUrl;
             if (qrcodeCard) qrcodeCard.classList.remove('hidden');
         } else if (qrcodeCard) {
             qrcodeCard.classList.add('hidden');

@@ -993,7 +993,7 @@
         <tr>
             <td class="sig-cell sig-space">
                 <?php if (!empty($qr_bupati)): ?>
-                    <a href="<?= esc($verify_url ?? site_url('verifikasi/' . ($email['user'] ?? ''))) ?>" target="_blank" style="text-decoration: none; display: inline-block;">
+                    <a href="<?= esc($verify_url ?? site_url('verifikasi/' . ($email['verification_token'] ?? $email['user'] ?? ''))) ?>" target="_blank" style="text-decoration: none; display: inline-block;">
                         <img src="<?= $qr_bupati ?>" style="width: 80px; height: 80px; display: block; margin: 0 auto; border: 0;">
                     </a>
                 <?php else: ?>
@@ -1002,7 +1002,7 @@
             </td>
             <td class="sig-cell sig-space">
                 <?php if (!empty($qr_pppk)): ?>
-                    <a href="<?= esc($verify_url ?? site_url('verifikasi/' . ($email['user'] ?? ''))) ?>" target="_blank" style="text-decoration: none; display: inline-block;">
+                    <a href="<?= esc($verify_url ?? site_url('verifikasi/' . ($email['verification_token'] ?? $email['user'] ?? ''))) ?>" target="_blank" style="text-decoration: none; display: inline-block;">
                         <img src="<?= $qr_pppk ?>" style="width: 80px; height: 80px; display: block; margin: 0 auto; border: 0;">
                     </a>
                 <?php else: ?>

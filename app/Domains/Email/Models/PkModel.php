@@ -53,7 +53,7 @@ class PkModel extends Model
      */
     public function withPegawaiDetails()
     {
-        return $this->select('pk.*, emails.name, emails.nip, emails.nik, emails.user, emails.jabatan, emails.unit_kerja_id, unit_kerja.parent_id as unit_kerja_parent_id, unit_kerja.nama_unit_kerja as unit_kerja_name, parent_uk.nama_unit_kerja as parent_unit_kerja_name, status_asn.nama_status_asn as status_asn_name')
+        return $this->select('pk.*, emails.name, emails.nip, emails.nik, emails.user, emails.verification_token, emails.jabatan, emails.unit_kerja_id, unit_kerja.parent_id as unit_kerja_parent_id, unit_kerja.nama_unit_kerja as unit_kerja_name, parent_uk.nama_unit_kerja as parent_unit_kerja_name, status_asn.nama_status_asn as status_asn_name')
             ->join('emails', 'emails.email = pk.email', 'inner')
             ->join('unit_kerja', 'unit_kerja.id = emails.unit_kerja_id', 'left')
             ->join('unit_kerja as parent_uk', 'parent_uk.id = unit_kerja.parent_id', 'left')

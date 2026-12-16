@@ -75,8 +75,8 @@ class EmailController extends BaseController
             $data['title'] = 'Detail Akun';
             $data['back_url'] = site_url('email');
 
-            // Add secure hash for public verification based on NIK blind index
-            $data['verification_hash'] = $data['email']['nik'] ?? null;
+            // Gunakan token acak untuk URL verifikasi publik agar tidak mengekspos NIK
+            $data['verification_hash'] = $this->emailModel->resolveVerificationToken($data['email']);
 
             $appSettingModel = new \App\Shared\Models\AppSettingModel();
             $last_sync_tte = $appSettingModel->where('key', 'last_sync_tte')->first();
@@ -340,7 +340,8 @@ class EmailController extends BaseController
 
             // Panggil API BSrE untuk TTE Bupati pada tag ${ttd_pengirim2}
             $bsreApi = new \App\Shared\Libraries\BsreApi();
-            $verifyUrl = site_url('verifikasi/' . $email['user']);
+            $token = $this->emailModel->resolveVerificationToken($email) ?? $email['user'];
+            $verifyUrl = site_url('verifikasi/' . $token);
 
             $signResult = $bsreApi->signPdf($sourcePdfPath, $nik, $passphrase, [
                 'tag_koordinat' => '${ttd_pengirim2}',
@@ -383,15 +384,14 @@ class EmailController extends BaseController
         }
     }
 
-    public function profile($hash)
+    public function profile($hash, $mode = 'definitif')
     {
         try {
-            // Mendukung pencarian fleksibel via NIK, User/Username, atau NIP
+            // Cari akun berdasarkan token acak, atau username untuk kompatibilitas dokumen lama
             $email = $this->emailModel
                 ->groupStart()
-                    ->where('nik', $hash)
+                    ->where('verification_token', $hash)
                     ->orWhere('user', $hash)
-                    ->orWhere('nip', $hash)
                 ->groupEnd()
                 ->first();
 
@@ -411,6 +411,8 @@ class EmailController extends BaseController
             $data = $this->emailService->getEmailDetail($email['user']);
             $data['title'] = 'Verifikasi Akun';
             $data['pk']    = $pk;
+            // Fokus ke jabatan Plt hanya jika mode plt diminta dan data jabatan_plt masih aktif; jika tidak, fallback ke definitif
+            $data['is_plt_mode'] = ($mode === 'plt' && !empty($data['email']['jabatan_plt']));
             
             // SEO for Public Profile
             $data['meta_robots'] = 'noindex, follow'; 

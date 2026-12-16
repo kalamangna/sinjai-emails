@@ -484,7 +484,7 @@ class EmailExportService
             'pk_data' => $pk_data,
             'qr_pppk' => $options['qr_pppk'] ?? null,
             'qr_bupati' => $options['qr_bupati'] ?? null,
-            'verify_url' => $options['verify_url'] ?? site_url('verifikasi/' . ($email['user'] ?? '')),
+            'verify_url' => $options['verify_url'] ?? site_url('verifikasi/' . ($email['verification_token'] ?? $email['user'] ?? '')),
         ];
 
         $html = view($template, $data);

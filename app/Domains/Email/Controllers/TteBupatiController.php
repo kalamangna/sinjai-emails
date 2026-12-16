@@ -223,7 +223,7 @@ class TteBupatiController extends BaseController
         }
 
         $bsreApi = new BsreApi();
-        $verifyUrl = site_url('verifikasi/' . $pk['user']);
+        $verifyUrl = site_url('verifikasi/' . ($pk['verification_token'] ?: $pk['user']));
 
         $signResult = $bsreApi->signPdf($sourcePdfPath, $nik, $passphrase, [
             'tag_koordinat' => '${ttd_pengirim2}',
@@ -338,7 +338,7 @@ class TteBupatiController extends BaseController
                 continue;
             }
 
-            $verifyUrl = site_url('verifikasi/' . $pk['user']);
+            $verifyUrl = site_url('verifikasi/' . ($pk['verification_token'] ?: $pk['user']));
             $signResult = $bsreApi->signPdf($sourcePdfPath, $nik, $passphrase, [
                 'tag_koordinat' => '${ttd_pengirim2}',
                 'linkQR'        => $verifyUrl,

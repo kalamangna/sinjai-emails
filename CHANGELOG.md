@@ -3,6 +3,17 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
+
+- **Keamanan & Fitur**: Mengganti penggunaan NIK pada URL verifikasi publik (`/verifikasi/{token}`) dengan token acak 32 karakter heksadesimal:
+  - Menambahkan kolom unik `verification_token` pada tabel `emails` melalui migrasi [`2026-12-16-094000_AddVerificationTokenToEmails.php`](app/Database/Migrations/2026-12-16-094000_AddVerificationTokenToEmails.php) beserta pengisian otomatis untuk seluruh akun yang sudah ada.
+  - Memperbarui [`EmailModel.php`](app/Domains/Email/Models/EmailModel.php) untuk menghasilkan `verification_token` otomatis saat pembuatan akun baru (`ensureVerificationToken`) dan menyediakan `resolveVerificationToken()`, serta menyertakan `emails.verification_token` pada [`PkModel::withPegawaiDetails()`](app/Domains/Email/Models/PkModel.php).
+  - Menghapus pencarian berdasarkan `nik` dan `nip` pada [`EmailController::profile()`](app/Domains/Email/Controllers/EmailController.php) untuk menutup celah enumerasi data pribadi, serta memperbarui seluruh pembentuk tautan verifikasi di [`EmailController.php`](app/Domains/Email/Controllers/EmailController.php), [`PortalPkController.php`](app/Domains/Email/Controllers/PortalPkController.php), [`TteBupatiController.php`](app/Domains/Email/Controllers/TteBupatiController.php), [`EmailExportService.php`](app/Domains/Email/Services/EmailExportService.php), [`perjanjian_kerja_pppk_template.php`](app/Views/email/exports/perjanjian_kerja_pppk_template.php), dan [`perjanjian_kerja_template.php`](app/Views/email/exports/perjanjian_kerja_template.php) agar menggunakan `verification_token`.
+- **Fitur**: Menambahkan halaman verifikasi khusus Plt (`/verifikasi/{token}/plt`):
+  - Menambahkan rute `verifikasi/([^/]+)/plt` pada [`Routes.php`](app/Config/Routes.php) dan dukungan parameter `$mode` pada [`EmailController::profile()`](app/Domains/Email/Controllers/EmailController.php) dengan *fallback* otomatis ke jabatan definitif apabila masa Plt sudah berakhir.
+  - Memperbarui [`verify.php`](app/Views/email/verify.php) untuk menampilkan `jabatan_plt` dan `unit_kerja_plt` saat mode Plt aktif serta memperbaiki *typo* `"resmi dan memiliki"`.
+  - Memperbarui [`detail.php`](app/Views/email/detail.php) agar menampilkan dua QR Code terpisah (**Definitif** dan **Plt**) ketika pegawai memiliki `jabatan_plt` dan berstatus `ISSUE`.
+
 # [7 Desember 2026] — Perapian Responsivitas Mobile dan Tablet
 
 - **Perbaikan**: Menghapus penguncian zoom (`maximum-scale=1.0, user-scalable=no`) pada 8 halaman publik dan autentikasi (`landing.php`, `verify_pdf.php`, `verify.php`, `portal_pk_login.php`, `public_success.php`, `public_form.php`, `portal_pk_dashboard.php`, `error.php`) serta memperluas aturan anti auto-zoom `font-size: 16px` pada [`input.css`](public/css/input.css) hingga `max-width: 1023px`.

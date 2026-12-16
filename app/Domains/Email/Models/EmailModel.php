@@ -24,6 +24,7 @@ class EmailModel extends Model
         'diskusedpercent',
         'diskusedpercent_float',
         'user',
+        'verification_token',
         'password',
         'nik',
         'name',
@@ -50,7 +51,7 @@ class EmailModel extends Model
     protected $deletedField  = 'deleted_at';
     protected $returnType = 'array';
     
-    protected $beforeInsert = ['normalizeData'];
+    protected $beforeInsert = ['normalizeData', 'ensureVerificationToken'];
     protected $beforeUpdate = ['normalizeData'];
 
     protected function normalize($value)
@@ -71,6 +72,44 @@ class EmailModel extends Model
             }
         }
         return $data;
+    }
+
+    /**
+     * Hasilkan token acak 32 karakter heksadesimal untuk URL verifikasi publik.
+     */
+    public static function generateVerificationToken(): string
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    /**
+     * Pastikan setiap akun baru memiliki verification_token sebelum disimpan.
+     */
+    protected function ensureVerificationToken(array $data)
+    {
+        if (isset($data['data']) && empty($data['data']['verification_token'])) {
+            $data['data']['verification_token'] = self::generateVerificationToken();
+        }
+        return $data;
+    }
+
+    /**
+     * Ambil token verifikasi akun, atau buat dan simpan jika belum tersedia.
+     */
+    public function resolveVerificationToken(array $email): ?string
+    {
+        if (!empty($email['verification_token'])) {
+            return $email['verification_token'];
+        }
+
+        if (empty($email['id'])) {
+            return null;
+        }
+
+        $token = self::generateVerificationToken();
+        $this->update($email['id'], ['verification_token' => $token]);
+
+        return $token;
     }
     
     // Default columns to fetch for the email dashboard/detail
