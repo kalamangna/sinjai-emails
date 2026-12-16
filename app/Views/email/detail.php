@@ -746,8 +746,43 @@ if ((int)$parentId === 348) {
             const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
 
             const scale = 3;
-            const width = 600;
-            const height = 220;
+            const width = 480;
+            const padX = 16;
+            const padY = 16;
+            const qrTextGap = 16;
+
+            const labelFont = '500 12px Inter, system-ui, -apple-system, sans-serif';
+            const jabatanFont = '600 14px Inter, system-ui, -apple-system, sans-serif';
+            const nameFont = '700 17px Inter, system-ui, -apple-system, sans-serif';
+            const labelLineH = 20;
+            const jabatanLineH = 18;
+            const nameLineH = 21;
+            const jabatanNameGap = 20;
+
+            const measureCanvas = document.createElement('canvas');
+            const mCtx = measureCanvas.getContext('2d');
+
+            const computeTextLayout = (availWidth) => {
+                mCtx.font = jabatanFont;
+                const jLines = wrapCanvasText(mCtx, jabatanText, availWidth);
+                mCtx.font = nameFont;
+                const nLines = wrapCanvasText(mCtx, fullName, availWidth);
+                const blockH = labelLineH + (jLines.length * jabatanLineH) + jabatanNameGap + (nLines.length * nameLineH);
+                return { jLines, nLines, blockH };
+            };
+
+            // Pass 1: estimasi awal ukuran QR agar tinggi QR sejajar dengan tinggi blok teks
+            let qrSize = 104;
+            let layout = computeTextLayout(width - (padX * 2) - qrSize - qrTextGap);
+            qrSize = Math.max(96, layout.blockH + 6);
+
+            // Pass 2: hitung ulang wrapping teks dengan lebar akhir setelah qrSize menyesuaikan
+            const textX = padX + qrSize + qrTextGap;
+            const maxTextWidth = width - textX - padX;
+            layout = computeTextLayout(maxTextWidth);
+            qrSize = Math.max(96, layout.blockH + 6);
+
+            const height = qrSize + (padY * 2);
             const canvas = document.createElement('canvas');
             canvas.width = width * scale;
             canvas.height = height * scale;
@@ -756,72 +791,57 @@ if ((int)$parentId === 348) {
 
             // Latar putih solid dengan sudut membulat dan border tipis
             ctx.clearRect(0, 0, width, height);
-            drawRoundedRectPath(ctx, 2, 2, width - 4, height - 4, 16);
+            drawRoundedRectPath(ctx, 2, 2, width - 4, height - 4, 12);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Backing putih di area QR agar tetap mudah dipindai di atas kertas berwarna
-            const qrSize = 168;
-            const qrX = 20;
-            const qrY = 26;
-            drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 10);
+            // Area QR dengan tinggi mengikuti tinggi blok teks
+            const qrX = padX;
+            const qrY = padY;
+            drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 6);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(qrImg, qrX + 4, qrY + 4, qrSize - 8, qrSize - 8);
+            ctx.drawImage(qrImg, qrX + 2, qrY + 2, qrSize - 4, qrSize - 4);
 
-            // Logo tengah QR (ukuran dibatasi agar tetap mudah dipindai dengan ECC High)
-            const badgeSize = 34;
+            // Logo tengah QR proporsional (~21% lebar QR agar aman dipindai dengan ECC High)
+            const badgeSize = Math.max(20, Math.round(qrSize * 0.21));
             const badgeX = qrX + (qrSize - badgeSize) / 2;
             const badgeY = qrY + (qrSize - badgeSize) / 2;
-            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 6);
+            drawRoundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 4);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1;
             ctx.stroke();
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(logoImg, badgeX + 4, badgeY + 4, badgeSize - 8, badgeSize - 8);
+            ctx.drawImage(logoImg, badgeX + 2, badgeY + 2, badgeSize - 4, badgeSize - 4);
 
-            // Blok teks (Jabatan + Nama)
-            const textX = 208;
-            const maxTextWidth = width - textX - 20;
-
-            const labelFont = '500 14px Inter, system-ui, -apple-system, sans-serif';
-            const jabatanFont = '600 17px Inter, system-ui, -apple-system, sans-serif';
-            const nameFont = '700 21px Inter, system-ui, -apple-system, sans-serif';
-            const jabatanNameGap = 28;
-
-            ctx.font = jabatanFont;
-            const jabatanLines = wrapCanvasText(ctx, jabatanText, maxTextWidth).slice(0, 2);
-            ctx.font = nameFont;
-            const nameLines = wrapCanvasText(ctx, fullName, maxTextWidth).slice(0, 2);
-
-            const totalHeight = 24 + (jabatanLines.length * 22) + jabatanNameGap + (nameLines.length * 26);
-            let cursorY = Math.max(40, Math.round((height - totalHeight) / 2) + 14);
+            // Blok teks (Jabatan + Nama) sejajar vertikal dengan QR
+            let cursorY = qrY + Math.round((qrSize - layout.blockH) / 2) + 12;
 
             ctx.fillStyle = '#64748b';
             ctx.font = labelFont;
             ctx.fillText('Ditandatangani secara elektronik oleh:', textX, cursorY);
-            cursorY += 26;
+            cursorY += labelLineH;
 
             ctx.fillStyle = '#334155';
             ctx.font = jabatanFont;
-            jabatanLines.forEach((line) => {
+            layout.jLines.forEach((line) => {
                 ctx.fillText(line, textX, cursorY);
-                cursorY += 22;
+                cursorY += jabatanLineH;
             });
 
             cursorY += jabatanNameGap;
             ctx.fillStyle = '#0f172a';
             ctx.font = nameFont;
-            nameLines.forEach((line) => {
+            layout.nLines.forEach((line) => {
                 ctx.fillText(line, textX, cursorY);
-                cursorY += 26;
+                cursorY += nameLineH;
             });
 
             const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
