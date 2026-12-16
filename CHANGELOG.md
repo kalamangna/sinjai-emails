@@ -5,6 +5,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
 
+- **Perbaikan**: Menyesuaikan rasio minimum spesimen TTE pada [`detail.php`](app/Views/email/detail.php) menjadi `2.8:1` (`420x150`, output 3x `1260x450` px) agar seluruh border masuk utuh ke dalam *cropper* BeSign/SRIKANDI tanpa terpotong.
 - **Perbaikan**: Menyesuaikan tinggi QR Code dan kartu spesimen TTE pada [`detail.php`](app/Views/email/detail.php) secara dinamis mengikuti tinggi blok teks (lebar `480`, skala 3x), serta menghapus batas 2 baris agar jabatan panjang terbungkus rapi tanpa terpotong.
 - **Perbaikan**: Memperpendek lebar kanvas spesimen TTE pada [`detail.php`](app/Views/email/detail.php) menjadi `600x220` (output `1800x660` px), mengaktifkan koreksi galat tinggi (`ecc=H`) pada QR Code, serta memperkecil *badge* logo tengah menjadi `34px` agar spesimen mudah dipindai.
 - **Perbaikan**: Meningkatkan resolusi generator spesimen TTE pada [`detail.php`](app/Views/email/detail.php) menjadi 3x (`2280x660` px, sumber QR `600x600`), menambah jarak antara jabatan dan nama (`28px`), membedakan format penulisan (jabatan *Title Case* `#334155`, nama `UPPERCASE` `#0f172a`), serta menggunakan latar putih solid dengan sudut membulat dan border tipis.

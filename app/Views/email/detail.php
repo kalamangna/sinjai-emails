@@ -746,18 +746,18 @@ if ((int)$parentId === 348) {
             const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
 
             const scale = 3;
-            const width = 480;
-            const padX = 16;
-            const padY = 16;
-            const qrTextGap = 16;
+            const width = 420;
+            const padX = 14;
+            const padY = 14;
+            const qrTextGap = 14;
 
-            const labelFont = '500 12px Inter, system-ui, -apple-system, sans-serif';
-            const jabatanFont = '600 14px Inter, system-ui, -apple-system, sans-serif';
-            const nameFont = '700 17px Inter, system-ui, -apple-system, sans-serif';
-            const labelLineH = 20;
-            const jabatanLineH = 18;
-            const nameLineH = 21;
-            const jabatanNameGap = 20;
+            const labelFont = '500 11.5px Inter, system-ui, -apple-system, sans-serif';
+            const jabatanFont = '600 13.5px Inter, system-ui, -apple-system, sans-serif';
+            const nameFont = '700 16px Inter, system-ui, -apple-system, sans-serif';
+            const labelLineH = 18;
+            const jabatanLineH = 17;
+            const nameLineH = 20;
+            const jabatanNameGap = 18;
 
             const measureCanvas = document.createElement('canvas');
             const mCtx = measureCanvas.getContext('2d');
@@ -782,7 +782,8 @@ if ((int)$parentId === 348) {
             layout = computeTextLayout(maxTextWidth);
             qrSize = Math.max(96, layout.blockH + 6);
 
-            const height = qrSize + (padY * 2);
+            // Minimal rasio 2.8:1 (420x150) agar seluruh border masuk utuh ke cropper BeSign/SRIKANDI
+            const height = Math.max(150, qrSize + (padY * 2));
             const canvas = document.createElement('canvas');
             canvas.width = width * scale;
             canvas.height = height * scale;
@@ -798,9 +799,9 @@ if ((int)$parentId === 348) {
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Area QR dengan tinggi mengikuti tinggi blok teks
+            // Area QR terpusat vertikal dan tingginya mengikuti tinggi blok teks
             const qrX = padX;
-            const qrY = padY;
+            const qrY = Math.round((height - qrSize) / 2);
             drawRoundedRectPath(ctx, qrX, qrY, qrSize, qrSize, 6);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
