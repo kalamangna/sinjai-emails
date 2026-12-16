@@ -3,6 +3,10 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [16 Desember 2026] — Standarisasi Dokumentasi
+
+- **Dokumentasi**: **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
 # [16 Desember 2026] — Token Acak Verifikasi Publik & Halaman Verifikasi Khusus Plt
 
 - **Perbaikan**: Memperkecil ukuran tombol unduh QR dan spesimen menjadi `btn-xs` sejajar horizontal serta menambahkan border sudut membulat (`#334155`) pada hasil unduhan QR Code di [`detail.php`](app/Views/email/detail.php).
