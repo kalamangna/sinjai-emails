@@ -3,6 +3,10 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [17 Desember 2026] — Penampilan Gelar pada Halaman Verifikasi Publik
+
+- **Perbaikan**: Menampilkan gelar depan (`gelar_depan`) dan gelar belakang (`gelar_belakang`) pada baris Nama di halaman verifikasi publik ([`verify.php`](app/Views/email/verify.php)) serta menghapus kelas `uppercase` pada elemen nama agar format penulisan gelar tetap sesuai aslinya.
+
 # [16 Desember 2026] — Standarisasi Dokumentasi
 
 - **Dokumentasi**: **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.

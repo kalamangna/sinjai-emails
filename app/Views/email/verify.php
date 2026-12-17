@@ -67,11 +67,19 @@
             $displayJabatan = $isPlt ? $email['jabatan_plt'] : ($email['jabatan'] ?? '');
             $displayUnitKerja = $isPlt ? ($unit_kerja_plt ?? $unit_kerja) : $unit_kerja;
             $displayParentUnitKerja = $isPlt ? ($unit_kerja_plt ? ($parent_unit_kerja_plt ?? null) : $parent_unit_kerja) : $parent_unit_kerja;
+
+            $gelarDepan = trim((string) ($email['gelar_depan'] ?? ''));
+            $rawName = mb_strtoupper(trim((string) ($email['name'] ?? '')), 'UTF-8');
+            $gelarBelakang = trim((string) ($email['gelar_belakang'] ?? ''));
+            $baseName = ($gelarDepan !== '' ? $gelarDepan . ' ' : '') . $rawName;
+            $displayName = $baseName !== ''
+                ? ($gelarBelakang !== '' ? $baseName . ', ' . $gelarBelakang : $baseName)
+                : '-';
             ?>
             <div class="divide-y divide-slate-100 text-xs">
                 <div class="py-3 flex justify-between gap-4">
                     <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">Nama</span>
-                    <span class="font-bold text-slate-800 uppercase text-right"><?= esc($email['name']) ?></span>
+                    <span class="font-bold text-slate-800 text-right"><?= esc($displayName) ?></span>
                 </div>
                 <div class="py-3 flex justify-between gap-4">
                     <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">E-mail</span>
