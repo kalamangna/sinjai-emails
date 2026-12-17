@@ -1634,6 +1634,17 @@ class EmailService
             $updateData['status_asn_id'] = 1;
         }
 
+        // 1b. Sync & normalisasi gelar depan/belakang dari field nama SIMPEG hanya jika di lokal masih kosong (agar edit manual tidak tertimpa)
+        if (!empty($source['nama'])) {
+            $parsedName = $this->parseAndNormalizeGelar($source['nama']);
+            if ($parsedName['gelar_depan'] !== null && empty($currentEmail['gelar_depan'])) {
+                $updateData['gelar_depan'] = $parsedName['gelar_depan'];
+            }
+            if ($parsedName['gelar_belakang'] !== null && empty($currentEmail['gelar_belakang'])) {
+                $updateData['gelar_belakang'] = $parsedName['gelar_belakang'];
+            }
+        }
+
         // 2. Sync Unit Kerja jika terjadi mutasi / pindah tugas di SIMPEG
         // Dilewati untuk PNS di Satuan Pendidikan Dinas Pendidikan karena data mutasi sekolah di SIMPEG belum terbarui
         // Dilewati juga jika API hanya mengembalikan data Plt tanpa jabatan definitif sementara DB lokal sudah punya data definitif
@@ -2004,6 +2015,247 @@ class EmailService
         }
 
         return false;
+    }
+
+    /**
+     * Memisahkan dan menormalkan gelar depan serta gelar belakang dari nama lengkap SIMPEG.
+     *
+     * @return array{gelar_depan: ?string, name: string, gelar_belakang: ?string}
+     */
+    public function parseAndNormalizeGelar(?string $fullName): array
+    {
+        $clean = trim(str_replace(["\xc2\xa0", "\u{00a0}", "\u{200b}"], ' ', (string) $fullName));
+        $clean = preg_replace('/\s+/', ' ', $clean);
+
+        if ($clean === '') {
+            return ['gelar_depan' => null, 'name' => '', 'gelar_belakang' => null];
+        }
+
+        $gelarBelakang = null;
+        if (str_contains($clean, ',')) {
+            // Perbaiki typo koma di dalam satu gelar (misal "S,Pd" -> "S.Pd") sebelum memecah nama & gelar
+            $clean = preg_replace('/\b([SMA])\s*,\s*(Pd|Sos|Kom|Kep|Keb|Kes|Si|IP|AP|Ag|Pt|Pi|Md|Ma|T|E|H|M)\b/i', '$1.$2', $clean);
+        }
+
+        if (str_contains($clean, ',')) {
+            [$namePart, $suffixPart] = explode(',', $clean, 2);
+            $namePart = trim($namePart);
+            $gelarBelakang = $this->normalizeGelar($suffixPart, false);
+        } else {
+            $namePart = $clean;
+        }
+
+        // Ekstrak gelar depan berurutan dari awal string nama
+        $frontMap = [
+            'prof'  => 'Prof.',
+            'drg'   => 'drg.',
+            'drh'   => 'drh.',
+            'drs'   => 'Drs.',
+            'dra'   => 'Dra.',
+            'ir'    => 'Ir.',
+            'hj'    => 'Hj.',
+            'h'     => 'H.',
+            'kh'    => 'K.H.',
+            'apt'   => 'Apt.',
+            'bdn'   => 'Bdn.',
+            'bidan' => 'Bdn.',
+            'ns'    => 'Ns.',
+            'ners'  => 'Ns.',
+        ];
+
+        $gelarDepanList = [];
+        $words = preg_split('/\s+/', $namePart, -1, PREG_SPLIT_NO_EMPTY);
+        while (!empty($words)) {
+            $rawWord = $words[0];
+            $key = strtolower(str_replace('.', '', $rawWord));
+
+            // Bedakan "dr." (dokter) dan "Dr." (Doktor) berdasarkan huruf awal sebelum normalisasi
+            if ($key === 'dr' && (str_contains($rawWord, '.') || count($words) > 1)) {
+                $gelarDepanList[] = ($rawWord === 'dr.' || $rawWord === 'dr') ? 'dr.' : 'Dr.';
+                array_shift($words);
+                continue;
+            }
+
+            if (isset($frontMap[$key]) && (str_contains($rawWord, '.') || strlen($key) >= 2 || $key === 'h')) {
+                $gelarDepanList[] = $frontMap[$key];
+                array_shift($words);
+                continue;
+            }
+
+            break;
+        }
+
+        return [
+            'gelar_depan'    => !empty($gelarDepanList) ? implode(' ', $gelarDepanList) : null,
+            'name'           => implode(' ', $words),
+            'gelar_belakang' => $gelarBelakang,
+        ];
+    }
+
+    /**
+     * Menormalkan string gelar depan atau gelar belakang (mendukung banyak gelar dipisah koma/spasi).
+     */
+    public function normalizeGelar(?string $gelar, bool $isFront = false): ?string
+    {
+        $clean = trim(str_replace(["\xc2\xa0", "\u{00a0}", "\u{200b}"], ' ', (string) $gelar));
+        $clean = preg_replace('/\s+/', ' ', $clean);
+        if ($clean === '') {
+            return null;
+        }
+
+        if ($isFront) {
+            $frontMap = [
+                'prof'  => 'Prof.',
+                'drg'   => 'drg.',
+                'drh'   => 'drh.',
+                'drs'   => 'Drs.',
+                'dra'   => 'Dra.',
+                'ir'    => 'Ir.',
+                'hj'    => 'Hj.',
+                'h'     => 'H.',
+                'kh'    => 'K.H.',
+                'apt'   => 'Apt.',
+                'bdn'   => 'Bdn.',
+                'bidan' => 'Bdn.',
+                'ns'    => 'Ns.',
+                'ners'  => 'Ns.',
+            ];
+            $tokens = preg_split('/\s+/', $clean, -1, PREG_SPLIT_NO_EMPTY);
+            $out = [];
+            foreach ($tokens as $tok) {
+                $key = strtolower(str_replace('.', '', $tok));
+                if ($key === 'dr') {
+                    $out[] = ($tok === 'dr.' || $tok === 'dr') ? 'dr.' : 'Dr.';
+                } elseif (isset($frontMap[$key])) {
+                    $out[] = $frontMap[$key];
+                } else {
+                    $out[] = $tok;
+                }
+            }
+            return !empty($out) ? implode(' ', $out) : null;
+        }
+
+        // Perbaiki typo koma di dalam satu gelar (misal "S,Pd" -> "S.Pd") sebelum memecah daftar gelar
+        $clean = preg_replace('/\b([SMA])\s*,\s*(Pd|Sos|Kom|Kep|Keb|Kes|Si|IP|AP|Ag|Pt|Pi|Md|Ma|T|E|H|M)\b/i', '$1.$2', $clean);
+        $suffixTokens = preg_split('/\s*,\s*/', $clean, -1, PREG_SPLIT_NO_EMPTY);
+        $normalizedSuffixes = [];
+        foreach ($suffixTokens as $token) {
+            $norm = $this->normalizeGelarToken($token, false);
+            if ($norm !== '') {
+                $normalizedSuffixes[] = $norm;
+            }
+        }
+
+        return !empty($normalizedSuffixes) ? implode(', ', $normalizedSuffixes) : null;
+    }
+
+    /**
+     * Menormalkan penulisan satu token gelar akademik/profesi (misal "S.p.B." -> "Sp.B.").
+     */
+    protected function normalizeGelarToken(string $token, bool $isFront = false): string
+    {
+        $token = trim(preg_replace('/\s+/', ' ', $token));
+        if ($token === '') {
+            return '';
+        }
+
+        $compact = strtolower(str_replace(['.', ' ', ','], '', $token));
+        $standardMap = [
+            'spb'      => 'Sp.B.',
+            'sppd'     => 'Sp.PD.',
+            'spa'      => 'Sp.A.',
+            'spog'     => 'Sp.OG.',
+            'span'     => 'Sp.An.',
+            'spjp'     => 'Sp.JP.',
+            'spm'      => 'Sp.M.',
+            'spn'      => 'Sp.N.',
+            'sprad'    => 'Sp.Rad.',
+            'sppk'     => 'Sp.PK.',
+            'sppa'     => 'Sp.PA.',
+            'spp'      => 'Sp.P.',
+            'sps'      => 'Sp.S.',
+            'spkj'     => 'Sp.KJ.',
+            'spkk'     => 'Sp.KK.',
+            'spu'      => 'Sp.U.',
+            'spot'     => 'Sp.OT.',
+            'spthtkl'  => 'Sp.THT-KL.',
+            'spd'      => 'S.Pd.',
+            'spdi'     => 'S.Pd.I.',
+            'spdaud'   => 'S.Pd.AUD.',
+            'spdsd'    => 'S.Pd.SD.',
+            'spdk'     => 'S.Pd.K.',
+            'skom'     => 'S.Kom.',
+            'ssos'     => 'S.Sos.',
+            'sip'      => 'S.IP.',
+            'sipust'   => 'S.I.Pust.',
+            'st'       => 'S.T.',
+            'se'       => 'S.E.',
+            'sh'       => 'S.H.',
+            'sp'       => 'S.P.',
+            'sm'       => 'S.M.',
+            'sst'      => 'S.S.T.',
+            'sag'      => 'S.Ag.',
+            'sap'      => 'S.AP.',
+            'spt'      => 'S.Pt.',
+            'spi'      => 'S.Pi.',
+            'shut'     => 'S.Hut.',
+            'sfarm'    => 'S.Farm.',
+            'sked'     => 'S.Ked.',
+            'skg'      => 'S.KG.',
+            'skh'      => 'S.KH.',
+            'skep'     => 'S.Kep.',
+            'skepns'   => 'S.Kep., Ns.',
+            'skepners' => 'S.Kep., Ns.',
+            'skeb'     => 'S.Keb.',
+            'skm'      => 'S.KM.',
+            'sgz'      => 'S.Gz.',
+            'spsi'     => 'S.Psi.',
+            'sak'      => 'S.Ak.',
+            'shum'     => 'S.Hum.',
+            'ssi'      => 'S.Si.',
+            'spem'     => 'S.Pem.',
+            'strkep'   => 'S.Tr.Kep.',
+            'strkeb'   => 'S.Tr.Keb.',
+            'strip'    => 'S.Tr.IP.',
+            'mpd'      => 'M.Pd.',
+            'msi'      => 'M.Si.',
+            'mkes'     => 'M.Kes.',
+            'mm'       => 'M.M.',
+            'mh'       => 'M.H.',
+            'mkom'     => 'M.Kom.',
+            'map'      => 'M.AP.',
+            'mag'      => 'M.Ag.',
+            'mt'       => 'M.T.',
+            'me'       => 'M.E.',
+            'mak'      => 'M.Ak.',
+            'mhum'     => 'M.Hum.',
+            'mkn'      => 'M.Kn.',
+            'amd'      => 'A.Md.',
+            'amk'      => 'A.MK.',
+            'amdkep'   => 'A.Md.Kep.',
+            'amdkeb'   => 'A.Md.Keb.',
+            'amdak'    => 'A.Md.Ak.',
+            'amdfarm'  => 'A.Md.Farm.',
+            'amdgz'    => 'A.Md.Gz.',
+            'amdkom'   => 'A.Md.Kom.',
+            'amdrmik'  => 'A.Md.RMIK.',
+            'amdkg'    => 'A.Md.KG.',
+            'amdpi'    => 'A.Md.Pi.',
+            'amdkes'   => 'A.Md.Kes.',
+            'ama'      => 'A.Ma.',
+            'amapd'    => 'A.Ma.Pd.',
+            'amapust'  => 'A.Ma.Pust.',
+            'ns'       => 'Ns.',
+            'ners'     => 'Ns.',
+            'apt'      => 'Apt.',
+            'phd'      => 'Ph.D.',
+        ];
+
+        if (isset($standardMap[$compact])) {
+            return $standardMap[$compact];
+        }
+
+        return $token;
     }
 
     public function normalizeJabatanName(?string $jabatan, ?string $unitKerjaName = null, bool $isPimpinan = false): ?string

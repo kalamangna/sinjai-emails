@@ -5,6 +5,8 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [17 Desember 2026] — Penampilan Gelar pada Halaman Verifikasi Publik
 
+- **Fitur**: Menambahkan normalisasi dan sinkronisasi gelar depan serta gelar belakang dari field `nama` API SIMPEG (`parseAndNormalizeGelar()`, `normalizeGelar()`, dan `normalizeGelarToken()`) pada [`EmailService.php`](app/Domains/Email/Services/EmailService.php), dengan perlindungan agar hanya mengisi kolom yang masih kosong sehingga edit manual tidak tertimpa.
+- **Fitur**: Menambahkan migrasi [`2026-12-17-113800_NormalizeGelarInEmails.php`](app/Database/Migrations/2026-12-17-113800_NormalizeGelarInEmails.php) untuk menormalkan data `gelar_depan` dan `gelar_belakang` yang sudah ada di tabel `emails`.
 - **Perbaikan**: Menampilkan gelar depan (`gelar_depan`) dan gelar belakang (`gelar_belakang`) pada baris Nama di halaman verifikasi publik ([`verify.php`](app/Views/email/verify.php)) serta menghapus kelas `uppercase` pada elemen nama agar format penulisan gelar tetap sesuai aslinya.
 
 # [16 Desember 2026] — Standarisasi Dokumentasi
