@@ -5,6 +5,7 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # [18 Desember 2026] — Penyempurnaan Normalisasi Gelar & Skeleton Sync Pegawai
 
+- **Fitur**: Menambahkan baris `NIP. {nip}` di bawah nama lengkap pada generator spesimen TTE di [`detail.php`](app/Views/email/detail.php) apabila akun memiliki NIP.
 - **Perbaikan**: Menambahkan pemisahan otomatis dua gelar yang digabung titik/spasi tanpa koma (contoh: `ST.M.Ikom.` → `S.T., M.I.Kom.`) serta pemetaan `S.I.Kom.` dan `M.I.Kom.` pada [`EmailService.php`](app/Domains/Email/Services/EmailService.php).
 - **Perbaikan**: Menambahkan *skeleton loading* dan pembaruan nilai otomatis untuk `Gelar Depan` dan `Gelar Belakang` saat sinkronisasi pegawai di [`detail.php`](app/Views/email/detail.php) dan [`sync-helper.js`](public/js/sync-helper.js).
 

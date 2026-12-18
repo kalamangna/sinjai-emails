@@ -833,6 +833,8 @@ if ((int)$parentId === 348) {
             const jabatanDefinitif = '<?= esc($email['jabatan'] ?? '', 'js') ?>'.trim();
             const jabatanPlt = '<?= esc($email['jabatan_plt'] ?? '', 'js') ?>'.trim();
             const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
+            const rawNip = '<?= esc($email['nip'] ?? '', 'js') ?>'.trim();
+            const nipText = rawNip ? `NIP. ${rawNip}` : '';
 
             const scale = 3;
             const width = 450;
@@ -844,9 +846,11 @@ if ((int)$parentId === 348) {
             const labelFont = '500 11.5px Inter, system-ui, -apple-system, sans-serif';
             const jabatanFont = '600 13.5px Inter, system-ui, -apple-system, sans-serif';
             const nameFont = '700 16px Inter, system-ui, -apple-system, sans-serif';
+            const nipFont = '500 12px Inter, system-ui, -apple-system, sans-serif';
             const labelLineH = 18;
             const jabatanLineH = 17;
             const nameLineH = 20;
+            const nipLineH = 16;
             const jabatanNameGap = 18;
 
             const measureCanvas = document.createElement('canvas');
@@ -857,7 +861,7 @@ if ((int)$parentId === 348) {
                 const jLines = wrapCanvasText(mCtx, jabatanText, availWidth);
                 mCtx.font = nameFont;
                 const nLines = wrapCanvasText(mCtx, fullName, availWidth);
-                const blockH = labelLineH + (jLines.length * jabatanLineH) + jabatanNameGap + (nLines.length * nameLineH);
+                const blockH = labelLineH + (jLines.length * jabatanLineH) + jabatanNameGap + (nLines.length * nameLineH) + (nipText ? nipLineH : 0);
                 return { jLines, nLines, blockH };
             };
 
@@ -915,6 +919,12 @@ if ((int)$parentId === 348) {
                 ctx.fillText(line, textX, cursorY);
                 cursorY += nameLineH;
             });
+
+            if (nipText) {
+                ctx.fillStyle = '#475569';
+                ctx.font = nipFont;
+                ctx.fillText(nipText, textX, cursorY);
+            }
 
             const username = '<?= esc($email['user'] ?? 'akun', 'js') ?>';
             const suffix = isPlt ? '_plt' : '';
