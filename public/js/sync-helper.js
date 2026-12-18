@@ -202,6 +202,8 @@
         
         const originalContents = {
             nik: elements.nik ? elements.nik.innerHTML : '',
+            gelarDepan: elements.gelarDepan ? elements.gelarDepan.innerHTML : '',
+            gelarBelakang: elements.gelarBelakang ? elements.gelarBelakang.innerHTML : '',
             jabatan: elements.jabatan ? elements.jabatan.innerHTML : '',
             pangkat: elements.pangkat ? elements.pangkat.innerHTML : '',
             golru: elements.golru ? elements.golru.innerHTML : '',
@@ -211,10 +213,35 @@
             unitPltText: elements.unitPltText ? elements.unitPltText.textContent.trim() : ''
         };
         const defaultEselonClass = 'px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold uppercase border border-slate-200';
+        const restoreOriginalContents = () => {
+            if (elements.nik) elements.nik.innerHTML = originalContents.nik;
+            if (elements.gelarDepan) elements.gelarDepan.innerHTML = originalContents.gelarDepan;
+            if (elements.gelarBelakang) elements.gelarBelakang.innerHTML = originalContents.gelarBelakang;
+            if (elements.jabatan) elements.jabatan.innerHTML = originalContents.jabatan;
+            if (elements.pangkat) elements.pangkat.innerHTML = originalContents.pangkat;
+            if (elements.golru) elements.golru.innerHTML = originalContents.golru;
+            if (elements.unit) elements.unit.innerHTML = originalContents.unit;
+            if (elements.eselon) {
+                elements.eselon.className = defaultEselonClass;
+                elements.eselon.textContent = originalContents.eselon;
+            }
+            if (elements.eselonWrapper) {
+                if (originalContents.eselon) elements.eselonWrapper.classList.remove('hidden');
+                else elements.eselonWrapper.classList.add('hidden');
+            }
+            if (elements.jabatanPlt) elements.jabatanPlt.textContent = originalContents.jabatanPlt;
+            if (elements.unitPltText) elements.unitPltText.textContent = originalContents.unitPltText;
+        };
 
         // Render Tailwind skeleton pulse placeholders
         if (elements.nik) {
             elements.nik.innerHTML = '<div class="h-4 bg-slate-200 rounded-md animate-pulse w-36 my-0.5"></div>';
+        }
+        if (elements.gelarDepan) {
+            elements.gelarDepan.innerHTML = '<div class="h-4 bg-slate-200 rounded-md animate-pulse w-16 my-0.5"></div>';
+        }
+        if (elements.gelarBelakang) {
+            elements.gelarBelakang.innerHTML = '<div class="h-4 bg-slate-200 rounded-md animate-pulse w-24 my-0.5"></div>';
         }
         if (elements.jabatan) {
             elements.jabatan.innerHTML = '<div class="h-4 bg-slate-200 rounded-md animate-pulse w-48 my-0.5"></div>';
@@ -270,21 +297,7 @@
 
             if (data.success) {
                 if (data.no_data) {
-                    if (elements.nik) elements.nik.innerHTML = originalContents.nik;
-                    if (elements.jabatan) elements.jabatan.innerHTML = originalContents.jabatan;
-                    if (elements.pangkat) elements.pangkat.innerHTML = originalContents.pangkat;
-                    if (elements.golru) elements.golru.innerHTML = originalContents.golru;
-                    if (elements.unit) elements.unit.innerHTML = originalContents.unit;
-                    if (elements.eselon) {
-                        elements.eselon.className = defaultEselonClass;
-                        elements.eselon.textContent = originalContents.eselon;
-                    }
-                    if (elements.eselonWrapper) {
-                        if (originalContents.eselon) elements.eselonWrapper.classList.remove('hidden');
-                        else elements.eselonWrapper.classList.add('hidden');
-                    }
-                    if (elements.jabatanPlt) elements.jabatanPlt.textContent = originalContents.jabatanPlt;
-                    if (elements.unitPltText) elements.unitPltText.textContent = originalContents.unitPltText;
+                    restoreOriginalContents();
 
                     const errorMsg = `Pegawai dengan NIP ${nip || email} tidak terdaftar di SIMPEG.`;
                     if (typeof window.showGlobalError === 'function') {
@@ -297,6 +310,14 @@
                     elements.nik.textContent = data.data.nik;
                 } else if (elements.nik) {
                     elements.nik.innerHTML = originalContents.nik;
+                }
+
+                if (elements.gelarDepan) {
+                    elements.gelarDepan.textContent = data.data.gelar_depan || '-';
+                }
+
+                if (elements.gelarBelakang) {
+                    elements.gelarBelakang.textContent = data.data.gelar_belakang || '-';
                 }
 
                 if (data.data.jabatan && elements.jabatan) {
@@ -395,20 +416,7 @@
 
                 return true;
             } else {
-                if (elements.jabatan) elements.jabatan.innerHTML = originalContents.jabatan;
-                if (elements.pangkat) elements.pangkat.innerHTML = originalContents.pangkat;
-                if (elements.golru) elements.golru.innerHTML = originalContents.golru;
-                if (elements.unit) elements.unit.innerHTML = originalContents.unit;
-                if (elements.eselon) {
-                    elements.eselon.className = defaultEselonClass;
-                    elements.eselon.textContent = originalContents.eselon;
-                }
-                if (elements.eselonWrapper) {
-                    if (originalContents.eselon) elements.eselonWrapper.classList.remove('hidden');
-                    else elements.eselonWrapper.classList.add('hidden');
-                }
-                if (elements.jabatanPlt) elements.jabatanPlt.textContent = originalContents.jabatanPlt;
-                if (elements.unitPltText) elements.unitPltText.textContent = originalContents.unitPltText;
+                restoreOriginalContents();
 
                 const title = fetchResult.isRateLimited ? 'Rate Limit Terlampaui' : 'Gagal Sinkronisasi Pegawai';
                 const msg = fetchResult.isRateLimited 
@@ -423,18 +431,7 @@
         } catch (error) {
             btn.disabled = false;
             btn.innerHTML = originalBtnContent;
-            if (elements.jabatan) elements.jabatan.innerHTML = originalContents.jabatan;
-            if (elements.pangkat) elements.pangkat.innerHTML = originalContents.pangkat;
-            if (elements.golru) elements.golru.innerHTML = originalContents.golru;
-            if (elements.unit) elements.unit.innerHTML = originalContents.unit;
-            if (elements.eselon) {
-                elements.eselon.className = defaultEselonClass;
-                elements.eselon.textContent = originalContents.eselon;
-            }
-            if (elements.eselonWrapper) {
-                if (originalContents.eselon) elements.eselonWrapper.classList.remove('hidden');
-                else elements.eselonWrapper.classList.add('hidden');
-            }
+            restoreOriginalContents();
 
             if (typeof window.showGlobalError === 'function') {
                 window.showGlobalError('Kesalahan Jaringan', 'Gagal menghubungi server API.');

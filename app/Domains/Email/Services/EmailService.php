@@ -2137,6 +2137,8 @@ class EmailService
 
         // Perbaiki typo koma di dalam satu gelar (misal "S,Pd" -> "S.Pd") sebelum memecah daftar gelar
         $clean = preg_replace('/\b([SMA])\s*,\s*(Pd|Sos|Kom|Kep|Keb|Kes|Si|IP|AP|Ag|Pt|Pi|Md|Ma|T|E|H|M)\b/i', '$1.$2', $clean);
+        // Sisipkan koma jika dua gelar digabung dengan titik/spasi tanpa koma (misal "ST.M.Ikom." -> "ST, M.Ikom.")
+        $clean = preg_replace('/(?<=[a-zA-Z])\.\s*(?=(?:M\.[A-Za-z]|Ph\.?D|Sp\.[A-Z]))/', ', ', $clean);
         $suffixTokens = preg_split('/\s*,\s*/', $clean, -1, PREG_SPLIT_NO_EMPTY);
         $normalizedSuffixes = [];
         foreach ($suffixTokens as $token) {
@@ -2185,6 +2187,7 @@ class EmailService
             'spdsd'    => 'S.Pd.SD.',
             'spdk'     => 'S.Pd.K.',
             'skom'     => 'S.Kom.',
+            'sikom'    => 'S.I.Kom.',
             'ssos'     => 'S.Sos.',
             'sip'      => 'S.IP.',
             'sipust'   => 'S.I.Pust.',
@@ -2223,6 +2226,7 @@ class EmailService
             'mm'       => 'M.M.',
             'mh'       => 'M.H.',
             'mkom'     => 'M.Kom.',
+            'mikom'    => 'M.I.Kom.',
             'map'      => 'M.AP.',
             'mag'      => 'M.Ag.',
             'mt'       => 'M.T.',

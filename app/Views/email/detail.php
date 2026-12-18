@@ -187,11 +187,11 @@ if ((int)$parentId === 348) {
                                 <div class="grid grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Gelar Depan</label>
-                                        <p class="text-sm font-semibold text-slate-800"><?= esc($email['gelar_depan']) ?: '-' ?></p>
+                                        <p id="gelar-depan-text" class="text-sm font-semibold text-slate-800"><?= esc($email['gelar_depan']) ?: '-' ?></p>
                                     </div>
                                     <div>
                                         <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Gelar Belakang</label>
-                                        <p class="text-sm font-semibold text-slate-800"><?= esc($email['gelar_belakang']) ?: '-' ?></p>
+                                        <p id="gelar-belakang-text" class="text-sm font-semibold text-slate-800"><?= esc($email['gelar_belakang']) ?: '-' ?></p>
                                     </div>
                                 </div>
                             </div>
@@ -668,6 +668,8 @@ if ((int)$parentId === 348) {
     function syncPegawai(nip, btn, email = '') {
         const elements = {
             nik: document.getElementById('nik-text'),
+            gelarDepan: document.getElementById('gelar-depan-text'),
+            gelarBelakang: document.getElementById('gelar-belakang-text'),
             jabatan: document.getElementById('jabatan-text'),
             pangkat: document.getElementById('pangkat-text'),
             golru: document.getElementById('golru-text'),
