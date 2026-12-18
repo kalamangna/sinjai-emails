@@ -821,7 +821,28 @@ if ((int)$parentId === 348) {
         try {
             const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
 
-            const toTitleCase = (str) => str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+            const formatJabatanTitleCase = (str) => {
+                const lowerWords = new Set(['dan', 'di', 'ke', 'dari', 'pada', 'untuk', 'yang', 'dengan', 'atas', 'atau', 'dalam', 'terhadap']);
+                const upperAcronyms = new Set(['UPTD', 'RSUD', 'TU', 'SD', 'SMP', 'SMA', 'SMK', 'TK', 'PAUD', 'SLB', 'OPD', 'PNS', 'PPPK', 'ASN', 'BBI', 'DPRD', 'BPBD', 'BKPSDM', 'BPKAD', 'BAPPEDA', 'DLHK', 'DPMPTSP', 'DISKOMINFO', 'PSC', 'KB', 'UKM', 'IKM', 'IT', 'TIK', 'SPBE', 'APBD', 'SKPD']);
+                const romanRegex = /^(I|II|III|IV|V|VI|VII|VIII|IX|X)$/i;
+
+                return str.trim().split(/\s+/).map((token, idx) => {
+                    const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9-]+)([^A-Za-z0-9]*)$/);
+                    if (!match) return token;
+                    const [, prefix, core, suffix] = match;
+                    const upperCore = core.toUpperCase();
+                    const lowerCore = core.toLowerCase();
+
+                    if (upperAcronyms.has(upperCore) || romanRegex.test(upperCore)) {
+                        return `${prefix}${upperCore}${suffix}`;
+                    }
+                    if (idx > 0 && lowerWords.has(lowerCore)) {
+                        return `${prefix}${lowerCore}${suffix}`;
+                    }
+                    const titled = lowerCore.replace(/(^|-)\w/g, (c) => c.toUpperCase());
+                    return `${prefix}${titled}${suffix}`;
+                }).join(' ');
+            };
             const rawName = ('<?= esc($email['name'] ?? '', 'js') ?>'.trim()).toUpperCase();
             const gelarDepan = '<?= esc($email['gelar_depan'] ?? '', 'js') ?>'.trim();
             const gelarBelakang = '<?= esc($email['gelar_belakang'] ?? '', 'js') ?>'.trim();
@@ -832,7 +853,7 @@ if ((int)$parentId === 348) {
 
             const jabatanDefinitif = '<?= esc($email['jabatan'] ?? '', 'js') ?>'.trim();
             const jabatanPlt = '<?= esc($email['jabatan_plt'] ?? '', 'js') ?>'.trim();
-            const jabatanText = toTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
+            const jabatanText = formatJabatanTitleCase((isPlt && jabatanPlt) ? jabatanPlt : (jabatanDefinitif || '-'));
             const rawNip = '<?= esc($email['nip'] ?? '', 'js') ?>'.trim();
             const nipText = rawNip ? `NIP. ${rawNip}` : '';
 
