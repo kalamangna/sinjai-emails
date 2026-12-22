@@ -47,13 +47,13 @@ class UserController extends BaseController
     public function checkEmailAvailability()
     {
         if (strtolower($this->request->getMethod()) !== 'post') {
-            return $this->response->setStatusCode(405)->setJSON(['available' => false, 'message' => 'Method not allowed.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(405)->setJSON(['available' => false, 'message' => 'Metode permintaan tidak diizinkan.', 'csrf_token' => csrf_hash()]);
         }
 
         $email = $this->request->getJSON()->email ?? $this->request->getPost('email');
 
         if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return $this->response->setStatusCode(400)->setJSON(['available' => false, 'message' => 'A valid email is required.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(400)->setJSON(['available' => false, 'message' => 'Alamat email yang valid wajib diisi.', 'csrf_token' => csrf_hash()]);
         }
 
         try {
@@ -63,7 +63,7 @@ class UserController extends BaseController
                 if ($userModel->db->tableExists($userModel->getTable())) {
                     $existingUser = $userModel->where('user_email', $email)->first();
                     if ($existingUser) {
-                        return $this->response->setJSON(['available' => false, 'message' => 'Email is already registered to a local user.', 'csrf_token' => csrf_hash()]);
+                        return $this->response->setJSON(['available' => false, 'message' => 'Email sudah terdaftar pada pengguna lokal.', 'csrf_token' => csrf_hash()]);
                     }
                 }
             } catch (\Throwable $e) {
@@ -76,21 +76,21 @@ class UserController extends BaseController
             $existingCpanelEmail = $emailModel->withDeleted()->where('email', $email)->first();
 
             if ($existingCpanelEmail) {
-                return $this->response->setJSON(['available' => false, 'message' => 'Email already exists in the cPanel list.', 'csrf_token' => csrf_hash()]);
+                return $this->response->setJSON(['available' => false, 'message' => 'Email sudah terdaftar di daftar cPanel.', 'csrf_token' => csrf_hash()]);
             }
 
-            return $this->response->setJSON(['available' => true, 'message' => 'Email is available.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setJSON(['available' => true, 'message' => 'Email tersedia.', 'csrf_token' => csrf_hash()]);
 
         } catch (\Throwable $e) {
             log_message('error', '[User Controller] Check email availability failed: ' . $e->getMessage());
-            return $this->response->setStatusCode(500)->setJSON(['available' => false, 'message' => 'An unexpected error occurred while checking email availability.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(500)->setJSON(['available' => false, 'message' => 'Terjadi kesalahan saat memeriksa ketersediaan email.', 'csrf_token' => csrf_hash()]);
         }
     }
 
     public function checkNiknip()
     {
         if (strtolower($this->request->getMethod()) !== 'post') {
-            return $this->response->setStatusCode(405)->setJSON(['exists' => false, 'message' => 'Method not allowed.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(405)->setJSON(['exists' => false, 'message' => 'Metode permintaan tidak diizinkan.', 'csrf_token' => csrf_hash()]);
         }
 
         $input = $this->request->getJSON();
@@ -101,7 +101,7 @@ class UserController extends BaseController
         $nip = !empty($nipRaw) ? str_replace([' ', '.', '-', '\''], '', $nipRaw) : null;
 
         if (empty($nik) && empty($nip)) {
-            return $this->response->setStatusCode(400)->setJSON(['exists' => false, 'message' => 'A NIK or NIP is required.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(400)->setJSON(['exists' => false, 'message' => 'NIK atau NIP wajib diisi.', 'csrf_token' => csrf_hash()]);
         }
 
         try {
@@ -113,17 +113,17 @@ class UserController extends BaseController
                 $existingNik = $emailModel->withDeleted()->where('nik', $nik)->first();
                 if ($existingNik) {
                     $exists = true;
-                    $message = 'NIK already exists in the database.';
+                    $message = 'NIK sudah terdaftar di database.';
                 } else {
-                    $message = 'NIK is available.';
+                    $message = 'NIK tersedia.';
                 }
             } elseif (!empty($nip)) {
                 $existingNip = $emailModel->withDeleted()->where('nip', $nip)->first();
                 if ($existingNip) {
                     $exists = true;
-                    $message = 'NIP already exists in the database.';
+                    $message = 'NIP sudah terdaftar di database.';
                 } else {
-                    $message = 'NIP is available.';
+                    $message = 'NIP tersedia.';
                 }
             }
 
@@ -131,14 +131,14 @@ class UserController extends BaseController
 
         } catch (\Throwable $e) {
             log_message('error', '[User Controller] Check NIK/NIP availability failed: ' . $e->getMessage());
-            return $this->response->setStatusCode(500)->setJSON(['exists' => false, 'message' => 'An unexpected error occurred while checking NIK/NIP availability.', 'csrf_token' => csrf_hash()]);
+            return $this->response->setStatusCode(500)->setJSON(['exists' => false, 'message' => 'Terjadi kesalahan saat memeriksa ketersediaan NIK/NIP.', 'csrf_token' => csrf_hash()]);
         }
     }
 
     public function batchCheckAvailability()
     {
         if (strtolower($this->request->getMethod()) !== 'post') {
-            return $this->response->setStatusCode(405)->setJSON(['success' => false, 'message' => 'Method not allowed.']);
+            return $this->response->setStatusCode(405)->setJSON(['success' => false, 'message' => 'Metode permintaan tidak diizinkan.']);
         }
 
         $data = [];

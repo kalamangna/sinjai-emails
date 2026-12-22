@@ -24,9 +24,9 @@
                     </div>
                 </div>
 
-                <div class="p-4 rounded-lg bg-amber-50/50 border border-amber-100 border-l-4 border-l-amber-500 text-[11px] font-medium text-slate-600 leading-relaxed">
+                <div class="p-4 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-900 leading-relaxed">
                     <div class="flex gap-3">
-                        <i class="fas fa-info-circle text-sm mt-0.5 text-amber-600"></i>
+                        <i class="fas fa-info-circle text-sm mt-0.5 text-amber-700" aria-hidden="true"></i>
                         <p>Password baru akan dikirim langsung ke server cPanel. Mohon gunakan password yang kuat (minimal 8 karakter dengan kombinasi angka dan simbol).</p>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                         <input type="checkbox" name="clean_storage" value="1" id="clean_storage"
                             class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 transition-all cursor-pointer">
                         <span class="text-xs font-semibold text-slate-700">
-                            Kosongkan storage email
+                            Kosongkan penyimpanan email (hapus seluruh isi kotak masuk & spam secara permanen)
                         </span>
                     </label>
                 </div>
@@ -67,7 +67,7 @@
                     <i class="fas fa-times mr-2"></i> Batal
                 </a>
                 <button type="submit" class="order-1 sm:order-2 btn btn-solid">
-                    <i class="fas fa-key mr-2 text-white/80"></i> Update Password
+                    <i class="fas fa-key mr-2 text-white/80" aria-hidden="true"></i> Simpan Password Baru
                 </button>
             </div>
         </form>

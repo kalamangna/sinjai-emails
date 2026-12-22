@@ -120,7 +120,7 @@ class EmailBatchService
             $searchKey = ($mode === 'email') ? trim($identifier) : str_replace([' ', '.', '-', '\''], '', trim($identifier));
             
             if (!isset($existingEmails[$searchKey])) {
-                $results[] = ['identifier' => $identifier, 'success' => false, 'message' => 'Record not found in local database.'];
+                $results[] = ['identifier' => $identifier, 'success' => false, 'message' => 'Data tidak ditemukan di database lokal.'];
                 continue;
             }
 
@@ -214,7 +214,7 @@ class EmailBatchService
             }
 
             if (empty($emailUpdateData) && empty($pkUpdateData)) {
-                $results[] = ['identifier' => $identifier, 'success' => true, 'message' => 'Skipped (no changes detected).'];
+                $results[] = ['identifier' => $identifier, 'success' => true, 'message' => 'Dilewati (tidak ada perubahan data).'];
                 continue;
             }
 
@@ -252,7 +252,7 @@ class EmailBatchService
                     $results[] = ['identifier' => $identifier, 'success' => false, 'message' => 'Transaksi database gagal di-commit.'];
                 } else {
                     $db->transCommit();
-                    $results[] = ['identifier' => $identifier, 'success' => true, 'message' => 'Successfully updated.'];
+                    $results[] = ['identifier' => $identifier, 'success' => true, 'message' => 'Berhasil diperbarui.'];
                 }
 
             } catch (\Throwable $e) {
@@ -392,7 +392,7 @@ class EmailBatchService
 
                 $errorMessage = $e->getMessage();
                 if (strpos($errorMessage, 'already exists') !== false) {
-                    $results[] = ['email' => $item->email, 'success' => false, 'message' => 'Email already exists on cPanel.'];
+                    $results[] = ['email' => $item->email, 'success' => false, 'message' => 'Email sudah terdaftar di server cPanel.'];
                 } else {
                     $results[] = ['email' => $item->email, 'success' => false, 'message' => $errorMessage];
                 }

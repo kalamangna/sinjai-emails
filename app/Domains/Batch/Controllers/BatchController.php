@@ -225,7 +225,7 @@ class BatchController extends BaseController
         }
 
         if (empty($data) || !isset($data['identifiers']) || !is_array($data['identifiers'])) {
-            return $this->response->setJSON(['success' => false, 'message' => 'No identifiers provided.']);
+            return $this->response->setJSON(['success' => false, 'message' => 'Tidak ada data akun yang dipilih untuk diperbarui.']);
         }
 
         try {
@@ -249,7 +249,7 @@ class BatchController extends BaseController
             log_message('error', 'Batch Update Failed: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
             return $this->response->setJSON([
                 'success' => false, 
-                'message' => $e->getMessage() ?: 'Internal Server Error (Batch Update)',
+                'message' => $e->getMessage() ?: 'Terjadi kesalahan server saat memproses pembaruan massal.',
                 'csrf_token' => csrf_hash()
             ]);
         }
@@ -271,7 +271,7 @@ class BatchController extends BaseController
             $data = $this->request->getPost() ?? [];
         }
         if (empty($data)) {
-            return $this->response->setJSON(['success' => false, 'message' => 'No data provided.']);
+            return $this->response->setJSON(['success' => false, 'message' => 'Tidak ada data yang dikirim untuk diproses.']);
         }
 
         try {

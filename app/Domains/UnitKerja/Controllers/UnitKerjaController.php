@@ -110,12 +110,12 @@ class UnitKerjaController extends BaseController
     public function processBatchCreate()
     {
         if (strtolower($this->request->getMethod()) !== 'post') {
-            return $this->response->setStatusCode(405)->setJSON(['success' => false, 'message' => 'Invalid request method.']);
+            return $this->response->setStatusCode(405)->setJSON(['success' => false, 'message' => 'Metode permintaan tidak valid.']);
         }
 
         $data = $this->request->getJSON(true);
         if (empty($data) || !is_array($data)) {
-            return $this->response->setStatusCode(400)->setJSON(['success' => false, 'message' => 'No data provided.']);
+            return $this->response->setStatusCode(400)->setJSON(['success' => false, 'message' => 'Tidak ada data yang dikirim.']);
         }
 
         $result = $this->unitKerjaService->createUnitKerjaBatchFromJson($data);

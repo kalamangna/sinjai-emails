@@ -188,7 +188,7 @@ class WebDesaKelurahanController extends BaseController
         $website = $model->find($id);
 
         if (!$website) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'Data not found']);
+            return $this->response->setJSON(['status' => 'error', 'message' => 'Data desa tidak ditemukan.']);
         }
 
         // 1. Sync Domain Expiration & RDAP Status

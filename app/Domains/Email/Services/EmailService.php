@@ -980,7 +980,7 @@ class EmailService
     {
         $eselon = $this->eselonModel->find($eselonId);
         if (!$eselon) {
-            throw new Exception('Eselon not found.');
+            throw new Exception('Data eselon tidak ditemukan.');
         }
 
         $perPage = $params['per_page'] ?? 100;

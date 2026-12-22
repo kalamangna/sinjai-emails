@@ -101,7 +101,7 @@ class BsreController extends BaseController
         if (!$emailAddress) {
             return $this->response->setJSON([
                 'status' => 'error',
-                'message' => 'Email address required'
+                'message' => 'Alamat email wajib diisi.'
             ]);
         }
 
@@ -124,19 +124,19 @@ class BsreController extends BaseController
 
                 return $this->response->setJSON([
                     'status'      => 'success',
-                    'message'     => 'Status synced successfully',
+                    'message'     => 'Status berhasil disinkronkan.',
                     'bsre_status' => $statusFromBsre,
                 ]);
             } else {
                 return $this->response->setJSON([
                     'status' => 'error',
-                    'message' => 'Email not found in local database, cannot sync status.'
+                    'message' => 'Akun email tidak ditemukan di database lokal sehingga status tidak dapat disinkronkan.'
                 ]);
             }
         } else {
             return $this->response->setJSON([
                 'status' => 'error',
-                'message' => 'Failed to fetch status from BSrE: ' . $result['message']
+                'message' => 'Gagal mengambil status dari server BSrE: ' . $result['message']
             ]);
         }
     }
@@ -204,25 +204,45 @@ class BsreController extends BaseController
         $fileBase64 = '';
         $password = $this->request->getVar('password');
 
+        $maxBytes = 10 * 1024 * 1024;
+
         // Dukung upload file biner (multipart) atau string base64 langsung
         $uploadedFile = $this->request->getFile('file');
         if ($uploadedFile && $uploadedFile->isValid() && !$uploadedFile->hasMoved()) {
+            if ($uploadedFile->getSize() > $maxBytes) {
+                return $this->response->setJSON([
+                    'status' => 'error',
+                    'message' => 'Ukuran berkas PDF melebihi batas maksimal 10 MB. Kompres berkas lalu coba unggah kembali.'
+                ])->setStatusCode(413);
+            }
             if ($uploadedFile->getMimeType() !== 'application/pdf') {
                 return $this->response->setJSON([
                     'status' => 'error',
-                    'message' => 'File harus berupa dokumen PDF'
+                    'message' => 'Berkas harus berupa dokumen PDF.'
                 ])->setStatusCode(400);
             }
             $fileData = file_get_contents($uploadedFile->getTempName());
             $fileBase64 = base64_encode($fileData);
         } else {
             $fileBase64 = $this->request->getVar('file');
+            if (!empty($fileBase64) && strlen(base64_decode($fileBase64, true) ?: '') > $maxBytes) {
+                return $this->response->setJSON([
+                    'status' => 'error',
+                    'message' => 'Ukuran berkas PDF melebihi batas maksimal 10 MB. Kompres berkas lalu coba unggah kembali.'
+                ])->setStatusCode(413);
+            }
         }
 
         if (empty($fileBase64)) {
+            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_INI_SIZE) {
+                return $this->response->setJSON([
+                    'status' => 'error',
+                    'message' => 'Ukuran berkas PDF melebihi batas unggahan server. Kompres berkas lalu coba unggah kembali.'
+                ])->setStatusCode(413);
+            }
             return $this->response->setJSON([
                 'status' => 'error',
-                'message' => 'File PDF (dalam format file upload atau string Base64) wajib disertakan'
+                'message' => 'Berkas PDF (unggah berkas atau string Base64) wajib disertakan.'
             ])->setStatusCode(400);
         }
 

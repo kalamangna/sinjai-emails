@@ -2,48 +2,15 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title><?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital</title>
-
-    <meta name="description" content="Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai">
-    <link rel="canonical" href="<?= current_url() ?>">
-
-    <!-- Meta Tags -->
-    <meta property="og:site_name" content="Sistem Identitas Digital Sinjai">
-    <meta property="og:title" content="<?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital">
-    <meta property="og:description" content="Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai">
-    <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= base_url('meta.png') ?>">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital">
-    <meta name="twitter:description" content="Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai">
-    <meta name="twitter:image" content="<?= base_url('meta.png') ?>">
-
-    <link rel="icon" type="image/png" href="<?= base_url('logo.png') ?>">
-
-    <!-- Tailwind CSS (Local Build) -->
-    <link href="<?= base_url('css/output.css') ?>?v=<?= @filemtime(FCPATH . 'css/output.css') ?: '1' ?>" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
+<?= view('components/head_meta', [
+    'meta_title'       => $title ?? 'Portal TTE PK',
+    'meta_description' => 'Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai',
+    'meta_robots'      => 'noindex, nofollow',
+    'meta_type'        => 'website',
+], ['saveData' => false]) ?>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<body class="font-sans bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
     <!-- Navbar Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -213,7 +180,7 @@
                             </span>
                         <?php else: ?>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border bg-amber-50 text-amber-700 border-amber-200">
-                                Belum TTE
+                                Menunggu TTE Anda
                             </span>
                         <?php endif; ?>
                     </div>
@@ -229,7 +196,7 @@
                             </p>
                         <?php else: ?>
                             <p class="text-xs font-medium text-slate-600">
-                                Silakan periksa berkas sebelum menandatangani.
+                                Periksa isi dokumen di bawah sebelum menandatangani secara elektronik.
                             </p>
                         <?php endif; ?>
                     </div>
@@ -246,13 +213,16 @@
                     <div class="mt-4 pt-3 border-t border-slate-100">
                         <?php if ($bsreActive): ?>
                             <button type="button" onclick="openModal('modal-tte')" class="btn btn-solid w-full py-2 flex items-center justify-center gap-2 text-xs">
-                                <i class="fas fa-pen-nib"></i>
-                                <span>Tandatangani</span>
+                                <i class="fas fa-pen-nib" aria-hidden="true"></i>
+                                <span>Tandatangani Dokumen</span>
                             </button>
                         <?php else: ?>
                             <button type="button" disabled class="btn btn-outline w-full py-2 opacity-60 cursor-not-allowed text-xs">
-                                <i class="fas fa-lock mr-1"></i> Sertifikat Tidak Aktif
+                                <i class="fas fa-lock mr-1" aria-hidden="true"></i> Sertifikat Belum Aktif
                             </button>
+                            <p class="text-[11px] text-slate-600 mt-2 text-center">
+                                Hubungi pengelola TTE melalui <a href="<?= site_url('helpdesk') ?>" class="font-semibold text-slate-800 underline hover:text-slate-900">Helpdesk</a> untuk aktivasi sertifikat.
+                            </p>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>
@@ -317,11 +287,12 @@
                     <div class="relative">
                         <input type="password" id="passphrase" name="passphrase" required autofocus
                             class="block w-full pl-3 pr-9 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
-                            placeholder="Masukkan passphrase...">
-                        <button type="button" onclick="togglePassphraseVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700" tabindex="-1">
-                            <i id="eye-icon" class="fas fa-eye text-xs"></i>
+                            placeholder="Masukkan passphrase BSrE Anda">
+                        <button type="button" onclick="togglePassphraseVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700" tabindex="-1" aria-label="Tampilkan atau sembunyikan passphrase">
+                            <i id="eye-icon" class="fas fa-eye text-xs" aria-hidden="true"></i>
                         </button>
                     </div>
+                    <p class="text-[11px] text-slate-500 mt-1.5">Gunakan passphrase Sertifikat Elektronik BSrE Anda.</p>
                 </div>
             </div>
         </form>
@@ -332,8 +303,8 @@
             Batal
         </button>
         <button type="submit" form="form-tte" id="btn-submit-sign" class="btn btn-solid btn-sm flex items-center gap-1.5">
-            <i class="fas fa-pen-nib"></i>
-            <span>Tandatangani</span>
+            <i class="fas fa-pen-nib" aria-hidden="true"></i>
+            <span>Tandatangani Dokumen</span>
         </button>
     ';
 

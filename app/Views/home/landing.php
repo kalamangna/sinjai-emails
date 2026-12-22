@@ -81,7 +81,7 @@
                 </div>
                 <div class="pt-6">
                     <a href="<?= site_url('verifikasi-pdf') ?>" id="action-verify-pdf" class="btn btn-outline w-full flex items-center justify-center gap-2 text-xs py-3 group-hover:bg-slate-700 group-hover:text-white group-hover:border-slate-700">
-                        Verifikasi PDF <i class="fas fa-arrow-right text-[10px]"></i>
+                        Verifikasi Dokumen <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -101,7 +101,7 @@
                 </div>
                 <div class="pt-6">
                     <a href="<?= site_url('helpdesk') ?>" id="action-helpdesk" class="btn btn-outline w-full flex items-center justify-center gap-2 text-xs py-3 group-hover:bg-slate-700 group-hover:text-white group-hover:border-slate-700">
-                        Helpdesk <i class="fas fa-arrow-right text-[10px]"></i>
+                        Ajukan Bantuan <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>

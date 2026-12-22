@@ -26,22 +26,22 @@
         <!-- Content Card -->
         <div class="p-6 sm:p-8 space-y-6 text-center">
             <div class="inline-flex items-center justify-center w-16 h-16 bg-red-50 border border-red-100 rounded-2xl text-red-600 shadow-sm" aria-hidden="true">
-                <i class="fas fa-bug text-2xl" aria-hidden="true"></i>
+                <i class="fas fa-exclamation-circle text-2xl" aria-hidden="true"></i>
             </div>
             
             <div class="space-y-2">
-                <h2 class="text-xs font-bold text-red-700 uppercase tracking-widest">Gagal Melakukan Verifikasi</h2>
-                <p class="text-sm font-semibold text-slate-700 leading-relaxed uppercase tracking-tight">
-                    <?= esc($error ?? 'Data verifikasi tidak valid atau link kedaluwarsa.') ?>
+                <h2 class="text-xs font-bold text-red-700 uppercase tracking-widest">Verifikasi Tidak Dapat Dilakukan</h2>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed">
+                    <?= esc($error ?? 'Data verifikasi tidak ditemukan atau tautan sudah tidak berlaku.') ?>
                 </p>
             </div>
             
-            <p class="text-[11px] text-slate-600 leading-relaxed max-w-xs mx-auto">Tautan verifikasi yang Anda buka mungkin sudah tidak aktif, salah ketik, atau telah dihapus oleh administrator sistem.</p>
+            <p class="text-[11px] text-slate-600 leading-relaxed max-w-xs mx-auto">Periksa kembali alamat atau QR code yang Anda pindai. Jika kendala berlanjut, hubungi pengelola Sistem Identitas Digital.</p>
             
             <div class="pt-4 border-t border-slate-100">
-                <button type="button" onclick="history.back();" class="w-full btn btn-solid !bg-slate-800 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider">
-                    <i class="fas fa-arrow-left text-xs text-white/80" aria-hidden="true"></i> Kembali
-                </button>
+                <a href="<?= site_url('/') ?>" class="w-full btn btn-solid !bg-slate-800 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider no-underline">
+                    <i class="fas fa-arrow-left text-xs text-white/80" aria-hidden="true"></i> Kembali ke Beranda
+                </a>
             </div>
         </div>
         

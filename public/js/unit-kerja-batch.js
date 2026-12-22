@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 } else {
                     if (typeof window.showGlobalError === 'function') {
-                        window.showGlobalError('Gagal Memproses Batch', result.message || 'Unknown error');
+                        window.showGlobalError('Gagal Menyimpan Data Massal', result.message || 'Terjadi kesalahan saat memproses data.');
                     }
                 }
             } catch (error) {

@@ -731,18 +731,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
       let nikDisplay = `<span class="font-mono text-gray-700">${user.nik || "-"}</span>`;
       if (user.isNikInDb) {
-        nikDisplay += `<span class="${tagBase} bg-red-50 text-red-600" title="NIK already exists in the database">DB</span>`;
+        nikDisplay += `<span class="${tagBase} bg-red-50 text-red-600" title="NIK sudah terdaftar di database">DB</span>`;
       }
       if (user.isNikDuplicate) {
-        nikDisplay += `<span class="${tagBase} bg-amber-50 text-amber-600" title="Duplicate NIK in this batch">DUP</span>`;
+        nikDisplay += `<span class="${tagBase} bg-amber-50 text-amber-600" title="NIK duplikat dalam daftar impor ini">DUP</span>`;
       }
 
       let nipDisplay = `<span class="font-mono text-gray-700">${user.nip || "-"}</span>`;
       if (user.isNipInDb) {
-        nipDisplay += `<span class="${tagBase} bg-red-50 text-red-600" title="NIP already exists in the database">DB</span>`;
+        nipDisplay += `<span class="${tagBase} bg-red-50 text-red-600" title="NIP sudah terdaftar di database">DB</span>`;
       }
       if (user.isNipDuplicate) {
-        nipDisplay += `<span class="${tagBase} bg-amber-50 text-amber-600" title="Duplicate NIP in this batch">DUP</span>`;
+        nipDisplay += `<span class="${tagBase} bg-amber-50 text-amber-600" title="NIP duplikat dalam daftar impor ini">DUP</span>`;
       }
 
       const row = `
@@ -783,7 +783,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const deleteBtn = e.target.closest(".delete-row-btn");
     if (deleteBtn) {
       const index = parseInt(deleteBtn.dataset.index);
-      if (confirm("Apakah Anda yakin ingin menghapus baris ini dari daftar preview?")) {
+      if (confirm("Hapus baris ini dari daftar pratinjau?")) {
         userBatch.splice(index, 1);
         renderResults(userBatch);
         updateSubmitButtonState();

@@ -29,7 +29,7 @@ if ((int)$parentId === 348) {
                     <?php endif; ?>
                     <?php if (!empty($last_sync_pegawai) && empty($email['pensiun_at'])): ?>
                         <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-                            <i class="fas fa-user-check mr-1"></i> Pegawai Sync:
+                            <i class="fas fa-user-check mr-1"></i> Sinkron Pegawai:
                             <span class="text-slate-700"><?= formatTanggalWaktu($last_sync_pegawai) ?></span>
                         </p>
                     <?php endif; ?>
@@ -578,7 +578,7 @@ if ((int)$parentId === 348) {
     <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
         <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
             <?php if (empty($email['pensiun_at'])): ?>
-                <form action="<?= site_url('email/mark_pensiun/' . $email['user']) ?>" method="POST" class="inline" onsubmit="return confirm('Tangguhkan akun ini (Pensiun / Pindah / Keluar)? Akses login email akan ditangguhkan dan data pegawai akan dilepas.');">
+                <form action="<?= site_url('email/mark_pensiun/' . $email['user']) ?>" method="POST" class="inline" onsubmit="return confirm('Tangguhkan akun <?= esc($email['email'], 'js') ?> (Pensiun / Pindah / Keluar)? Akses login email akan ditangguhkan dan data pegawai akan dilepas.');">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-outline text-amber-600 border-amber-300 hover:bg-amber-100 hover:border-amber-400" title="Tandai Pensiun / Pindah / Keluar">
                         <i class="fas fa-user-slash mr-1.5"></i> Pensiun / Pindah / Keluar
@@ -586,7 +586,7 @@ if ((int)$parentId === 348) {
                 </form>
             <?php endif; ?>
             <?php if (session()->get('role') === 'super_admin'): ?>
-                <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
+                <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="POST" class="inline" onsubmit="return confirm('Hapus permanen akun <?= esc($email['email'], 'js') ?> dari cPanel dan database? Tindakan ini tidak dapat dibatalkan.');">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-solid-danger" title="Hapus Akun">
                         <i class="fas fa-trash-alt mr-1.5"></i> Hapus Permanen
@@ -804,7 +804,7 @@ if ((int)$parentId === 348) {
             const suffix = isPlt ? '_plt' : '';
             triggerCanvasDownload(canvas, `qr_${username}${suffix}.png`);
         } catch (err) {
-            alert('QR Code gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
+            alert('QR Code gagal dibuat. Periksa koneksi internet Anda lalu coba unduh kembali.');
         } finally {
             btn.disabled = false;
             btn.removeAttribute('aria-busy');
@@ -954,7 +954,7 @@ if ((int)$parentId === 348) {
             const suffix = isPlt ? '_plt' : '';
             triggerCanvasDownload(canvas, `spesimen_${username}${suffix}.png`);
         } catch (err) {
-            alert('Spesimen gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
+            alert('Spesimen gagal dibuat. Periksa koneksi internet Anda lalu coba unduh kembali.');
         } finally {
             btn.disabled = false;
             btn.removeAttribute('aria-busy');

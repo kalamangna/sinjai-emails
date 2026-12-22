@@ -2,39 +2,16 @@
 <html lang="id" class="h-full">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="<?= $meta_robots ?? 'noindex, follow' ?>">
-    <title><?= $title ?? 'Helpdesk' ?> | Sistem Identitas Digital</title>
-
-    <meta name="description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <link rel="canonical" href="<?= current_url() ?>">
-
-    <!-- Meta Tags -->
-    <meta property="og:site_name" content="Sistem Identitas Digital Sinjai">
-    <meta property="og:title" content="<?= $title ?? 'Helpdesk' ?> | Sistem Identitas Digital">
-    <meta property="og:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-    <meta property="og:type" content="<?= $meta_type ?? 'website' ?>">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $title ?? 'Helpdesk' ?> | Sistem Identitas Digital">
-    <meta name="twitter:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta name="twitter:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-
-    <link rel="icon" type="image/png" href="<?= base_url('logo.png') ?>">
-    <link href="<?= base_url('css/output.css') ?>?v=<?= @filemtime(FCPATH . 'css/output.css') ?: '1' ?>" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<?= view('components/head_meta', [
+    'meta_title'       => $title ?? 'Helpdesk',
+    'meta_description' => $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai',
+    'meta_robots'      => $meta_robots ?? 'noindex, follow',
+    'meta_image'       => $meta_image ?? null,
+    'meta_type'        => $meta_type ?? 'website',
+], ['saveData' => false]) ?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
         /* Choices.js customization to match rounded-lg outline slate inputs */
         .choices {
             margin-bottom: 0 !important;
@@ -75,8 +52,8 @@
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 flex flex-col my-auto">
+<body class="font-sans bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-3xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 flex flex-col my-auto">
         <!-- Header Identity -->
         <div class="bg-slate-800 p-6 sm:p-7 text-center relative overflow-hidden shrink-0 rounded-t-2xl">
             <div class="absolute inset-0 opacity-10 pointer-events-none">
@@ -92,17 +69,17 @@
 
         <!-- Form Body -->
         <div class="p-6 sm:p-8 space-y-6">
-            <div class="flex items-start gap-3 p-4 bg-indigo-50 border border-indigo-100 rounded-lg text-left">
-                <i class="fas fa-info-circle text-indigo-600 text-sm shrink-0 mt-0.5"></i>
+            <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg text-left">
+                <i class="fas fa-info-circle text-slate-700 text-sm shrink-0 mt-0.5" aria-hidden="true"></i>
                 <div>
-                    <h2 class="text-xs font-bold text-indigo-800 uppercase tracking-wider">Layanan Bantuan</h2>
-                    <p class="text-[10px] text-indigo-700 leading-normal mt-0.5">Sampaikan kendala akun email dinas atau isu teknis TTE Anda melalui formulir berikut.</p>
+                    <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Layanan Bantuan</h2>
+                    <p class="text-[10px] text-slate-600 leading-normal mt-0.5">Sampaikan kendala akun email dinas atau isu teknis TTE Anda melalui formulir berikut.</p>
                 </div>
             </div>
 
             <?php if (session()->has('errors')): ?>
                 <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg relative shadow-sm" role="alert">
-                    <strong class="font-bold text-xs uppercase tracking-wider flex items-center gap-2"><i class="fas fa-exclamation-triangle"></i> Terjadi Kesalahan!</strong>
+                    <strong class="font-bold text-xs uppercase tracking-wider flex items-center gap-2"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Periksa Kembali Data Formulir</strong>
                     <ul class="list-disc pl-5 mt-1 text-[10px] leading-relaxed">
                         <?php foreach (session('errors') as $error): ?>
                             <li><?= esc($error) ?></li>
@@ -127,7 +104,7 @@
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                                         <i class="fas fa-user text-xs"></i>
                                     </span>
-                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all uppercase placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="nama_pemohon" name="nama_pemohon" value="<?= old('nama_pemohon') ?>" required placeholder="Budi Santoso, S.Kom">
+                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all uppercase placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="nama_pemohon" name="nama_pemohon" value="<?= old('nama_pemohon') ?>" required placeholder="Contoh: Budi Santoso, S.Kom.">
                                 </div>
                             </div>
                             <div>
@@ -136,7 +113,7 @@
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                                         <i class="fas fa-id-card text-xs"></i>
                                     </span>
-                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all font-mono placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="nip_pemohon" name="nip_pemohon" value="<?= old('nip_pemohon') ?>" required placeholder="19800101...">
+                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all font-mono placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="nip_pemohon" name="nip_pemohon" value="<?= old('nip_pemohon') ?>" required placeholder="18 digit NIP atau 16 digit NIK">
                                 </div>
                             </div>
                         </div>
@@ -148,11 +125,11 @@
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                                         <i class="fab fa-whatsapp text-xs"></i>
                                     </span>
-                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all font-mono placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="kontak_whatsapp" name="kontak_whatsapp" value="<?= old('kontak_whatsapp') ?>" required placeholder="08123456789">
+                                    <input type="text" class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 transition-all font-mono placeholder:text-slate-400 placeholder:font-normal placeholder-slate-400" id="kontak_whatsapp" name="kontak_whatsapp" value="<?= old('kontak_whatsapp') ?>" required placeholder="Contoh: 081234567890">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-700 mb-1 uppercase tracking-wider">Unit Kerja</label>
+                                <label for="agency_info" class="block text-xs font-medium text-slate-700 mb-1 uppercase tracking-wider">Unit Kerja</label>
                                 <div class="relative">
                                     <select id="agency_info" name="agency_info" required>
                                         <option value="">Pilih Unit Kerja...</option>
@@ -214,11 +191,11 @@
         </div>
         <!-- Footer inside card -->
         <div class="bg-slate-50 p-4 border-t border-slate-100 text-center shrink-0 rounded-b-2xl">
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
                 &copy; <?= tahunSekarang() ?> Diskominfo-SP Sinjai
             </p>
         </div>
-    </div>
+    </main>
 </body>
 
 <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>

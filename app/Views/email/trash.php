@@ -33,7 +33,8 @@
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-trash-alt text-slate-300 text-lg"></i>
                                     </div>
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                    <span class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">Kotak sampah kosong</span>
+                                    <span class="text-xs text-slate-500 mt-1">Akun yang ditangguhkan atau dihapus akan tersimpan di sini selama 30 hari.</span>
                                 </div>
                             </td>
                         </tr>
@@ -91,13 +92,13 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-center">
                                     <div class="flex justify-center gap-2">
-                                        <a href="<?= site_url('email/trash/restore/' . $email['id']) ?>" class="btn btn-table text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700" title="Pulihkan" onclick="return confirm('Pulihkan akun ini?');">
-                                            <i class="fas fa-undo text-xs"></i>
+                                        <a href="<?= site_url('email/trash/restore/' . $email['id']) ?>" class="btn btn-table text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700" title="Pulihkan" onclick="return confirm('Pulihkan akun <?= esc($email['email'], 'js') ?> ke daftar aktif?');">
+                                            <i class="fas fa-undo text-xs" aria-hidden="true"></i>
                                         </a>
-                                        <form action="<?= site_url('email/trash/force_delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus permanen akun ini?');">
+                                        <form action="<?= site_url('email/trash/force_delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus permanen akun <?= esc($email['email'], 'js') ?> dari cPanel dan database? Tindakan ini tidak dapat dibatalkan.');">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-table-danger text-red-600 hover:bg-red-50 hover:text-red-700" title="Hapus Permanen">
-                                                <i class="fas fa-trash-alt text-xs"></i>
+                                                <i class="fas fa-trash-alt text-xs" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     </div>

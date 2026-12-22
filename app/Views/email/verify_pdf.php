@@ -52,8 +52,8 @@
                 
                 <div class="flex flex-col sm:flex-row gap-4 items-end">
                     <div class="flex-grow w-full">
-                        <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-2">Sandi (Opsional)</label>
-                        <input type="password" id="password" name="password" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Sandi PDF jika terenkripsi">
+                        <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-2">Sandi PDF (Opsional)</label>
+                        <input type="password" id="password" name="password" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Isi hanya jika berkas PDF dikunci sandi">
                     </div>
                     <button type="submit" class="w-full sm:w-auto btn btn-solid flex items-center justify-center gap-2 h-10 shrink-0">
                         <i class="fas fa-shield-alt text-xs"></i> Verifikasi PDF
@@ -83,7 +83,7 @@
             </div>
             <div class="text-center">
                 <h3 class="text-sm font-bold text-slate-800 uppercase tracking-tight">Mohon Tunggu</h3>
-                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Sedang Memproses...</p>
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Memeriksa tanda tangan elektronik...</p>
             </div>
         </div>
     </div>
@@ -189,9 +189,18 @@
             }
         });
 
+        const MAX_PDF_BYTES = 10 * 1024 * 1024;
+
         function handleFileSelection(file) {
             if (file.type !== 'application/pdf') {
-                showGlobalError('Format Tidak Sesuai', 'Hanya berkas format PDF.');
+                fileInput.value = '';
+                showGlobalError('Format Berkas Tidak Didukung', 'Unggah berkas berekstensi .pdf. Format lain tidak dapat diverifikasi.');
+                return;
+            }
+            if (file.size > MAX_PDF_BYTES) {
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+                fileInput.value = '';
+                showGlobalError('Ukuran Berkas Terlalu Besar', `Ukuran berkas (${sizeMb} MB) melebihi batas maksimal 10 MB. Kompres berkas PDF lalu coba unggah kembali.`);
                 return;
             }
             fileNameEl.innerText = file.name;
@@ -241,7 +250,7 @@
             resultContainer.innerHTML = '';
 
             if (!fileInput.files.length) {
-                showGlobalError('Pilih Berkas', 'Pilih berkas PDF terlebih dahulu.');
+                showGlobalError('Berkas PDF Belum Dipilih', 'Pilih atau seret berkas PDF terlebih dahulu sebelum memulai verifikasi.');
                 return;
             }
 
@@ -278,7 +287,7 @@
                                 </div>
                                 <div>
                                     <span class="text-[9px] font-bold text-amber-450 uppercase tracking-widest block">Hasil Verifikasi</span>
-                                    <span class="text-xs font-bold text-amber-900 block">Tidak ditemukan tanda tangan elektronik.</span>
+                                    <span class="text-xs font-bold text-amber-900 block">Tidak ditemukan tanda tangan elektronik pada dokumen ini. Pastikan Anda mengunggah berkas hasil TTE asli, bukan hasil cetak atau pindai.</span>
                                 </div>
                             </div>
                         `;
@@ -355,7 +364,7 @@
                                         <!-- Sertifikat Digital -->
                                         <div class="space-y-1.5 pt-2 border-t border-dashed border-slate-100">
                                             <div class="flex flex-col sm:flex-row border-b border-slate-50 pb-1.5 gap-1 sm:gap-4">
-                                                <span class="text-slate-500 font-medium w-28 shrink-0">Common Name:</span>
+                                                <span class="text-slate-500 font-medium w-28 shrink-0">Nama Sertifikat:</span>
                                                 <span class="text-slate-850 font-bold truncate" title="${commonName}">${commonName}</span>
                                             </div>
                                             <div class="flex flex-col sm:flex-row border-b border-slate-50 pb-1.5 gap-1 sm:gap-4">
@@ -363,7 +372,7 @@
                                                 <span class="text-slate-700 font-semibold truncate" title="${issuerName}">${issuerName}</span>
                                             </div>
                                             <div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                                                <span class="text-slate-500 font-medium w-28 shrink-0">Serial:</span>
+                                                <span class="text-slate-500 font-medium w-28 shrink-0">Nomor Seri:</span>
                                                 <span class="text-slate-650 font-mono text-[10px] break-all">${serialNumber}</span>
                                             </div>
                                         </div>
@@ -386,11 +395,11 @@
                     // Scroll to result smoothly
                     resultContainer.scrollIntoView({ behavior: 'smooth' });
                 } else {
-                    showGlobalError('Gagal Verifikasi', result.message || 'Gagal memproses berkas PDF.');
+                    showGlobalError('Gagal Memverifikasi Dokumen', result.message || 'Berkas PDF tidak dapat diproses. Pastikan berkas tidak rusak dan coba lagi.');
                 }
             } catch (err) {
                 showGlobalLoading(false);
-                showGlobalError('Koneksi Gagal', 'Gagal terhubung ke server.');
+                showGlobalError('Koneksi Terputus', 'Tidak dapat terhubung ke server verifikasi. Periksa koneksi internet Anda lalu coba lagi.');
             }
         });
     </script>

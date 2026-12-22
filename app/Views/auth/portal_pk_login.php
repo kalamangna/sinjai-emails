@@ -2,49 +2,17 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title><?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital</title>
-
-    <meta name="description" content="<?= $meta_description ?? 'Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai' ?>">
-    <link rel="canonical" href="<?= current_url() ?>">
-
-    <!-- Meta Tags -->
-    <meta property="og:site_name" content="Sistem Identitas Digital Sinjai">
-    <meta property="og:title" content="<?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital">
-    <meta property="og:description" content="<?= $meta_description ?? 'Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai' ?>">
-    <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $title ?? 'Portal TTE PK' ?> | Sistem Identitas Digital">
-    <meta name="twitter:description" content="<?= $meta_description ?? 'Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai' ?>">
-    <meta name="twitter:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-
-    <link rel="icon" type="image/png" href="<?= base_url('logo.png') ?>">
-
-    <!-- Tailwind CSS (Local Build) -->
-    <link href="<?= base_url('css/output.css') ?>?v=<?= @filemtime(FCPATH . 'css/output.css') ?: '1' ?>" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
+<?= view('components/head_meta', [
+    'meta_title'       => $title ?? 'Portal TTE PK',
+    'meta_description' => $meta_description ?? 'Portal Tanda Tangan Elektronik (TTE) Perjanjian Kerja PPPK Pemerintah Kabupaten Sinjai',
+    'meta_robots'      => 'noindex, nofollow',
+    'meta_image'       => $meta_image ?? null,
+    'meta_type'        => 'website',
+], ['saveData' => false]) ?>
 </head>
 
-<body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-sm my-auto">
+<body class="font-sans bg-slate-50 text-slate-700 antialiased min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <main class="w-full max-w-sm my-auto">
         <!-- Branding -->
         <div class="text-center mb-6 sm:mb-8">
             <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-12 h-12 object-contain mx-auto mb-3">
@@ -54,7 +22,7 @@
 
         <!-- Verification Card -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/50">
-            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2">Verifikasi PPPK</h2>
+            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2">Masuk Portal Perjanjian Kerja</h2>
 
             <form action="<?= site_url('portal-pk/auth') ?>" method="POST" class="space-y-4">
                 <?= csrf_field() ?>
@@ -68,7 +36,7 @@
                         <input type="text" name="nip" id="nip" value="<?= old('nip') ?>" required autofocus
                             inputmode="numeric" maxlength="18" minlength="18"
                             class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
-                            placeholder="18 Digit NIP">
+                            placeholder="Masukkan 18 digit NIP">
                     </div>
                 </div>
 
@@ -81,7 +49,7 @@
                         <input type="text" name="nik" id="nik" value="<?= old('nik') ?>" required
                             inputmode="numeric" maxlength="16" minlength="16"
                             class="block w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm font-medium text-slate-800 placeholder-slate-400 placeholder:font-normal transition-all"
-                            placeholder="16 Digit NIK">
+                            placeholder="Masukkan 16 digit NIK">
                     </div>
                 </div>
 
@@ -97,7 +65,7 @@
                 </div>
 
                 <?php if (session()->getFlashdata('error')): ?>
-                    <div class="flash-message bg-white border border-slate-200 border-l-4 border-l-red-600 px-4 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-red-700 shadow-xs" role="alert">
+                    <div class="flash-message bg-red-50 border border-red-200 px-4 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-red-700 shadow-xs" role="alert">
                         <div class="flex items-center gap-2">
                             <i class="fas fa-exclamation-circle text-red-600 shrink-0"></i>
                             <span><?= session()->getFlashdata('error') ?></span>
@@ -119,7 +87,7 @@
         <p class="text-center text-[10px] font-bold text-slate-700 uppercase tracking-widest mt-8">
             &copy; <?= tahunSekarang() ?> DISKOMINFO-SP SINJAI
         </p>
-    </div>
+    </main>
 
     <script>
         // Reload otomatis jika halaman dipulihkan dari bfcache browser
@@ -136,7 +104,7 @@
             loginForm.addEventListener('submit', () => {
                 loginBtn.disabled = true;
                 loginBtn.classList.add('opacity-75', 'cursor-not-allowed');
-                loginBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i> Memproses...';
+                loginBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2" aria-hidden="true"></i> Memverifikasi data...';
             });
         }
 

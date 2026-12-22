@@ -61,8 +61,8 @@
                 window.renderBsreStatus(data.bsre_status, containerId);
                 return { success: true, status: data.bsre_status, tte_source: data.tte_source };
             } else {
-                const errorMsg = data.message || 'Gagal';
-                container.innerHTML = `<button onclick="if(typeof window.showGlobalError==='function') { window.showGlobalError('Gagal Sinkronisasi', '${errorMsg.replace(/'/g, "\\'")}'); }" class="px-2 py-0.5 rounded text-[9px] font-bold uppercase border bg-red-50 text-red-600 border-red-200 hover:bg-red-100 transition-colors">ERROR</button>`;
+                const errorMsg = data.message || 'Gagal menyinkronkan status.';
+                container.innerHTML = `<button type="button" title="Klik untuk melihat detail kesalahan" onclick="if(typeof window.showGlobalError==='function') { window.showGlobalError('Gagal Sinkronisasi', '${errorMsg.replace(/'/g, "\\'")}'); }" class="px-2 py-0.5 rounded text-[9px] font-bold uppercase border bg-red-50 text-red-700 border-red-200 hover:bg-red-100 transition-colors">ERROR</button>`;
                 return { success: false };
             }
         } catch (error) {
@@ -70,8 +70,8 @@
                 btn.disabled = false;
                 btn.innerHTML = originalBtnContent;
             }
-            const errorMsg = 'Masalah Koneksi Jaringan';
-            container.innerHTML = `<button onclick="if(typeof window.showGlobalError==='function') { window.showGlobalError('Kesalahan Jaringan', '${errorMsg}'); }" class="px-2 py-0.5 rounded text-[9px] font-bold uppercase border bg-red-50 text-red-600 border-red-200 hover:bg-red-100 transition-colors">ERROR</button>`;
+            const errorMsg = 'Koneksi ke server gagal. Periksa koneksi internet Anda lalu coba lagi.';
+            container.innerHTML = `<button type="button" title="Klik untuk melihat detail kesalahan" onclick="if(typeof window.showGlobalError==='function') { window.showGlobalError('Kesalahan Jaringan', '${errorMsg}'); }" class="px-2 py-0.5 rounded text-[9px] font-bold uppercase border bg-red-50 text-red-700 border-red-200 hover:bg-red-100 transition-colors">ERROR</button>`;
             return { success: false };
         }
     };
@@ -79,7 +79,7 @@
     /**
      * Sync all BSrE status on page sequentially
      */
-    window.syncAllBsreStatus = async function(btnId = 'syncAllTteBtn', confirmText = 'Sinkronkan status TTE?') {
+    window.syncAllBsreStatus = async function(btnId = 'syncAllTteBtn', confirmText = 'Sinkronkan status TTE untuk semua akun di halaman ini?') {
         const containers = document.querySelectorAll('[id^="bsre-status-"]');
         if (!containers.length) return;
 
@@ -100,7 +100,7 @@
         // 2. Disable button
         syncBtn.disabled = true;
         syncBtn.classList.add('opacity-75', 'cursor-not-allowed');
-        syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Syncing...';
+        syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i> Menyinkronkan...';
 
         let processed = 0;
         let success = 0;
@@ -113,7 +113,7 @@
             // Scroll to row
             container.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-            syncBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Syncing ${processed}/${containers.length}...`;
+            syncBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i> Menyinkronkan ${processed}/${containers.length}...`;
             
             const result = await window.syncSingleBsreStatus(email, container.id);
             if (result && result.success) {
@@ -418,10 +418,10 @@
             } else {
                 restoreOriginalContents();
 
-                const title = fetchResult.isRateLimited ? 'Rate Limit Terlampaui' : 'Gagal Sinkronisasi Pegawai';
+                const title = fetchResult.isRateLimited ? 'Batas Permintaan Tercapai' : 'Gagal Sinkronisasi Pegawai';
                 const msg = fetchResult.isRateLimited 
-                    ? 'Server SIMPEG sedang membatasi frekuensi request (Rate Limit). Silakan tunggu beberapa saat sebelum mencoba kembali.'
-                    : (data.message || 'Gagal mengambil data dari API');
+                    ? 'Server SIMPEG sedang membatasi permintaan. Tunggu beberapa saat lalu coba sinkronkan kembali.'
+                    : (data.message || 'Gagal mengambil data dari server SIMPEG.');
                 
                 if (typeof window.showGlobalError === 'function') {
                     window.showGlobalError(title, msg);
@@ -434,7 +434,7 @@
             restoreOriginalContents();
 
             if (typeof window.showGlobalError === 'function') {
-                window.showGlobalError('Kesalahan Jaringan', 'Gagal menghubungi server API.');
+                window.showGlobalError('Kesalahan Jaringan', 'Tidak dapat terhubung ke server SIMPEG. Periksa koneksi internet Anda lalu coba lagi.');
             }
             return false;
         }
@@ -443,7 +443,7 @@
     /**
      * Sync all Pegawai data on page sequentially
      */
-    window.syncAllPegawai = async function(btnId = 'syncAllPegawaiBtn', confirmText = 'Sinkronkan data pegawai PNS?') {
+    window.syncAllPegawai = async function(btnId = 'syncAllPegawaiBtn', confirmText = 'Sinkronkan data pegawai PNS untuk semua akun di halaman ini?') {
         const containers = document.querySelectorAll('[id^="pegawai-container-"]');
         const validContainers = Array.from(containers).filter(c => {
             const nip = (c.getAttribute('data-nip') || '').trim();
