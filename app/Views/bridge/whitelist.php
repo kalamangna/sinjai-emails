@@ -24,7 +24,7 @@
     </div>
 
     <!-- Ringkasan Metrik -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-6">
         <div class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-2xl shadow-sm p-4 sm:p-6">
             <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Total Domain</p>
             <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1"><?= number_format($totalDomains, 0, ',', '.') ?></h3>
@@ -53,7 +53,7 @@
             <form method="GET" action="<?= site_url('bridge/whitelist') ?>" class="grid grid-cols-1 md:grid-cols-12 gap-y-4 gap-x-4 items-end">
                 
                 <!-- Pencarian -->
-                <div class="md:col-span-6">
+                <div class="md:col-span-5 xl:col-span-6">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Cari Entri</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
@@ -64,7 +64,7 @@
                 </div>
 
                 <!-- Status Aktif atau Nonaktif -->
-                <div class="md:col-span-4">
+                <div class="md:col-span-4 xl:col-span-4">
                     <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status Whitelist</label>
                     <select name="status" class="block w-full px-3 py-2 bg-white border <?= !empty($filterStatus) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
@@ -74,7 +74,7 @@
                 </div>
 
                 <!-- Tombol Aksi Kontrol Tabel -->
-                <div class="md:col-span-2 flex gap-2">
+                <div class="md:col-span-3 xl:col-span-2 flex gap-2">
                     <button type="submit" class="flex-1 btn btn-solid text-xs">
                         <i class="fas fa-filter mr-1.5 text-white/80"></i> Filter
                     </button>

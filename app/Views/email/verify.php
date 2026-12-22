@@ -51,30 +51,30 @@
                 : '-';
             ?>
             <div class="divide-y divide-slate-100 text-xs">
-                <div class="py-3 flex justify-between gap-4">
-                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px]">Nama</span>
-                    <span class="font-bold text-slate-800 text-right"><?= esc($displayName) ?></span>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px] shrink-0">Nama</span>
+                    <span class="font-bold text-slate-800 sm:text-right break-words min-w-0"><?= esc($displayName) ?></span>
                 </div>
-                <div class="py-3 flex justify-between gap-4">
-                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px]">E-mail</span>
-                    <span class="font-bold text-slate-700 lowercase text-right"><?= esc($email['email']) ?></span>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px] shrink-0">E-mail</span>
+                    <span class="font-bold text-slate-700 lowercase sm:text-right break-all min-w-0"><?= esc($email['email']) ?></span>
                 </div>
-                <div class="py-3 flex justify-between gap-4">
-                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px]">Jabatan</span>
-                    <span class="font-semibold text-slate-800 uppercase text-right"><?= esc($displayJabatan) ?: '-' ?></span>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px] shrink-0">Jabatan</span>
+                    <span class="font-semibold text-slate-800 uppercase sm:text-right break-words min-w-0"><?= esc($displayJabatan) ?: '-' ?></span>
                 </div>
-                <div class="py-3 flex justify-between gap-4">
-                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px]">Unit Kerja</span>
-                    <span class="font-semibold text-slate-800 uppercase text-right text-wrap">
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px] shrink-0">Unit Kerja</span>
+                    <span class="font-semibold text-slate-800 uppercase sm:text-right break-words min-w-0">
                         <?php if (!empty($displayParentUnitKerja)): ?>
                             <span class="block text-[9px] text-slate-600 font-bold"><?= esc($displayParentUnitKerja['nama_unit_kerja']) ?></span>
                         <?php endif; ?>
                         <?= esc($displayUnitKerja['nama_unit_kerja'] ?? '-') ?>
                     </span>
                 </div>
-                <div class="py-3 flex justify-between gap-4">
-                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px]">Instansi</span>
-                    <span class="font-bold text-slate-800 uppercase text-right">Pemerintah Kabupaten Sinjai</span>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                    <span class="text-slate-600 font-medium uppercase tracking-wider text-[10px] shrink-0">Instansi</span>
+                    <span class="font-bold text-slate-800 uppercase sm:text-right">Pemerintah Kabupaten Sinjai</span>
                 </div>
             </div>
         </div>

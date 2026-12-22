@@ -13,7 +13,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
         <form action="<?= site_url('email/update_password/' . $email['user']) ?>" method="post">
             <?= csrf_field() ?>
-            <div class="p-8 space-y-6">
+            <div class="p-5 sm:p-8 space-y-6">
                 <div class="flex items-center gap-4 p-4 rounded-lg bg-slate-50 border border-slate-100">
                     <div class="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
                         <i class="fas fa-user-shield text-xl"></i>
@@ -62,7 +62,7 @@
             </div>
 
             <!-- Tombol Aksi -->
-            <div class="bg-slate-50 px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
+            <div class="bg-slate-50 px-5 sm:px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
                 <a href="<?= site_url('email/detail/' . $email['user']) ?>" class="order-2 sm:order-1 btn btn-outline no-underline">
                     <i class="fas fa-times mr-2"></i> Batal
                 </a>

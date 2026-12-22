@@ -2252,6 +2252,7 @@ class EmailService
             'ns'       => 'Ns.',
             'ners'     => 'Ns.',
             'apt'      => 'Apt.',
+            'ak'       => 'Ak.',
             'phd'      => 'Ph.D.',
         ];
 

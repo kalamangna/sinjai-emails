@@ -61,7 +61,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
                 <div class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-lg p-3 text-center">
                     <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Total Email</p>
                     <p class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5"><?= number_format($total_emails ?? 0, 0, ',', '.') ?></p>

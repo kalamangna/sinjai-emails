@@ -37,7 +37,7 @@
 
 <body class="bg-slate-50 text-slate-800 antialiased font-inter flex flex-col min-h-screen">
     <div class="flex-grow flex items-center justify-center p-6">
-        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl flex flex-col items-center gap-6 max-w-md w-full border border-slate-200 text-center">
+        <div class="bg-white p-6 sm:p-10 md:p-12 rounded-2xl shadow-xl flex flex-col items-center gap-6 max-w-md w-full border border-slate-200 text-center">
             <div class="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
                 <i class="fas fa-shield-halved text-2xl"></i>
             </div>

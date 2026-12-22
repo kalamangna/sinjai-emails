@@ -36,28 +36,28 @@
 
             <!-- Detail Laporan -->
             <div class="bg-slate-50/50 border border-slate-200 rounded-lg p-4 text-left space-y-3 text-[11px] leading-relaxed">
-                <div class="flex justify-between items-start border-b border-slate-100 pb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest w-20 shrink-0">Pemohon:</span>
-                    <span class="font-bold text-slate-800 uppercase text-right truncate" title="<?= esc($ticket['nama_pemohon']) ?>"><?= esc($ticket['nama_pemohon']) ?></span>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 border-b border-slate-100 pb-2">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest sm:w-20 shrink-0">Pemohon:</span>
+                    <span class="font-bold text-slate-800 uppercase sm:text-right break-words min-w-0"><?= esc($ticket['nama_pemohon']) ?></span>
                 </div>
-                <div class="flex justify-between items-start border-b border-slate-100 pb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest w-20 shrink-0">Instansi:</span>
-                    <span class="font-semibold text-slate-800 uppercase text-right truncate w-2/3" title="<?= esc($ticket['agency_name']) ?>"><?= esc($ticket['agency_name']) ?></span>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 border-b border-slate-100 pb-2">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest sm:w-20 shrink-0">Instansi:</span>
+                    <span class="font-semibold text-slate-800 uppercase sm:text-right break-words min-w-0 sm:w-2/3"><?= esc($ticket['agency_name']) ?></span>
                 </div>
-                <div class="flex justify-between items-start border-b border-slate-100 pb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest w-20 shrink-0">Layanan:</span>
-                    <span class="font-semibold text-slate-850 uppercase text-right truncate" title="<?= esc($ticket['service']) ?>"><?= esc($ticket['service']) ?></span>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 border-b border-slate-100 pb-2">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest sm:w-20 shrink-0">Layanan:</span>
+                    <span class="font-semibold text-slate-800 uppercase sm:text-right break-words min-w-0"><?= esc($ticket['service']) ?></span>
                 </div>
-                <div class="flex justify-between items-start">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest w-20 shrink-0">Masalah:</span>
-                    <span class="font-semibold text-slate-850 uppercase text-right truncate" title="<?= esc($ticket['kategori_layanan']) ?>"><?= esc($ticket['kategori_layanan']) ?></span>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest sm:w-20 shrink-0">Masalah:</span>
+                    <span class="font-semibold text-slate-800 uppercase sm:text-right break-words min-w-0"><?= esc($ticket['kategori_layanan']) ?></span>
                 </div>
             </div>
 
             <p class="text-[11px] text-slate-600 leading-relaxed">Tim kami menerima laporan Anda. Simpan nomor tiket ini dan tunggu pesan WhatsApp kami.</p>
             
             <div class="pt-4">
-                <a href="<?= site_url('helpdesk') ?>" class="w-full btn btn-solid !bg-slate-850 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 no-underline text-xs font-bold uppercase tracking-wider">
+                <a href="<?= site_url('helpdesk') ?>" class="w-full btn btn-solid !bg-slate-800 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 no-underline text-xs font-bold uppercase tracking-wider">
                     <i class="fas fa-plus text-xs text-white/80"></i> Buat Laporan Baru
                 </a>
             </div>

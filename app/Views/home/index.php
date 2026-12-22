@@ -110,7 +110,7 @@
     </div>
 
     <!-- Metrik Ringkasan -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         <a href="<?= site_url('email') ?>" class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-2xl p-6 shadow-sm hover:border-slate-800 transition-all no-underline group">
             <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest group-hover:text-slate-700">Total Email</p>
             <div class="flex items-baseline gap-2 mt-1">
@@ -150,7 +150,7 @@
     </div>
 
     <!-- Statistik dan Grafik -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <!-- Grafik Status Email -->
         <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
             <div class="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50">

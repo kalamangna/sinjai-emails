@@ -33,16 +33,16 @@ $isFullscreen = ($size ?? '') === 'full';
                 <?= $isFullscreen ? 'h-full border-0' : 'rounded-2xl border border-slate-200 my-8 max-h-[90vh]' ?>">
         
         <!-- Header -->
-        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
             <h3 id="<?= $id ?>-title" class="text-xs font-bold text-slate-800 uppercase tracking-tight">
                 <?= $modalTitle ?? $title ?? '' ?>
             </h3>
             <?php if ($showClose ?? true): ?>
                 <button type="button" 
                         onclick="closeModal('<?= $id ?>')" 
-                        class="text-slate-400 hover:text-slate-600 transition-colors p-1"
+                        class="text-slate-500 hover:text-slate-700 transition-colors p-2 -mr-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
                         aria-label="Tutup">
-                    <i class="fas fa-times text-sm"></i>
+                    <i class="fas fa-times text-sm" aria-hidden="true"></i>
                 </button>
             <?php endif; ?>
         </div>

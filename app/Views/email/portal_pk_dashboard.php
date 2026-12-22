@@ -240,9 +240,9 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <a href="<?= site_url('portal-pk/preview') ?>" target="_blank" class="btn btn-outline btn-sm text-xs flex items-center gap-1.5" title="Buka di Tab Baru">
-                        <i class="fas fa-external-link-alt text-[10px]"></i>
-                        <span class="hidden sm:inline">Layar Penuh</span>
+                    <a href="<?= site_url('portal-pk/preview') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm text-xs flex items-center gap-1.5" title="Buka di Tab Baru">
+                        <i class="fas fa-external-link-alt text-[10px]" aria-hidden="true"></i>
+                        <span>Layar Penuh</span>
                     </a>
                     <?php if ($isSignedBupati): ?>
                         <a href="<?= site_url('portal-pk/download') ?>" class="btn btn-outline btn-sm text-xs flex items-center gap-1.5">

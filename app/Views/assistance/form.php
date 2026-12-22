@@ -34,7 +34,7 @@
     </div>
 
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
-        <div class="p-8">
+        <div class="p-5 sm:p-8">
             <form action="<?= isset($activity) ? site_url('assistance/update/' . $activity['id']) : site_url('assistance/store') ?>" method="post" class="space-y-6">
                 <?= csrf_field() ?>
 

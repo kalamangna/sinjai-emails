@@ -23,7 +23,7 @@
                 </div>
                 <h1 class="text-2xl font-bold text-slate-800 uppercase tracking-tight leading-none">Eselon <?= esc($eselon['nama_eselon']) ?></h1>
             </div>
-            <div class="flex gap-4 min-w-[240px]">
+            <div class="flex gap-3 sm:gap-4 w-full md:w-auto md:min-w-[240px]">
                 <div class="flex-1 bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-2xl p-4 text-center">
                     <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Total Email</p>
                     <p class="text-2xl font-bold text-slate-800 mt-1"><?= number_format($total_emails ?? 0, 0, ',', '.') ?></p>

@@ -156,7 +156,7 @@ if ((int)$parentId === 348) {
                     </div>
                 </div>
 
-                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-12 gap-y-10">
                     <!-- Kolom 1: Informasi Personal -->
                     <div class="space-y-6">
                         <div>
@@ -167,8 +167,8 @@ if ((int)$parentId === 348) {
                                     <div class="flex items-center gap-2 mt-0.5">
                                         <p id="nik-text" class="text-sm font-semibold text-slate-800 font-mono"><?= esc($email['nik']) ?: '-' ?></p>
                                         <?php if (!empty($email['nik'])): ?>
-                                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-1" onclick="copyToClipboard(document.getElementById('nik-text').textContent.trim(), this)" title="Salin NIK" aria-label="Salin NIK">
-                                                <i class="fas fa-copy"></i>
+                                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-2 sm:p-1" onclick="copyToClipboard(document.getElementById('nik-text').textContent.trim(), this)" title="Salin NIK" aria-label="Salin NIK">
+                                                <i class="fas fa-copy" aria-hidden="true"></i>
                                             </button>
                                         <?php endif; ?>
                                     </div>
@@ -209,8 +209,8 @@ if ((int)$parentId === 348) {
                                     <div class="flex items-center gap-2 flex-wrap mt-0.5">
                                         <p class="text-sm font-semibold text-slate-800 font-mono"><?= esc($email['nip']) ?: '-' ?></p>
                                         <?php if (!empty($email['nip'])): ?>
-                                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-1" onclick="copyToClipboard('<?= esc($email['nip'], 'js') ?>', this)" title="Salin NIP" aria-label="Salin NIP">
-                                                <i class="fas fa-copy"></i>
+                                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-2 sm:p-1" onclick="copyToClipboard('<?= esc($email['nip'], 'js') ?>', this)" title="Salin NIP" aria-label="Salin NIP">
+                                                <i class="fas fa-copy" aria-hidden="true"></i>
                                             </button>
                                         <?php endif; ?>
                                         <?php if ($bupInfo && ($bupInfo['is_approaching'] || $bupInfo['is_pensiun'])): ?>
@@ -496,7 +496,7 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <div class="flex items-center justify-center gap-1.5">
+                        <div class="flex flex-wrap items-center justify-center gap-1.5">
                             <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="<?= !empty($email['jabatan_plt']) ? 'Unduh QR Definitif' : 'Unduh QR' ?>">
                                 <i class="fas fa-qrcode" aria-hidden="true"></i>
                                 <span>Unduh QR</span>
@@ -519,7 +519,7 @@ if ((int)$parentId === 348) {
                                 </div>
                             </div>
                         </a>
-                        <div class="flex items-center justify-center gap-1.5">
+                        <div class="flex flex-wrap items-center justify-center gap-1.5">
                             <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="Unduh QR Plt">
                                 <i class="fas fa-qrcode" aria-hidden="true"></i>
                                 <span>Unduh QR</span>
@@ -576,20 +576,20 @@ if ((int)$parentId === 348) {
     </div>
     <!-- Zona Berbahaya (Danger Zone) -->
     <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
-        <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <div class="mt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-end gap-3">
             <?php if (empty($email['pensiun_at'])): ?>
-                <form action="<?= site_url('email/mark_pensiun/' . $email['user']) ?>" method="POST" class="inline" onsubmit="return confirm('Tangguhkan akun <?= esc($email['email'], 'js') ?> (Pensiun / Pindah / Keluar)? Akses login email akan ditangguhkan dan data pegawai akan dilepas.');">
+                <form action="<?= site_url('email/mark_pensiun/' . $email['user']) ?>" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Tangguhkan akun <?= esc($email['email'], 'js') ?> (Pensiun / Pindah / Keluar)? Akses login email akan ditangguhkan dan data pegawai akan dilepas.');">
                     <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-outline text-amber-600 border-amber-300 hover:bg-amber-100 hover:border-amber-400" title="Tandai Pensiun / Pindah / Keluar">
-                        <i class="fas fa-user-slash mr-1.5"></i> Pensiun / Pindah / Keluar
+                    <button type="submit" class="w-full sm:w-auto btn btn-outline text-amber-600 border-amber-300 hover:bg-amber-100 hover:border-amber-400" title="Tandai Pensiun / Pindah / Keluar">
+                        <i class="fas fa-user-slash mr-1.5" aria-hidden="true"></i> Pensiun / Pindah / Keluar
                     </button>
                 </form>
             <?php endif; ?>
             <?php if (session()->get('role') === 'super_admin'): ?>
-                <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="POST" class="inline" onsubmit="return confirm('Hapus permanen akun <?= esc($email['email'], 'js') ?> dari cPanel dan database? Tindakan ini tidak dapat dibatalkan.');">
+                <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="POST" class="w-full sm:w-auto" onsubmit="return confirm('Hapus permanen akun <?= esc($email['email'], 'js') ?> dari cPanel dan database? Tindakan ini tidak dapat dibatalkan.');">
                     <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-solid-danger" title="Hapus Akun">
-                        <i class="fas fa-trash-alt mr-1.5"></i> Hapus Permanen
+                    <button type="submit" class="w-full sm:w-auto btn btn-solid-danger" title="Hapus Akun">
+                        <i class="fas fa-trash-alt mr-1.5" aria-hidden="true"></i> Hapus Permanen
                     </button>
                 </form>
             <?php endif; ?>

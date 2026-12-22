@@ -53,7 +53,7 @@
                 <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
                         <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Kategori</span>
-                        <p class="text-sm font-bold text-slate-850 uppercase"><?= esc($ticket['category']) ?></p>
+                        <p class="text-sm font-bold text-slate-800 uppercase"><?= esc($ticket['category']) ?></p>
                     </div>
                     <div>
                         <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Layanan Spesifik</span>

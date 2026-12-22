@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
                 <div class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-2xl p-3 text-center">
                     <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Total Email</p>
                     <p class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5"><?= number_format($total_emails ?? 0, 0, ',', '.') ?></p>
@@ -120,7 +120,7 @@
     <?php endif; ?>
 
     <!-- Statistik Sertifikat -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <?php if (!empty($bsre_status_counts)): ?>
             <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
                 <div class="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50">

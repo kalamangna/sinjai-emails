@@ -7,7 +7,7 @@
     </div>
 
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-8">
+        <div class="p-5 sm:p-8">
             <form action="<?= site_url('web_opd/update/' . $website['id']) ?>" method="POST" id="websiteForm" class="space-y-6">
                 <?= csrf_field() ?>
 

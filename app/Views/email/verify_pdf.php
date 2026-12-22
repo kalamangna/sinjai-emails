@@ -282,11 +282,11 @@
                     if (count === 0) {
                         headerHtml = `
                             <div class="bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-center gap-3 shadow-sm">
-                                <div class="w-9 h-9 rounded-lg bg-amber-550/10 flex items-center justify-center text-amber-600 shrink-0">
-                                    <i class="fas fa-exclamation-triangle text-sm"></i>
+                                <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-700 shrink-0">
+                                    <i class="fas fa-exclamation-triangle text-sm" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <span class="text-[9px] font-bold text-amber-450 uppercase tracking-widest block">Hasil Verifikasi</span>
+                                    <span class="text-[9px] font-bold text-amber-700 uppercase tracking-widest block">Hasil Verifikasi</span>
                                     <span class="text-xs font-bold text-amber-900 block">Dokumen ini belum memuat tanda tangan elektronik. Unggah berkas PDF hasil TTE.</span>
                                 </div>
                             </div>
@@ -298,7 +298,7 @@
                                     <i class="fas fa-file-signature text-sm"></i>
                                 </div>
                                 <div>
-                                    <span class="text-[9px] font-bold text-emerald-450 uppercase tracking-widest block">Hasil Verifikasi</span>
+                                    <span class="text-[9px] font-bold text-emerald-700 uppercase tracking-widest block">Hasil Verifikasi</span>
                                     <span class="text-xs font-bold text-emerald-900 block">${count} Tanda Tangan Elektronik</span>
                                 </div>
                             </div>
@@ -365,15 +365,15 @@
                                         <div class="space-y-1.5 pt-2 border-t border-dashed border-slate-100">
                                             <div class="flex flex-col sm:flex-row border-b border-slate-50 pb-1.5 gap-1 sm:gap-4">
                                                 <span class="text-slate-500 font-medium w-28 shrink-0">Nama Sertifikat:</span>
-                                                <span class="text-slate-850 font-bold truncate" title="${commonName}">${commonName}</span>
+                                                <span class="text-slate-800 font-bold break-words min-w-0">${commonName}</span>
                                             </div>
                                             <div class="flex flex-col sm:flex-row border-b border-slate-50 pb-1.5 gap-1 sm:gap-4">
                                                 <span class="text-slate-500 font-medium w-28 shrink-0">Penerbit:</span>
-                                                <span class="text-slate-700 font-semibold truncate" title="${issuerName}">${issuerName}</span>
+                                                <span class="text-slate-700 font-semibold break-words min-w-0">${issuerName}</span>
                                             </div>
                                             <div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
                                                 <span class="text-slate-500 font-medium w-28 shrink-0">Nomor Seri:</span>
-                                                <span class="text-slate-650 font-mono text-[10px] break-all">${serialNumber}</span>
+                                                <span class="text-slate-600 font-mono text-[10px] break-all">${serialNumber}</span>
                                             </div>
                                         </div>
                                     </div>
