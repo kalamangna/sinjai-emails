@@ -37,8 +37,8 @@ if ((int)$parentId === 348) {
             </div>
         </div>
         <div class="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
-            <a href="https://<?= config('Cpanel')->cpanel_host ?>:2096" target="_blank" class="btn btn-solid no-underline justify-center col-span-2 sm:flex-none">
-                <i class="fas fa-external-link-alt mr-2 text-white/80"></i> Webmail
+            <a href="https://<?= config('Cpanel')->cpanel_host ?>:2096" target="_blank" rel="noopener noreferrer" class="btn btn-solid no-underline justify-center col-span-2 sm:flex-none">
+                <i class="fas fa-external-link-alt mr-2 text-white/80" aria-hidden="true"></i> Webmail
             </a>
         </div>
     </div>
@@ -48,21 +48,21 @@ if ((int)$parentId === 348) {
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div class="flex flex-col md:flex-row items-center gap-6">
                 <div class="w-24 h-24 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-700 border border-slate-200 shadow-sm shrink-0">
-                    <i class="fas fa-user-circle text-5xl"></i>
+                    <i class="fas fa-user-circle text-5xl" aria-hidden="true"></i>
                 </div>
 
                 <div class="text-center md:text-left space-y-2">
                     <div class="flex flex-col md:flex-row md:items-center gap-2">
                         <p class="text-xl sm:text-2xl font-bold text-slate-800 break-all"><?= esc($email['email']) ?></p>
-                        <button class="text-slate-700 hover:text-slate-800 transition-colors p-1" onclick="copyToClipboard('<?= esc($email['email'], 'js') ?>', this)" title="Salin Email">
-                            <i class="fas fa-copy"></i>
+                        <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-2 sm:p-1" onclick="copyToClipboard('<?= esc($email['email'], 'js') ?>', this)" title="Salin Email" aria-label="Salin Email">
+                            <i class="fas fa-copy" aria-hidden="true"></i>
                         </button>
                     </div>
                     <div class="flex items-center justify-center md:justify-start gap-2">
                         <p class="text-sm font-medium text-slate-700 uppercase tracking-tight"><?= esc($email['name']) ?: '-' ?></p>
                         <?php if (!empty($email['name'])): ?>
-                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-1" onclick="copyToClipboard('<?= esc($email['name'], 'js') ?>', this)" title="Salin Nama" aria-label="Salin Nama">
-                                <i class="fas fa-copy"></i>
+                            <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-2 sm:p-1" onclick="copyToClipboard('<?= esc($email['name'], 'js') ?>', this)" title="Salin Nama" aria-label="Salin Nama">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
                             </button>
                         <?php endif; ?>
                     </div>
@@ -87,8 +87,8 @@ if ((int)$parentId === 348) {
                                     <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border <?= $badgeClr ?>"><?= esc($lbl) ?></span>
                                 </div>
                                 <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
-                                    <button id="sync-bsre-btn" onclick="syncBsreStatus('<?= esc($email['email'], 'js') ?>')" class="btn btn-solid btn-xs ml-2" data-tooltip-target="tooltip-sync-bsre">
-                                        <i class="fas fa-sync-alt"></i>
+                                    <button type="button" id="sync-bsre-btn" onclick="syncBsreStatus('<?= esc($email['email'], 'js') ?>')" class="btn btn-solid btn-xs ml-2" data-tooltip-target="tooltip-sync-bsre" aria-label="Sinkronkan Status TTE">
+                                        <i class="fas fa-sync-alt" aria-hidden="true"></i>
                                     </button>
                                     <div id="tooltip-sync-bsre" role="tooltip" class="absolute z-10 invisible inline-block px-2.5 py-1 text-[10px] font-bold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip" x-cloak>
                                         Sinkronkan Status
@@ -99,24 +99,24 @@ if ((int)$parentId === 348) {
                         <?php else: ?>
                             <div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-lg">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                                    <i class="fas fa-info-circle mr-1 text-slate-400"></i> Akun Layanan / NON_TTE
+                                    <i class="fas fa-info-circle mr-1 text-slate-400" aria-hidden="true"></i> Akun Layanan / NON_TTE
                                 </span>
                             </div>
                         <?php endif; ?>
 
                         <?php if (!empty($email['pensiun_at'])): ?>
                             <span class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-700 border border-red-200">
-                                <i class="fas fa-user-slash mr-1"></i> PENSIUN / PINDAH / KELUAR
+                                <i class="fas fa-user-slash mr-1" aria-hidden="true"></i> PENSIUN / PINDAH / KELUAR
                             </span>
                         <?php endif; ?>
 
                         <span id="badge-pimpinan-opd" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 <?= (($email['pimpinan'] ?? 0) == 1) ? '' : 'hidden' ?>">
-                            <i class="fas fa-user-tie mr-1"></i> Pimpinan OPD
+                            <i class="fas fa-user-tie mr-1" aria-hidden="true"></i> Pimpinan OPD
                         </span>
 
                         <?php if (($email['pimpinan_desa'] ?? 0) == 1): ?>
                             <span class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
-                                <i class="fas fa-landmark mr-1"></i> Kepala Desa
+                                <i class="fas fa-landmark mr-1" aria-hidden="true"></i> Kepala Desa
                             </span>
                         <?php endif; ?>
                     </div>
@@ -143,13 +143,13 @@ if ((int)$parentId === 348) {
                     <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">Profil</h3>
                     <div class="flex flex-wrap items-center gap-2">
                         <?php if (in_array(session()->get('role'), ['super_admin', 'admin']) && !empty($email['nip']) && ($email['status_asn_id'] ?? 0) == 1): ?>
-                            <button onclick="syncPegawai('<?= esc($email['nip'], 'js') ?>', this, '<?= esc($email['email'], 'js') ?>')" class="btn btn-outline btn-xs uppercase tracking-widest transition-colors flex items-center" title="Sinkronkan Data Pegawai dari API">
-                                <i class="fas fa-sync-alt mr-1.5 text-slate-500"></i> Sync Pegawai
+                            <button type="button" onclick="syncPegawai('<?= esc($email['nip'], 'js') ?>', this, '<?= esc($email['email'], 'js') ?>')" class="btn btn-outline btn-xs uppercase tracking-widest transition-colors flex items-center" title="Sinkronkan Data Pegawai dari API">
+                                <i class="fas fa-sync-alt mr-1.5 text-slate-500" aria-hidden="true"></i> Sync Pegawai
                             </button>
                         <?php endif; ?>
                         <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
                             <a href="<?= site_url('email/edit_profile/' . $email['user']) ?>" class="btn btn-outline btn-xs no-underline">
-                                <i class="fas fa-edit mr-1.5"></i> Edit Profil
+                                <i class="fas fa-edit mr-1.5" aria-hidden="true"></i> Edit Profil
                             </a>
 
                         <?php endif; ?>
@@ -464,11 +464,11 @@ if ((int)$parentId === 348) {
                             <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg p-3 shadow-sm group hover:border-slate-800 transition-all">
                                 <p class="text-sm font-semibold text-slate-800 font-mono tracking-widest" id="password-text">••••••••</p>
                                 <div class="flex items-center gap-2">
-                                    <button class="text-slate-700 hover:text-slate-800 transition-all focus:outline-none" onclick="togglePasswordDisplay(this, '<?= esc($email['password'], 'js') ?>')">
-                                        <i class="fas fa-eye text-xs"></i>
+                                    <button type="button" class="text-slate-700 hover:text-slate-800 transition-all p-2 sm:p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onclick="togglePasswordDisplay(this, '<?= esc($email['password'], 'js') ?>')" aria-label="Tampilkan atau sembunyikan password" title="Tampilkan Password">
+                                        <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                                     </button>
-                                    <button class="text-slate-700 hover:text-slate-800 transition-colors p-1 focus:outline-none" onclick="copyToClipboard('<?= esc($email['password'], 'js') ?>', this)" title="Salin Password">
-                                        <i class="fas fa-copy"></i>
+                                    <button type="button" class="text-slate-700 hover:text-slate-800 transition-colors p-2 sm:p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onclick="copyToClipboard('<?= esc($email['password'], 'js') ?>', this)" title="Salin Password" aria-label="Salin Password">
+                                        <i class="fas fa-copy" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
@@ -488,21 +488,21 @@ if ((int)$parentId === 348) {
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Definitif</span>
                         <?php endif; ?>
                         <a id="qrcode-link" href="" target="_blank" rel="noopener noreferrer" class="relative p-2 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-slate-800 hover:shadow-md transition-all group/qr">
-                            <img id="qrcode-image" src="" alt="QR Code Verifikasi Definitif" class="w-32 h-32">
+                            <img id="qrcode-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR Code Verifikasi Definitif" class="w-32 h-32">
                             <!-- Logo Overlay -->
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
                                 <div class="w-8 h-8 bg-white p-1 rounded-lg shadow-sm border border-slate-100">
-                                    <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-full h-full object-contain">
+                                    <img src="<?= base_url('logo.png') ?>" alt="" class="w-full h-full object-contain">
                                 </div>
                             </div>
                         </a>
                         <div class="flex items-center justify-center gap-1.5">
-                            <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1">
-                                <i class="fas fa-qrcode"></i>
+                            <button type="button" onclick="downloadQrOnly('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="<?= !empty($email['jabatan_plt']) ? 'Unduh QR Definitif' : 'Unduh QR' ?>">
+                                <i class="fas fa-qrcode" aria-hidden="true"></i>
                                 <span>Unduh QR</span>
                             </button>
-                            <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1">
-                                <i class="fas fa-download"></i>
+                            <button type="button" onclick="downloadSpecimen('definitif', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="<?= !empty($email['jabatan_plt']) ? 'Unduh Spesimen Definitif' : 'Unduh Spesimen' ?>">
+                                <i class="fas fa-download" aria-hidden="true"></i>
                                 <span>Unduh Spesimen</span>
                             </button>
                         </div>
@@ -511,21 +511,21 @@ if ((int)$parentId === 348) {
                     <div id="qrcode-plt-wrapper" class="flex flex-col items-center gap-2">
                         <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Plt</span>
                         <a id="qrcode-plt-link" href="" target="_blank" rel="noopener noreferrer" class="relative p-2 bg-white border border-amber-200 rounded-xl shadow-sm hover:border-amber-600 hover:shadow-md transition-all group/qr">
-                            <img id="qrcode-plt-image" src="" alt="QR Code Verifikasi Plt" class="w-32 h-32">
+                            <img id="qrcode-plt-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR Code Verifikasi Plt" class="w-32 h-32">
                             <!-- Logo Overlay -->
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
                                 <div class="w-8 h-8 bg-white p-1 rounded-lg shadow-sm border border-slate-100">
-                                    <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-full h-full object-contain">
+                                    <img src="<?= base_url('logo.png') ?>" alt="" class="w-full h-full object-contain">
                                 </div>
                             </div>
                         </a>
                         <div class="flex items-center justify-center gap-1.5">
-                            <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1">
-                                <i class="fas fa-qrcode"></i>
+                            <button type="button" onclick="downloadQrOnly('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="Unduh QR Plt">
+                                <i class="fas fa-qrcode" aria-hidden="true"></i>
                                 <span>Unduh QR</span>
                             </button>
-                            <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1">
-                                <i class="fas fa-download"></i>
+                            <button type="button" onclick="downloadSpecimen('plt', this)" class="btn btn-outline btn-xs flex items-center gap-1" aria-label="Unduh Spesimen Plt">
+                                <i class="fas fa-download" aria-hidden="true"></i>
                                 <span>Unduh Spesimen</span>
                             </button>
                         </div>
@@ -778,7 +778,8 @@ if ((int)$parentId === 348) {
 
         const originalHtml = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyiapkan...</span>';
+        btn.setAttribute('aria-busy', 'true');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Menyiapkan...</span>';
 
         try {
             const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
@@ -806,6 +807,7 @@ if ((int)$parentId === 348) {
             alert('QR Code gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
         } finally {
             btn.disabled = false;
+            btn.removeAttribute('aria-busy');
             btn.innerHTML = originalHtml;
         }
     }
@@ -816,7 +818,8 @@ if ((int)$parentId === 348) {
 
         const originalHtml = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Menyiapkan...</span>';
+        btn.setAttribute('aria-busy', 'true');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Menyiapkan...</span>';
 
         try {
             const { isPlt, qrImg, logoImg } = await fetchQrAndLogoAssets(mode, hash);
@@ -954,6 +957,7 @@ if ((int)$parentId === 348) {
             alert('Spesimen gagal dibuat. Pastikan koneksi ke layanan QR tersedia.');
         } finally {
             btn.disabled = false;
+            btn.removeAttribute('aria-busy');
             btn.innerHTML = originalHtml;
         }
     }

@@ -2,52 +2,26 @@
 <html lang="id" class="h-full">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="<?= $meta_robots ?? 'noindex, follow' ?>">
-    <title><?= $title ?? 'Verifikasi PDF' ?> | Sistem Identitas Digital</title>
-
-    <meta name="description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <link rel="canonical" href="<?= current_url() ?>">
-
-    <!-- Meta Tags -->
-    <meta property="og:site_name" content="Sistem Identitas Digital Sinjai">
-    <meta property="og:title" content="<?= $title ?? 'Verifikasi PDF' ?> | Sistem Identitas Digital">
-    <meta property="og:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-    <meta property="og:type" content="<?= $meta_type ?? 'website' ?>">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $title ?? 'Verifikasi PDF' ?> | Sistem Identitas Digital">
-    <meta name="twitter:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta name="twitter:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-
-    <link rel="icon" type="image/png" href="<?= base_url('logo.png') ?>">
-    <link href="<?= base_url('css/output.css') ?>?v=<?= @filemtime(FCPATH . 'css/output.css') ?: '1' ?>" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
+<?= view('components/head_meta', [
+    'meta_title'       => $title ?? 'Verifikasi PDF',
+    'meta_description' => $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai',
+    'meta_robots'      => $meta_robots ?? 'noindex, follow',
+    'meta_image'       => $meta_image ?? null,
+    'meta_type'        => $meta_type ?? 'website',
+], ['saveData' => false]) ?>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden flex flex-col my-auto">
+<body class="font-sans bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden flex flex-col my-auto">
         <!-- Header Identity -->
         <div class="bg-slate-800 p-6 sm:p-7 text-center relative overflow-hidden shrink-0">
-            <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <i class="fas fa-shield-alt text-white text-[120px] absolute -right-8 -bottom-8 rotate-12"></i>
+            <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
+                <i class="fas fa-shield-alt text-white text-[120px] absolute -right-8 -bottom-8 rotate-12" aria-hidden="true"></i>
             </div>
             
             <div class="relative z-10 text-white">
-                <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-14 h-14 object-contain mx-auto mb-3 drop-shadow-md">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Sistem Identitas Digital</p>
+                <img src="<?= base_url('logo.png') ?>" alt="Logo Pemerintah Kabupaten Sinjai" class="w-14 h-14 object-contain mx-auto mb-3 drop-shadow-md">
+                <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-1">Sistem Identitas Digital</p>
                 <h1 class="text-base sm:text-lg font-bold uppercase tracking-tight leading-tight">Verifikasi PDF</h1>
             </div>
         </div>
@@ -94,11 +68,11 @@
 
         <!-- Footer inside card -->
         <div class="bg-slate-50 p-4 border-t border-slate-100 text-center shrink-0">
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
                 &copy; <?= tahunSekarang() ?> Diskominfo-SP Sinjai
             </p>
         </div>
-    </div>
+    </main>
 
     <!-- Global Loading Overlay -->
     <div id="global-loading" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
@@ -118,7 +92,7 @@
     <?php
     $errorContent = '<div id="error-modal-message" class="text-xs font-medium text-slate-600 leading-relaxed max-h-48 overflow-y-auto custom-scrollbar p-2 bg-slate-50 rounded-lg text-center"></div>';
     $errorFooter = '
-        <button onclick="closeModal(\'global-error-modal\')" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none">
+        <button type="button" onclick="closeModal(\'global-error-modal\')" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
             Tutup
         </button>
     ';

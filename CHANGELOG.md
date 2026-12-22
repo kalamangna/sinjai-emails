@@ -3,6 +3,13 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [22 Desember 2026] — Audit & Perbaikan Aksesibilitas, Metadata, dan Performa UI
+
+- **Fitur & Perombakan**: Mengekstrak partial metadata bersama [`head_meta.php`](app/Views/components/head_meta.php) (termasuk `esc()` pada seluruh nilai dinamis, `theme-color`, `apple-touch-icon`, `og:locale`, dimensi `og:image`, kartu Twitter, serta SRI `sha512` pada Font Awesome CDN) dan menerapkannya pada [`verify.php`](app/Views/email/verify.php), [`error.php`](app/Views/email/error.php), [`landing.php`](app/Views/home/landing.php), [`verify_pdf.php`](app/Views/email/verify_pdf.php), dan [`main.php`](app/Views/layouts/main.php).
+- **Perbaikan**: Memperbaiki aksesibilitas dan semantik UI pada [`verify.php`](app/Views/email/verify.php), [`error.php`](app/Views/email/error.php), [`verify_pdf.php`](app/Views/email/verify_pdf.php), [`detail.php`](app/Views/email/detail.php), dan [`main.php`](app/Views/layouts/main.php): mengganti wrapper utama ke `<main>`, menambahkan `focus-visible:ring` pada tombol modal/toast/dropdown/aksi, menambahkan `aria-label` dan `aria-hidden="true"` pada kontrol/ikon, menambahkan `aria-busy` saat unduh QR/spesimen, menambahkan `rel="noopener noreferrer"` pada tautan Webmail, memperbaiki kontras label/badge status, serta memperbaiki kelas Tailwind tidak valid di [`error.php`](app/Views/email/error.php).
+- **Perbaikan**: Menambahkan `@media (prefers-reduced-motion: reduce)` dan memperbesar target sentuh mobile `.btn-xs` di [`input.css`](public/css/input.css), menghapus transisi properti layout (`height`, `margin-left`) di [`main.php`](app/Views/layouts/main.php), mendaftarkan `fontFamily.sans` pada [`tailwind.config.js`](tailwind.config.js) serta mengganti blok inline `body { font-family: 'Inter' }` dengan kelas `font-sans`, dan mengganti `src=""` kosong pada gambar QR di [`detail.php`](app/Views/email/detail.php).
+- **Perbaikan**: Menetapkan `meta_robots => 'index, follow'` dan deskripsi khusus pada halaman publik verifikasi PDF di [`BsreController::publicVerify()`](app/Domains/Email/Controllers/BsreController.php).
+
 # [18 Desember 2026] — Penyempurnaan Normalisasi Gelar & Skeleton Sync Pegawai
 
 - **Perbaikan**: Memperbaiki format penulisan jabatan pada spesimen TTE di [`detail.php`](app/Views/email/detail.php) melalui `formatJabatanTitleCase()` agar kata hubung (`dan`, `di`, `pada`, dll.) tetap huruf kecil serta singkatan instansi (`UPTD`, `RSUD`, `TU`, `SD`, `SMP`, dll.) dan angka Romawi tetap huruf kapital.

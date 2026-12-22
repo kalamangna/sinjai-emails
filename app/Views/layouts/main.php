@@ -2,39 +2,13 @@
 <html lang="id" class="h-full">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="<?= $meta_robots ?? 'noindex, nofollow' ?>">
-    <title><?= $title ?? 'Dashboard' ?> | Sistem Identitas Digital</title>
-
-    <meta name="description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <link rel="canonical" href="<?= current_url() ?>">
-
-    <!-- Meta Tags -->
-    <meta property="og:site_name" content="Sistem Identitas Digital Sinjai">
-    <meta property="og:title" content="<?= $title ?? 'Dashboard' ?> | Sistem Identitas Digital">
-    <meta property="og:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-    <meta property="og:type" content="<?= $meta_type ?? 'website' ?>">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $title ?? 'Dashboard' ?> | Sistem Identitas Digital">
-    <meta name="twitter:description" content="<?= $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai' ?>">
-    <meta name="twitter:image" content="<?= $meta_image ?? base_url('meta.png') ?>">
-
-    <link rel="icon" type="image/png" href="<?= base_url('logo.png') ?>">
-
-    <!-- Tailwind CSS (Local Build) -->
-    <link href="<?= base_url('css/output.css') ?>?v=<?= @filemtime(FCPATH . 'css/output.css') ?: '1' ?>" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<?= view('components/head_meta', [
+    'meta_title'       => $title ?? 'Dashboard',
+    'meta_description' => $meta_description ?? 'Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai',
+    'meta_robots'      => $meta_robots ?? 'noindex, nofollow',
+    'meta_image'       => $meta_image ?? null,
+    'meta_type'        => $meta_type ?? 'website',
+], ['saveData' => false]) ?>
 
     <!-- Choices.js CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
@@ -81,7 +55,6 @@
         .sidebar-submenu {
             display: none;
             overflow: hidden;
-            transition: height 0.3s ease-in-out;
         }
         
         /* Force show based on persisted data-attribute */
@@ -95,10 +68,6 @@
         html[data-sidebar-menu="integrasi"] #submenu-integrasi,
         html[data-sidebar-menu="master"] #submenu-master {
             display: block;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
         }
 
         /* Prevent transitions on load */
@@ -171,13 +140,13 @@
             }
         }
         
-        #sidebar, #main-content {
-            transition: transform 0.3s ease-in-out, margin-left 0.3s ease-in-out;
+        #sidebar {
+            transition: transform 0.3s ease-in-out;
         }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased font-inter no-transition">
+<body class="font-sans bg-slate-50 text-slate-800 antialiased no-transition">
     <script>
         // Remove no-transition after first paint
         window.addEventListener('DOMContentLoaded', () => {
@@ -203,7 +172,7 @@
     <?php
     $errorContent = '<div id="error-modal-message" class="text-xs font-medium text-slate-600 leading-relaxed max-h-48 overflow-y-auto custom-scrollbar p-2 bg-slate-50 rounded-lg text-center"></div>';
     $errorFooter = '
-        <button onclick="closeModal(\'global-error-modal\')" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none">
+        <button type="button" onclick="closeModal(\'global-error-modal\')" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
             Tutup
         </button>
     ';
@@ -226,7 +195,7 @@
         </div>
     ';
     $syncResultFooter = '
-        <button onclick="handleSyncResultOk()" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none">
+        <button type="button" onclick="handleSyncResultOk()" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
             OK
         </button>
     ';
@@ -250,7 +219,7 @@
         </div>
     ';
     $alertFooter = '
-        <button onclick="handleGlobalAlertOk()" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none">
+        <button type="button" onclick="handleGlobalAlertOk()" class="px-6 py-2 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
             OK
         </button>
     ';
@@ -293,18 +262,18 @@
                 <!-- Right: Actions -->
                 <div class="flex items-center gap-2 shrink-0">
                     <!-- Verifikasi PDF (desktop only) -->
-                    <a href="<?= site_url('verifikasi-pdf') ?>" target="_blank" rel="noopener noreferrer" title="Verifikasi PDF" class="hidden sm:flex w-10 h-10 items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
-                        <i class="fas fa-file-signature text-base"></i>
+                    <a href="<?= site_url('verifikasi-pdf') ?>" target="_blank" rel="noopener noreferrer" title="Verifikasi PDF" aria-label="Verifikasi PDF" class="hidden sm:flex w-10 h-10 items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500">
+                        <i class="fas fa-file-signature text-base" aria-hidden="true"></i>
                     </a>
 
                     <!-- Riwayat Laporan (desktop only) -->
-                    <a href="<?= site_url('reports/history') ?>" title="Riwayat Laporan" class="hidden sm:flex w-10 h-10 items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
-                        <i class="fas fa-history text-base"></i>
+                    <a href="<?= site_url('reports/history') ?>" title="Riwayat Laporan" aria-label="Riwayat Laporan" class="hidden sm:flex w-10 h-10 items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500">
+                        <i class="fas fa-history text-base" aria-hidden="true"></i>
                     </a>
 
                     <!-- User Dropdown (Flowbite) -->
                     <div class="relative" id="user-dropdown-container">
-                        <button id="user-dropdown-button" data-dropdown-toggle="user-dropdown-menu" data-dropdown-placement="bottom-end" class="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-50 transition-all focus:outline-none" aria-haspopup="true">
+                        <button type="button" id="user-dropdown-button" data-dropdown-toggle="user-dropdown-menu" data-dropdown-placement="bottom-end" class="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" aria-haspopup="true">
                             <div class="hidden md:flex flex-col items-end">
                                 <p class="text-xs font-bold text-slate-800 leading-none uppercase truncate max-w-[120px]"><?= session()->get('name') ?: session()->get('username') ?></p>
                                 <p class="text-[9px] font-bold text-slate-500 uppercase mt-1 tracking-widest">
@@ -379,8 +348,8 @@
                                 <i class="fas fa-check-circle mr-3 text-white"></i>
                                 <span class="font-bold text-xs uppercase tracking-wider"><?= $msg === true ? 'Berhasil' : $msg ?></span>
                             </div>
-                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Close">
-                                <i class="fas fa-times text-xs"></i>
+                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer" aria-label="Tutup pemberitahuan">
+                                <i class="fas fa-times text-xs" aria-hidden="true"></i>
                             </button>
                         </div>
                     <?php endif; ?>
@@ -391,8 +360,8 @@
                                 <i class="fas fa-exclamation-circle mr-3 text-white"></i>
                                 <span class="font-bold text-xs uppercase tracking-wider"><?= $err ?></span>
                             </div>
-                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Close">
-                                <i class="fas fa-times text-xs"></i>
+                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer" aria-label="Tutup pemberitahuan">
+                                <i class="fas fa-times text-xs" aria-hidden="true"></i>
                             </button>
                         </div>
                     <?php endif; ?>
@@ -403,8 +372,8 @@
                                 <i class="fas fa-info-circle mr-3 text-white"></i>
                                 <span class="font-bold text-xs uppercase tracking-wider"><?= $info ?></span>
                             </div>
-                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Close">
-                                <i class="fas fa-times text-xs"></i>
+                            <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer" aria-label="Tutup pemberitahuan">
+                                <i class="fas fa-times text-xs" aria-hidden="true"></i>
                             </button>
                         </div>
                     <?php endif; ?>
@@ -681,8 +650,8 @@
             status = status.toUpperCase();
             if (['ISSUE', 'AKTIF', 'ACTIVE', 'YA'].includes(status)) return 'bg-emerald-100 text-emerald-800 border-transparent';
             if (['EXPIRED', 'REVOKE', 'SUSPEND', 'NONAKTIF', 'INACTIVE', 'DITANGGUHKAN', 'TIDAK'].includes(status)) return 'bg-red-100 text-red-700 border-transparent';
-            if (['WAITING_FOR_VERIFICATION', 'RENEW', 'PENDING', 'NO_CERTIFICATE'].includes(status)) return 'bg-amber-50 text-amber-500 border-amber-200';
-            if (['NEW', 'BARU'].includes(status)) return 'bg-blue-100 text-slate-700 border-transparent';
+            if (['WAITING_FOR_VERIFICATION', 'RENEW', 'PENDING', 'NO_CERTIFICATE'].includes(status)) return 'bg-amber-50 text-amber-800 border-amber-200';
+            if (['NEW', 'BARU'].includes(status)) return 'bg-blue-50 text-blue-800 border-blue-200';
             return 'bg-slate-100 text-slate-700 border-slate-200';
         }
 

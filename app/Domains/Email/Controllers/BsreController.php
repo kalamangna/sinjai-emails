@@ -15,8 +15,10 @@ class BsreController extends BaseController
     public function publicVerify()
     {
         return view('email/verify_pdf', [
-            'title' => 'Verifikasi PDF',
-            'isPublic' => true,
+            'title'            => 'Verifikasi PDF',
+            'meta_description' => 'Layanan publik verifikasi keaslian tanda tangan elektronik pada dokumen PDF Pemerintah Kabupaten Sinjai.',
+            'meta_robots'      => 'index, follow',
+            'isPublic'         => true,
         ]);
     }
 

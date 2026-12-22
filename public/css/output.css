@@ -154,7 +154,7 @@ html,
   -o-tab-size: 4;
      tab-size: 4;
   /* 3 */
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: Inter, system-ui, sans-serif;
   /* 4 */
   font-feature-settings: normal;
   /* 5 */
@@ -1657,12 +1657,24 @@ input::placeholder,
 }
 
 .btn-table {
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   font-size: 9px;
   letter-spacing: 0.05em;
+}
+
+@media (min-width: 640px) {
+  .btn-table {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+.btn-table {
   --tw-border-opacity: 1 !important;
   border-color: rgb(226 232 240 / var(--tw-border-opacity, 1)) !important;
   --tw-text-opacity: 1 !important;
@@ -1702,12 +1714,24 @@ input::placeholder,
 }
 
 .btn-table-danger {
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   font-size: 9px;
   letter-spacing: 0.05em;
+}
+
+@media (min-width: 640px) {
+  .btn-table-danger {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+.btn-table-danger {
   --tw-border-opacity: 1 !important;
   border-color: rgb(226 232 240 / var(--tw-border-opacity, 1)) !important;
   --tw-text-opacity: 1 !important;
@@ -1737,12 +1761,21 @@ input::placeholder,
 }
 
 .btn-xs {
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   font-size: 9px;
   letter-spacing: 0.05em;
+}
+
+@media (min-width: 640px) {
+  .btn-xs {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
 }
 
 .btn-lg {
@@ -3939,6 +3972,11 @@ input::placeholder,
   background-color: rgb(5 150 105 / var(--tw-bg-opacity, 1)) !important;
 }
 
+.\!bg-slate-800 {
+  --tw-bg-opacity: 1 !important;
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1)) !important;
+}
+
 .bg-amber-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1));
@@ -4781,7 +4819,7 @@ input::placeholder,
 }
 
 .font-sans {
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: Inter, system-ui, sans-serif;
 }
 
 .\!text-\[10px\] {
@@ -5218,6 +5256,10 @@ input::placeholder,
 
 .text-white\/50 {
   color: rgb(255 255 255 / 0.5);
+}
+
+.text-white\/70 {
+  color: rgb(255 255 255 / 0.7);
 }
 
 .text-white\/80 {
@@ -5661,6 +5703,22 @@ input::placeholder,
 
 .apexcharts-canvas .apexcharts-tooltip {
   pointer-events: none !important;
+}
+
+/* Hormati preferensi pengurangan gerak tanpa menghilangkan umpan balik perubahan state */
+
+@media (prefers-reduced-motion: reduce) {
+  .float-animation {
+    animation: none !important;
+  }
+
+  *,
+    *::before,
+    *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.08s !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .selection\:bg-slate-700 *::-moz-selection {
@@ -6122,6 +6180,26 @@ input::placeholder,
   --tw-ring-color: rgb(51 65 85 / var(--tw-ring-opacity, 1));
 }
 
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.focus-visible\:ring-slate-500:focus-visible {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(100 116 139 / var(--tw-ring-opacity, 1));
+}
+
+.focus-visible\:ring-white:focus-visible {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(255 255 255 / var(--tw-ring-opacity, 1));
+}
+
+.focus-visible\:ring-offset-2:focus-visible {
+  --tw-ring-offset-width: 2px;
+}
+
 .disabled\:cursor-not-allowed:disabled {
   cursor: not-allowed;
 }
@@ -6385,6 +6463,10 @@ input::placeholder,
 
   .sm\:gap-8 {
     gap: 2rem;
+  }
+
+  .sm\:p-1 {
+    padding: 0.25rem;
   }
 
   .sm\:p-5 {

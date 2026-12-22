@@ -60,7 +60,7 @@
     }
 
     .btn-xs {
-        @apply px-2 py-1 text-[9px] tracking-wider;
+        @apply px-2.5 py-2 sm:px-2 sm:py-1 text-[9px] tracking-wider;
     }
 
     .btn-lg {
@@ -79,4 +79,19 @@
 
 .apexcharts-canvas .apexcharts-tooltip {
     pointer-events: none !important;
+}
+
+/* Hormati preferensi pengurangan gerak tanpa menghilangkan umpan balik perubahan state */
+@media (prefers-reduced-motion: reduce) {
+    .float-animation {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.08s !important;
+        animation-iteration-count: 1 !important;
+    }
 }
