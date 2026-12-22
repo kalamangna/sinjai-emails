@@ -110,7 +110,7 @@
                                             <a href="<?= site_url('unit_kerja/edit/' . $unit['id']) ?>" class="btn btn-table" title="Edit">
                                                 <i class="fas fa-edit text-xs"></i>
                                             </a>
-                                            <a href="<?= site_url('unit_kerja/delete/' . $unit['id']) ?>" class="btn btn-table" title="Hapus" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                            <a href="<?= site_url('unit_kerja/delete/' . $unit['id']) ?>" class="btn btn-table" title="Hapus" onclick="return confirm('Hapus unit kerja <?= esc($unit['nama_unit_kerja'], 'js') ?>?')">
                                                 <i class="fas fa-trash-alt text-xs"></i>
                                             </a>
                                         </div>

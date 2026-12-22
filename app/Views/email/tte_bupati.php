@@ -286,7 +286,7 @@ echo view('components/modal', [
 $batchModalContent = '
 <div class="space-y-4">
     <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-        <p class="text-xs text-slate-600">Menandatangani <span id="batch-selected-count-label" class="font-bold text-slate-800">0</span> dokumen terpilih secara massal.</p>
+        <p class="text-xs text-slate-600">Anda akan menandatangani <span id="batch-selected-count-label" class="font-bold text-slate-800">0</span> dokumen.</p>
     </div>
 
     <div>

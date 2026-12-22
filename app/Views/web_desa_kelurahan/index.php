@@ -604,7 +604,7 @@
     }
 
     async function startBatchSync() {
-        if (!confirm('Sinkronkan semua data website sekarang? Proses ini membutuhkan beberapa menit.')) return;
+        if (!confirm('Sinkronkan data website desa? Proses berlangsung beberapa menit.')) return;
         const btn = document.getElementById('batchSyncBtn');
         const originalBtnContent = btn.innerHTML;
 

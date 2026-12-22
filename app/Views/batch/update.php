@@ -320,7 +320,7 @@
 
         function renderResults(results) {
             results = results || [];
-            resultsTableBody.innerHTML = results.length ? '' : '<tr><td colspan="4" class="px-6 py-10 text-center italic text-slate-700">Tidak ada data hasil pemrosesan.</td></tr>';
+            resultsTableBody.innerHTML = results.length ? '' : '<tr><td colspan="4" class="px-6 py-10 text-center italic text-slate-700">Belum ada hasil proses.</td></tr>';
             results.forEach((res, i) => {
                 const colorClass = res.success ? 'bg-emerald-100 text-emerald-800 border-transparent' : 'bg-red-100 text-red-700 border-transparent';
                 resultsTableBody.insertAdjacentHTML('beforeend', `

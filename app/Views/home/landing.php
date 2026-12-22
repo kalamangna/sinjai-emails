@@ -5,7 +5,7 @@
 <?= view('components/head_meta', [
     'meta_title'        => $title ?? 'Sistem Identitas Digital',
     'meta_suffix'       => 'Pemerintah Kabupaten Sinjai',
-    'meta_description'  => 'Portal Sistem Identitas Digital & Sertifikat Elektronik Pemerintah Kabupaten Sinjai. Akses layanan integrasi data email, verifikasi dokumen TTE, dan helpdesk.',
+    'meta_description'  => 'Email dinas, verifikasi dokumen TTE, dan helpdesk Pemerintah Kabupaten Sinjai.',
     'meta_robots'       => 'index, follow',
     'meta_font_weights' => '400;500;600;700;800',
 ], ['saveData' => false]) ?>
@@ -75,7 +75,7 @@
                     <div>
                         <h3 class="text-sm font-bold text-slate-800 uppercase tracking-tight mb-1">Verifikasi PDF</h3>
                         <p class="text-xs text-slate-500 leading-relaxed font-medium">
-                            Cek keaslian & status TTE dokumen dinas.
+                            Cek tanda tangan elektronik pada berkas PDF dinas.
                         </p>
                     </div>
                 </div>
@@ -95,7 +95,7 @@
                     <div>
                         <h3 class="text-sm font-bold text-slate-800 uppercase tracking-tight mb-1">Helpdesk</h3>
                         <p class="text-xs text-slate-500 leading-relaxed font-medium">
-                            Kendala email dinas atau isu teknis TTE.
+                            Laporkan kendala email dinas atau TTE.
                         </p>
                     </div>
                 </div>

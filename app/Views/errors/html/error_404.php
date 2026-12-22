@@ -21,7 +21,7 @@
                     <?php if (ENVIRONMENT !== 'production') : ?>
                         <?= nl2br(esc($message)) ?>
                     <?php else : ?>
-                        Alamat yang Anda tuju tidak tersedia. Periksa kembali tautan atau kembali ke beranda.
+                        Alamat ini tidak tersedia. Periksa tautan atau buka beranda.
                     <?php endif; ?>
                 </p>
             </div>

@@ -100,7 +100,7 @@
                                             <a href="<?= site_url('assistance/edit/' . $activity['id']) ?>" class="btn btn-table" title="Edit">
                                                 <i class="fas fa-edit text-xs"></i>
                                             </a>
-                                            <a href="<?= site_url('assistance/delete/' . $activity['id']) ?>" class="btn btn-table" title="Hapus" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                            <a href="<?= site_url('assistance/delete/' . $activity['id']) ?>" class="btn btn-table" title="Hapus" onclick="return confirm('Hapus catatan layanan ini?')">
                                                 <i class="fas fa-trash-alt text-xs"></i>
                                             </a>
                                         </div>

@@ -15,20 +15,20 @@
 
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
         <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
-            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">Konfigurasi Swap</h3>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">Pilih Akun</h3>
         </div>
         
-        <form action="<?= site_url('email/swap_process') ?>" method="POST" class="p-6 space-y-6" onsubmit="return confirm('Apakah Anda yakin ingin menukar data profil kedua email ini? Proses ini akan langsung tercatat di Audit Trail.');">
+        <form action="<?= site_url('email/swap_process') ?>" method="POST" class="p-6 space-y-6" onsubmit="return confirm('Tukar biodata kedua email ini? Sistem mencatat perubahan ke Audit Trail.');">
             <div class="bg-blue-50/50 border border-blue-100 rounded-lg p-4">
                 <div class="flex items-start gap-3">
-                    <i class="fas fa-info-circle text-blue-500 mt-0.5"></i>
+                    <i class="fas fa-info-circle text-blue-500 mt-0.5" aria-hidden="true"></i>
                     <div>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
-                            Fitur ini digunakan jika ada dua orang yang salah mengaktivasi TTE (tertukar email). Biodata mereka akan disilangkan tanpa mengubah alamat email asli dan <em>password</em>-nya.
+                        <p class="text-xs text-slate-700 leading-relaxed mb-2">
+                            Pakai fitur ini saat dua pegawai mengaktivasi TTE dengan email tertukar. Sistem menukar biodata mereka dan menjaga alamat email serta password.
                         </p>
                         <ul class="text-[11px] text-blue-800 space-y-1 list-disc list-inside">
-                            <li>Data yang disilang: <span class="font-bold">NIK, NIP, Nama, Jabatan, Golongan, Unit Kerja.</span></li>
-                            <li>Data yang <strong>TETAP</strong>: Email, Password, Status TTE.</li>
+                            <li>Berubah: <span class="font-bold">NIK, NIP, Nama, Jabatan, Golongan, Unit Kerja.</span></li>
+                            <li><strong>Tetap:</strong> Email, Password, Status TTE.</li>
                         </ul>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                     Batal
                 </a>
                 <button type="submit" class="btn btn-solid">
-                    <i class="fas fa-sync-alt mr-2"></i> Eksekusi Tukar Data
+                    <i class="fas fa-sync-alt mr-2" aria-hidden="true"></i> Tukar Data
                 </button>
             </div>
         </form>

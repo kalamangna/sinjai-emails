@@ -30,13 +30,13 @@
             </div>
             
             <div class="space-y-2">
-                <h2 class="text-xs font-bold text-red-700 uppercase tracking-widest">Verifikasi Tidak Dapat Dilakukan</h2>
+                <h2 class="text-xs font-bold text-red-700 uppercase tracking-widest">Verifikasi Gagal</h2>
                 <p class="text-sm font-semibold text-slate-700 leading-relaxed">
-                    <?= esc($error ?? 'Data verifikasi tidak ditemukan atau tautan sudah tidak berlaku.') ?>
+                    <?= esc($error ?? 'Tautan ini tidak valid atau kedaluwarsa.') ?>
                 </p>
             </div>
             
-            <p class="text-[11px] text-slate-600 leading-relaxed max-w-xs mx-auto">Periksa kembali alamat atau QR code yang Anda pindai. Jika kendala berlanjut, hubungi pengelola Sistem Identitas Digital.</p>
+            <p class="text-[11px] text-slate-600 leading-relaxed max-w-xs mx-auto">Periksa alamat atau pindai ulang QR code. Hubungi Diskominfo-SP Sinjai jika tautan tetap gagal.</p>
             
             <div class="pt-4 border-t border-slate-100">
                 <a href="<?= site_url('/') ?>" class="w-full btn btn-solid !bg-slate-800 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider no-underline">

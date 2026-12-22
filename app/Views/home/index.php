@@ -531,7 +531,7 @@
     });
 
     async function triggerSyncCpanel() {
-        if (!confirm('Apakah Anda yakin ingin menyinkronkan data akun dan kuota email dari cPanel sekarang?')) {
+        if (!confirm('Sinkronkan akun dan kuota email dari cPanel?')) {
             return;
         }
 
@@ -540,7 +540,7 @@
         if (btn) {
             btn.disabled = true;
             btn.classList.add('opacity-75', 'cursor-not-allowed');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>Syncing...</span>';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i><span>Menyinkronkan...</span>';
         }
 
         try {
@@ -568,7 +568,7 @@
                     iconEl.innerHTML = '<i class="fas fa-check text-emerald-600"></i>';
                 }
                 if (msgEl) {
-                    msgEl.textContent = data.message || 'Sinkronisasi cPanel berhasil diselesaikan.';
+                    msgEl.textContent = data.message || 'Sinkronisasi cPanel selesai.';
                 }
                 if (statsEl) {
                     statsEl.innerHTML = `
@@ -590,13 +590,13 @@
                 if (typeof openModal === 'function') {
                     openModal('global-sync-result-modal');
                 } else if (typeof showGlobalAlert === 'function') {
-                    showGlobalAlert('Sinkronisasi cPanel', data.message || 'Sinkronisasi cPanel berhasil!', 'success', () => window.location.reload());
+                    showGlobalAlert('Sinkronisasi cPanel', data.message || 'Sinkronisasi cPanel selesai.', 'success', () => window.location.reload());
                 } else {
-                    alert(data.message || 'Sinkronisasi cPanel berhasil!');
+                    alert(data.message || 'Sinkronisasi cPanel selesai.');
                     window.location.reload();
                 }
             } else {
-                const errorMsg = data.message || 'Terjadi kesalahan saat sinkronisasi data cPanel.';
+                const errorMsg = data.message || 'Sinkronisasi cPanel gagal.';
                 if (typeof window.showGlobalError === 'function') {
                     window.showGlobalError('Gagal Sinkronisasi cPanel', errorMsg);
                 } else if (typeof showGlobalAlert === 'function') {

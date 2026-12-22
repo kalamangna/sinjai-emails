@@ -13,7 +13,7 @@
                 <i class="fas fa-download mr-1.5 text-slate-600"></i> Unduh Berkas Log
             </a>
             <?php if (session()->get('role') === 'super_admin'): ?>
-                <form action="<?= site_url('bridge/log/clear') ?>" method="POST" onsubmit="return confirm('Kosongkan seluruh berkas log koneksi bridge? Data riwayat akan dihapus permanen.');" class="inline">
+                <form action="<?= site_url('bridge/log/clear') ?>" method="POST" onsubmit="return confirm('Kosongkan log bridge? Tindakan ini menghapus riwayat koneksi secara permanen.');" class="inline">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-outline text-xs px-3 py-2 text-rose-600 hover:bg-rose-50 border-rose-200">
                         <i class="fas fa-trash-alt mr-1.5"></i> Kosongkan Log

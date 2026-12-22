@@ -27,7 +27,7 @@
                 <div class="p-4 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-900 leading-relaxed">
                     <div class="flex gap-3">
                         <i class="fas fa-info-circle text-sm mt-0.5 text-amber-700" aria-hidden="true"></i>
-                        <p>Password baru akan dikirim langsung ke server cPanel. Mohon gunakan password yang kuat (minimal 8 karakter dengan kombinasi angka dan simbol).</p>
+                        <p>Sistem mengirim password baru ke server cPanel. Pakai minimal 8 karakter dengan angka dan simbol.</p>
                     </div>
                 </div>
 

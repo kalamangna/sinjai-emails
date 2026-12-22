@@ -22,7 +22,7 @@
 
         <!-- Login Card -->
         <div class="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2">Masuk ke Sistem</h2>
+            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2">Akses Admin</h2>
 
             <form action="<?= site_url('auth/attemptLogin') ?>" method="POST" class="space-y-4">
                 <?= csrf_field() ?>

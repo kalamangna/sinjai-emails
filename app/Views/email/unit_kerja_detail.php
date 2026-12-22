@@ -358,7 +358,7 @@
                                             <i class="fas fa-eye text-xs"></i>
                                         </a>
                                         <?php if (session()->get('role') === 'super_admin'): ?>
-                                            <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
+                                            <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus permanen <?= esc($email['email'], 'js') ?> dari cPanel dan database?');">
                                                 <?= csrf_field() ?>
                                                 <button type="submit" class="btn btn-table-danger" title="Hapus">
                                                     <i class="fas fa-trash-alt text-xs"></i>
@@ -563,7 +563,7 @@
         const containers = document.querySelectorAll('[id^="bsre-status-"]');
         if (!containers.length) return;
 
-        if (!confirm('Sinkronkan status TTE?')) {
+        if (!confirm('Sinkronkan status TTE akun di unit kerja ini?')) {
             return;
         }
 
@@ -664,7 +664,7 @@
             return;
         }
 
-        if (!confirm('Sinkronkan data pegawai?')) {
+        if (!confirm('Sinkronkan data pegawai PNS di unit kerja ini?')) {
             return;
         }
 
@@ -751,7 +751,7 @@
             if (fetchSuccess && lastData) {
                 if (jabatanTarget) {
                     if (lastData.no_data) {
-                        jabatanTarget.innerHTML = `<span class="inline-flex items-center w-fit self-start px-2 py-0.5 rounded text-[8px] font-bold uppercase border bg-amber-50 text-amber-600 border-amber-200" title="Data tidak ditemukan di API">NO DATA</span>`;
+                        jabatanTarget.innerHTML = `<span class="inline-flex items-center w-fit self-start px-2 py-0.5 rounded text-[8px] font-bold uppercase border bg-amber-50 text-amber-600 border-amber-200" title="NIP tidak tercatat di SIMPEG">NO DATA</span>`;
                     } else if (lastData.data) {
                         const isPltInThisUnit = container.getAttribute('data-is-plt') === '1';
                         const currentUnitId = container.getAttribute('data-current-unit-id') || '';

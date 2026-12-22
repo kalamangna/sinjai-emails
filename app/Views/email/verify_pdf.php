@@ -53,7 +53,7 @@
                 <div class="flex flex-col sm:flex-row gap-4 items-end">
                     <div class="flex-grow w-full">
                         <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-2">Sandi PDF (Opsional)</label>
-                        <input type="password" id="password" name="password" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Isi hanya jika berkas PDF dikunci sandi">
+                        <input type="password" id="password" name="password" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Isi jika PDF terkunci sandi">
                     </div>
                     <button type="submit" class="w-full sm:w-auto btn btn-solid flex items-center justify-center gap-2 h-10 shrink-0">
                         <i class="fas fa-shield-alt text-xs"></i> Verifikasi PDF
@@ -82,8 +82,8 @@
                 <div class="w-12 h-12 border-4 border-slate-700 border-t-transparent rounded-full animate-spin absolute inset-0"></div>
             </div>
             <div class="text-center">
-                <h3 class="text-sm font-bold text-slate-800 uppercase tracking-tight">Mohon Tunggu</h3>
-                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Memeriksa tanda tangan elektronik...</p>
+                <h3 class="text-sm font-bold text-slate-800 uppercase tracking-tight">Memeriksa PDF</h3>
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Membaca tanda tangan elektronik.</p>
             </div>
         </div>
     </div>
@@ -194,13 +194,13 @@
         function handleFileSelection(file) {
             if (file.type !== 'application/pdf') {
                 fileInput.value = '';
-                showGlobalError('Format Berkas Tidak Didukung', 'Unggah berkas berekstensi .pdf. Format lain tidak dapat diverifikasi.');
+                showGlobalError('Format Berkas Tidak Didukung', 'Unggah berkas PDF. Server menolak format lain.');
                 return;
             }
             if (file.size > MAX_PDF_BYTES) {
                 const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
                 fileInput.value = '';
-                showGlobalError('Ukuran Berkas Terlalu Besar', `Ukuran berkas (${sizeMb} MB) melebihi batas maksimal 10 MB. Kompres berkas PDF lalu coba unggah kembali.`);
+                showGlobalError('Ukuran Berkas Terlalu Besar', `Berkas berukuran ${sizeMb} MB. Batas maksimal 10 MB; kompres PDF lalu unggah ulang.`);
                 return;
             }
             fileNameEl.innerText = file.name;
@@ -250,7 +250,7 @@
             resultContainer.innerHTML = '';
 
             if (!fileInput.files.length) {
-                showGlobalError('Berkas PDF Belum Dipilih', 'Pilih atau seret berkas PDF terlebih dahulu sebelum memulai verifikasi.');
+                showGlobalError('Berkas PDF Belum Dipilih', 'Pilih berkas PDF sebelum memverifikasi.');
                 return;
             }
 
@@ -287,7 +287,7 @@
                                 </div>
                                 <div>
                                     <span class="text-[9px] font-bold text-amber-450 uppercase tracking-widest block">Hasil Verifikasi</span>
-                                    <span class="text-xs font-bold text-amber-900 block">Tidak ditemukan tanda tangan elektronik pada dokumen ini. Pastikan Anda mengunggah berkas hasil TTE asli, bukan hasil cetak atau pindai.</span>
+                                    <span class="text-xs font-bold text-amber-900 block">Dokumen ini belum memuat tanda tangan elektronik. Unggah berkas PDF hasil TTE.</span>
                                 </div>
                             </div>
                         `;
@@ -299,7 +299,7 @@
                                 </div>
                                 <div>
                                     <span class="text-[9px] font-bold text-emerald-450 uppercase tracking-widest block">Hasil Verifikasi</span>
-                                    <span class="text-xs font-bold text-emerald-900 block">Terdeteksi ${count} Tanda Tangan Elektronik</span>
+                                    <span class="text-xs font-bold text-emerald-900 block">${count} Tanda Tangan Elektronik</span>
                                 </div>
                             </div>
                         `;
@@ -395,11 +395,11 @@
                     // Scroll to result smoothly
                     resultContainer.scrollIntoView({ behavior: 'smooth' });
                 } else {
-                    showGlobalError('Gagal Memverifikasi Dokumen', result.message || 'Berkas PDF tidak dapat diproses. Pastikan berkas tidak rusak dan coba lagi.');
+                    showGlobalError('Gagal Memverifikasi Dokumen', result.message || 'Server gagal membaca berkas PDF. Pastikan berkas utuh, lalu unggah ulang.');
                 }
             } catch (err) {
                 showGlobalLoading(false);
-                showGlobalError('Koneksi Terputus', 'Tidak dapat terhubung ke server verifikasi. Periksa koneksi internet Anda lalu coba lagi.');
+                showGlobalError('Koneksi Terputus', 'Koneksi ke server verifikasi terputus. Periksa internet Anda, lalu coba ulang.');
             }
         });
     </script>

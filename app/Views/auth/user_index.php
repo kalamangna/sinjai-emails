@@ -45,7 +45,7 @@
                                             <i class="fas fa-edit text-xs"></i>
                                         </a>
                                         <?php if (session()->get('id') != $user['id']): ?>
-                                            <form action="<?= site_url('auth/users/delete/' . $user['id']) ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
+                                            <form action="<?= site_url('auth/users/delete/' . $user['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus user <?= esc($user['username'], 'js') ?>?');">
                                                 <?= csrf_field() ?>
                                                 <button type="submit" class="btn btn-table-danger" title="Hapus">
                                                     <i class="fas fa-trash-alt text-xs"></i>
@@ -59,7 +59,7 @@
                     <?php else: ?>
                         <tr>
                             <td colspan="5" class="px-6 py-12 text-center text-slate-400 font-bold uppercase tracking-widest text-[10px]">
-                                Tidak ada data user.
+                                Belum ada user.
                             </td>
                         </tr>
                     <?php endif; ?>

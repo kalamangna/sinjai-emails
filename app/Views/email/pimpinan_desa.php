@@ -174,7 +174,7 @@
                                             <i class="fas fa-eye text-xs"></i>
                                         </a>
                                         <?php if (session()->get('role') === 'super_admin'): ?>
-                                            <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');">
+                                            <form action="<?= site_url('email/delete/' . $email['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus permanen <?= esc($email['email'], 'js') ?> dari cPanel dan database?');">
                                                 <?= csrf_field() ?>
                                                 <button type="submit" class="btn btn-table-danger" title="Hapus">
                                                     <i class="fas fa-trash-alt text-xs"></i>

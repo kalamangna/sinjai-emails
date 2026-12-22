@@ -94,7 +94,7 @@
                         <?php if ($ticket['status'] !== 'Selesai'): ?>
                         <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg flex gap-3 mt-4">
                             <i class="fas fa-info-circle text-blue-500 mt-0.5"></i>
-                            <p class="text-[10px] font-bold text-blue-700 leading-relaxed uppercase">Jika Anda mengubah status menjadi "Selesai", data ini akan otomatis tersalin ke modul <a href="<?= site_url('assistance') ?>" class="underline hover:text-blue-800">Log Pendampingan</a>.</p>
+                            <p class="text-[10px] font-bold text-blue-700 leading-relaxed uppercase">Status "Selesai" menyalin tiket ini ke <a href="<?= site_url('assistance') ?>" class="underline hover:text-blue-800">Log Layanan</a>.</p>
                         </div>
                         <?php endif; ?>
 
@@ -108,7 +108,7 @@
     </div>
     <!-- Zona Berbahaya (Danger Zone) -->
     <div class="mt-6 flex justify-end gap-3">
-        <form action="<?= site_url('helpdesk/manage/delete/' . $ticket['id']) ?>" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus tiket ini secara permanen?');">
+        <form action="<?= site_url('helpdesk/manage/delete/' . $ticket['id']) ?>" method="POST" onsubmit="return confirm('Hapus tiket <?= esc($ticket['tiket_id'], 'js') ?> secara permanen?');">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-solid-danger" title="Hapus Permohonan">
                 <i class="fas fa-trash-alt mr-1.5"></i> Hapus Permanen

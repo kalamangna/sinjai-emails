@@ -13,7 +13,7 @@
                 <i class="fas fa-download mr-1.5 text-slate-600"></i> Unduh Berkas Log
             </a>
             <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
-                <form action="<?= site_url('api/log/clear') ?>" method="POST" onsubmit="return confirm('Kosongkan seluruh berkas log API Gateway? Seluruh catatan riwayat akses akan terhapus permanen.');" class="inline">
+                <form action="<?= site_url('api/log/clear') ?>" method="POST" onsubmit="return confirm('Kosongkan log API Gateway? Tindakan ini menghapus riwayat akses secara permanen.');" class="inline">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-outline text-xs px-3 py-2 text-rose-600 hover:bg-rose-50 border-rose-200">
                         <i class="fas fa-trash-alt mr-1.5"></i> Kosongkan Log

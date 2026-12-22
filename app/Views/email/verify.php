@@ -32,7 +32,7 @@
                 <i class="fas fa-check-circle text-emerald-600 text-lg shrink-0 mt-0.5" aria-hidden="true"></i>
                 <div>
                     <h2 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Identitas Terverifikasi</h2>
-                    <p class="text-[10px] text-emerald-700 leading-normal mt-0.5">Akun ini terdaftar resmi dan memiliki Sertifikat Elektronik aktif di Pemerintah Kabupaten Sinjai.</p>
+                    <p class="text-[10px] text-emerald-700 leading-normal mt-0.5">Akun ini aktif dengan Sertifikat Elektronik Pemerintah Kabupaten Sinjai.</p>
                 </div>
             </div>
 

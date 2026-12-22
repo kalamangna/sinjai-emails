@@ -31,7 +31,7 @@
                 <div class="py-12 px-4 text-center">
                     <div class="flex flex-col items-center justify-center text-slate-400">
                         <i class="fas fa-inbox text-4xl mb-3 text-slate-300"></i>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Belum ada riwayat export</p>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Belum ada riwayat ekspor</p>
                     </div>
                 </div>
             <?php else : ?>
@@ -113,7 +113,7 @@
                             <td colspan="5" class="py-12 px-6 text-center">
                                 <div class="flex flex-col items-center justify-center text-slate-400">
                                     <i class="fas fa-inbox text-4xl mb-3 text-slate-300"></i>
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Belum ada riwayat export</p>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Belum ada riwayat ekspor</p>
                                 </div>
                             </td>
                         </tr>

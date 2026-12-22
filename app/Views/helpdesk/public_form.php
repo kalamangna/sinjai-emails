@@ -73,13 +73,13 @@
                 <i class="fas fa-info-circle text-slate-700 text-sm shrink-0 mt-0.5" aria-hidden="true"></i>
                 <div>
                     <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Layanan Bantuan</h2>
-                    <p class="text-[10px] text-slate-600 leading-normal mt-0.5">Sampaikan kendala akun email dinas atau isu teknis TTE Anda melalui formulir berikut.</p>
+                    <p class="text-[10px] text-slate-600 leading-normal mt-0.5">Isi formulir ini untuk melaporkan kendala email dinas atau TTE.</p>
                 </div>
             </div>
 
             <?php if (session()->has('errors')): ?>
                 <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg relative shadow-sm" role="alert">
-                    <strong class="font-bold text-xs uppercase tracking-wider flex items-center gap-2"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Periksa Kembali Data Formulir</strong>
+                    <strong class="font-bold text-xs uppercase tracking-wider flex items-center gap-2"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Periksa Data Formulir</strong>
                     <ul class="list-disc pl-5 mt-1 text-[10px] leading-relaxed">
                         <?php foreach (session('errors') as $error): ?>
                             <li><?= esc($error) ?></li>

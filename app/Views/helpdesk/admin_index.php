@@ -60,7 +60,7 @@
                                     <a href="<?= site_url('helpdesk/manage/detail/' . $t['id']) ?>" class="btn btn-outline btn-xs no-underline">
                                         Lihat Detail
                                     </a>
-                                    <form action="<?= site_url('helpdesk/manage/delete/' . $t['id']) ?>" method="POST" onsubmit="return confirm('Hapus permohonan ini?');" class="inline">
+                                    <form action="<?= site_url('helpdesk/manage/delete/' . $t['id']) ?>" method="POST" onsubmit="return confirm('Hapus tiket <?= esc($t['tiket_id'], 'js') ?> secara permanen?');" class="inline">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="btn btn-outline btn-xs text-red-600 border-red-200 hover:bg-red-50 !p-1.5" title="Hapus Permohonan">
                                             <i class="fas fa-trash-alt"></i>

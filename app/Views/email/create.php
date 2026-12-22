@@ -66,7 +66,7 @@
 
             <div class="flex justify-end pt-4 border-t border-slate-100">
                 <button type="button" id="preview_btn" class="btn btn-solid">
-                    <i class="fas fa-eye mr-2 text-white/80"></i> Preview
+                    <i class="fas fa-eye mr-2 text-white/80" aria-hidden="true"></i> Pratinjau
                 </button>
             </div>
         </form>
@@ -75,7 +75,7 @@
     <!-- Preview Section -->
     <div id="preview_section" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
-            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">Hasil Preview</h3>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-tight">Pratinjau</h3>
         </div>
         <div class="overflow-x-auto">
             <table id="results_table" class="w-full text-left text-sm">
@@ -111,7 +111,7 @@
 
     <div class="flex justify-end">
         <button type="button" id="submit_btn" class="btn btn-solid btn-lg" disabled>
-            <i class="fas fa-cloud-upload-alt mr-2 text-white/80"></i> Eksekusi
+            <i class="fas fa-cloud-upload-alt mr-2 text-white/80" aria-hidden="true"></i> Buat Akun
         </button>
     </div>
 </div>
@@ -178,7 +178,7 @@
 
         previewBtn.disabled = true;
         previewBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Memproses...';
-        resultsTableBody.innerHTML = '<tr><td colspan="8" class="px-10 py-12 text-center text-slate-700 font-bold uppercase tracking-widest text-[10px] animate-pulse">Sedang memproses dan memeriksa email...</td></tr>';
+        resultsTableBody.innerHTML = '<tr><td colspan="8" class="px-10 py-12 text-center text-slate-700 font-bold uppercase tracking-widest text-[10px] animate-pulse">Memeriksa ketersediaan email...</td></tr>';
 
         // Base Draft Config
         const domain = "@sinjaikab.go.id";
@@ -298,7 +298,7 @@
         renderResults(userBatch);
 
         previewBtn.disabled = false;
-        previewBtn.innerHTML = '<i class="fas fa-eye mr-2 text-white/80"></i> Preview';
+        previewBtn.innerHTML = '<i class="fas fa-eye mr-2 text-white/80" aria-hidden="true"></i> Pratinjau';
         previewSection.classList.remove('hidden');
         previewSection.scrollIntoView({
             behavior: 'smooth',
@@ -320,18 +320,18 @@
             const badgeBase = "inline-flex items-center gap-1 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border-0 shadow-sm";
 
             if (user.status === "created") {
-                statusBadge = `<span class="${badgeBase} bg-emerald-100 text-emerald-800"><i class="fas fa-check-circle"></i>Created</span>`;
+                statusBadge = `<span class="${badgeBase} bg-emerald-100 text-emerald-800"><i class="fas fa-check-circle" aria-hidden="true"></i>Dibuat</span>`;
             } else if (user.status === "failed") {
-                statusBadge = `<span class="${badgeBase} bg-red-100 text-red-700" title="${user.errorMessage || 'Failed'}"><i class="fas fa-times-circle"></i>Failed</span>`;
+                statusBadge = `<span class="${badgeBase} bg-red-100 text-red-700" title="${user.errorMessage || 'Gagal'}"><i class="fas fa-times-circle" aria-hidden="true"></i>Gagal</span>`;
             } else if (user.isNikInDb || user.isNipInDb) {
                 const hints = [];
                 if (user.isNikInDb) hints.push('NIK sudah terdaftar di database');
                 if (user.isNipInDb) hints.push('NIP sudah terdaftar di database');
-                statusBadge = `<span class="${badgeBase} bg-orange-100 text-orange-700" title="${hints.join(' dan ')}"><i class="fas fa-exclamation-triangle"></i>Existing</span>`;
+                statusBadge = `<span class="${badgeBase} bg-orange-100 text-orange-700" title="${hints.join(' dan ')}"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Sudah Ada</span>`;
             } else if (!user.isAvailable) {
-                statusBadge = `<span class="${badgeBase} bg-red-100 text-red-700"><i class="fas fa-times"></i>Unavailable</span>`;
+                statusBadge = `<span class="${badgeBase} bg-red-100 text-red-700"><i class="fas fa-times" aria-hidden="true"></i>Dipakai</span>`;
             } else {
-                statusBadge = `<span class="${badgeBase} bg-sky-100 text-sky-700"><i class="fas fa-check"></i>Available</span>`;
+                statusBadge = `<span class="${badgeBase} bg-sky-100 text-sky-700"><i class="fas fa-check" aria-hidden="true"></i>Tersedia</span>`;
             }
 
             const nameCellContent = `<span contenteditable="true" class="editable-name focus:outline-none focus:text-slate-700 transition-colors" data-name-index="${index}">${user.name}</span>`;
@@ -451,13 +451,13 @@
             try {
                 result = await response.json();
             } catch (jsonErr) {
-                result = { success: false, message: response.status === 403 ? "Sesi atau token keamanan kadaluarsa. Silakan muat ulang halaman." : "Respon server tidak valid." };
+                result = { success: false, message: response.status === 403 ? "Sesi berakhir. Muat ulang halaman ini." : "Respons server tidak valid." };
             }
             updateCsrf(result);
 
             if (response.ok && result.success) {
                 user.status = "created";
-                logResult(user.email, 'SUCCESS', 'Akun berhasil dibuat. Mengalihkan ke halaman detail...');
+                logResult(user.email, 'SUCCESS', 'Akun terbuat. Membuka halaman detail...');
                 renderResults(userBatch);
                 const createdEmail = result.email || user.email;
                 const username = createdEmail.split('@')[0];
@@ -473,7 +473,7 @@
                     const altPw = generatePassword(user.name, user.nip, true);
                     if (user.password === altPw) user.password = altPw + '*';
                     else user.password = altPw;
-                    logResult(user.email, 'WEAK PW', 'Password diperbarui otomatis. Silakan klik Eksekusi lagi.');
+                    logResult(user.email, 'WEAK PW', 'Password berubah. Klik Buat Akun.');
                 } else {
                     logResult(user.email, 'FAILURE', errorMsg);
                 }
@@ -486,7 +486,7 @@
             renderResults(userBatch);
         } finally {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fas fa-cloud-upload-alt mr-2 text-white/80"></i> Eksekusi';
+            submitBtn.innerHTML = '<i class="fas fa-cloud-upload-alt mr-2 text-white/80" aria-hidden="true"></i> Buat Akun';
             updateSubmitButtonState();
         }
     });

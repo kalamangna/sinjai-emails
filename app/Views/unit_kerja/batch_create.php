@@ -20,10 +20,10 @@
         </div>
         <div class="p-6 space-y-4">
             <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-[10px] text-slate-600 space-y-1 mb-4 font-medium uppercase tracking-tight">
-                <p><i class="fas fa-info-circle mr-1.5 text-slate-700"></i> Tips Impor:</p>
+                <p><i class="fas fa-info-circle mr-1.5 text-slate-700" aria-hidden="true"></i> Format Kolom:</p>
                 <ul class="list-disc ml-5 space-y-0.5">
                     <li>Kolom pertama: <strong class="text-slate-800">nama_unit_kerja</strong></li>
-                    <li>Kolom kedua: <strong class="text-slate-800">parent_id</strong> (Kosongkan untuk root)</li>
+                    <li>Kolom kedua: <strong class="text-slate-800">parent_id</strong> (kosongkan untuk unit induk)</li>
                 </ul>
             </div>
             <form id="spreadsheet_import_form" data-import-url="<?= site_url('batch/import_generic_spreadsheet') ?>" method="post" enctype="multipart/form-data">

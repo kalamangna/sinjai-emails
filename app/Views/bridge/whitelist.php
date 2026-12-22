@@ -174,7 +174,7 @@
                                         </button>
 
                                         <!-- Tombol Hapus Domain -->
-                                        <form action="<?= site_url('bridge/whitelist/delete/' . $item['id']) ?>" method="POST" class="inline" onsubmit="return confirm('Hapus domain <?= esc($item['domain']) ?>? Akses API bridge dari server terkait akan ditolak sistem.');">
+                                        <form action="<?= site_url('bridge/whitelist/delete/' . $item['id']) ?>" method="POST" class="inline" onsubmit="return confirm('Hapus domain <?= esc($item['domain'], 'js') ?>? Sistem menolak akses API bridge dari server ini.');">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-outline btn-xs !p-1.5 text-rose-600 border-rose-200 hover:bg-rose-50" title="Hapus Domain" aria-label="Hapus Domain">
                                                 <i class="fas fa-trash-alt"></i>
@@ -212,7 +212,7 @@ $addContent = '
         <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alamat IP Server</label>
             <input type="text" name="ip_address" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="165.101.18.95">
-            <p class="text-[11px] text-slate-500 mt-1.5">Dapat diisi manual jika server menggunakan Cloudflare atau memiliki IP berbeda dari DNS publik. Pisahkan dengan tanda koma jika lebih dari satu IP. Kosongkan untuk resolusi otomatis dari nama domain.</p>
+            <p class="text-[11px] text-slate-500 mt-1.5">Isi manual untuk server di balik Cloudflare atau beda IP dari DNS publik. Pisahkan IP dengan koma; kosongkan agar sistem membaca DNS otomatis.</p>
         </div>
     </div>
 </form>
@@ -249,7 +249,7 @@ $editContent = '
         <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alamat IP Server</label>
             <input type="text" id="edit-ip-address" name="ip_address" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="165.101.18.95">
-            <p class="text-[11px] text-slate-500 mt-1.5">Alamat IP server yang diizinkan mengakses API bridge. Pisahkan dengan tanda koma jika lebih dari satu IP.</p>
+            <p class="text-[11px] text-slate-500 mt-1.5">IP server yang diizinkan mengakses API bridge. Pisahkan dengan koma jika lebih dari satu.</p>
         </div>
         <div class="pt-2">
             <label class="flex items-center gap-2.5 cursor-pointer">

@@ -22,7 +22,7 @@
                 <i class="fas fa-check text-2xl"></i>
             </div>
             <h2 class="text-lg font-bold uppercase tracking-tight relative z-10">Laporan Terkirim</h2>
-            <p class="text-[9px] font-bold text-emerald-200 uppercase tracking-widest relative z-10">Tiket Berhasil Dibuat</p>
+            <p class="text-[9px] font-bold text-emerald-200 uppercase tracking-widest relative z-10">Tiket Tercatat</p>
         </div>
         
         <!-- Content Success -->
@@ -54,7 +54,7 @@
                 </div>
             </div>
 
-            <p class="text-[11px] text-slate-600 leading-relaxed">Laporan Anda telah diterima. Simpan nomor tiket di atas; tim kami akan menghubungi Anda melalui nomor WhatsApp yang didaftarkan.</p>
+            <p class="text-[11px] text-slate-600 leading-relaxed">Tim kami menerima laporan Anda. Simpan nomor tiket ini dan tunggu pesan WhatsApp kami.</p>
             
             <div class="pt-4">
                 <a href="<?= site_url('helpdesk') ?>" class="w-full btn btn-solid !bg-slate-850 hover:!bg-slate-900 !text-white !py-2.5 rounded-lg flex items-center justify-center gap-2 no-underline text-xs font-bold uppercase tracking-wider">

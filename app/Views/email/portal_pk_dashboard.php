@@ -188,15 +188,15 @@
                     <div class="py-1">
                         <?php if ($isSignedBupati): ?>
                             <p class="text-xs font-medium text-slate-600">
-                                Ditandatangani pada <span class="font-bold text-slate-800"><?= !empty($pk['tte_bupati_at']) ? date('d/m/Y H:i', strtotime($pk['tte_bupati_at'])) : '-' ?></span>.
+                                Bupati menandatangani pada <span class="font-bold text-slate-800"><?= !empty($pk['tte_bupati_at']) ? date('d/m/Y H:i', strtotime($pk['tte_bupati_at'])) : '-' ?></span>.
                             </p>
                         <?php elseif ($isSignedPppk): ?>
                             <p class="text-xs font-medium text-slate-600">
-                                Ditandatangani pada <span class="font-bold text-slate-800"><?= !empty($pk['tte_pegawai_at']) ? date('d/m/Y H:i', strtotime($pk['tte_pegawai_at'])) : '-' ?></span>.
+                                Anda menandatangani pada <span class="font-bold text-slate-800"><?= !empty($pk['tte_pegawai_at']) ? date('d/m/Y H:i', strtotime($pk['tte_pegawai_at'])) : '-' ?></span>.
                             </p>
                         <?php else: ?>
                             <p class="text-xs font-medium text-slate-600">
-                                Periksa isi dokumen di bawah sebelum menandatangani secara elektronik.
+                                Periksa dokumen di bawah sebelum menandatangani.
                             </p>
                         <?php endif; ?>
                     </div>
@@ -221,7 +221,7 @@
                                 <i class="fas fa-lock mr-1" aria-hidden="true"></i> Sertifikat Belum Aktif
                             </button>
                             <p class="text-[11px] text-slate-600 mt-2 text-center">
-                                Hubungi pengelola TTE melalui <a href="<?= site_url('helpdesk') ?>" class="font-semibold text-slate-800 underline hover:text-slate-900">Helpdesk</a> untuk aktivasi sertifikat.
+                                Aktifkan sertifikat melalui <a href="<?= site_url('helpdesk') ?>" class="font-semibold text-slate-800 underline hover:text-slate-900">Helpdesk</a>.
                             </p>
                         <?php endif; ?>
                     </div>

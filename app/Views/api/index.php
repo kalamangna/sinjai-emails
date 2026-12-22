@@ -19,7 +19,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
                     <span class="text-slate-700 text-[10px] font-bold uppercase tracking-wider block">Akses Browser</span>
-                    <p class="text-xs text-slate-600">Sesi login admin aktif dapat langsung membuka endpoint di browser.</p>
+                    <p class="text-xs text-slate-600">Buka endpoint di browser saat sesi admin aktif.</p>
                 </div>
 
                 <div class="bg-slate-900 rounded-xl p-4 font-mono text-xs text-slate-300 space-y-2 border border-slate-800">
@@ -249,7 +249,7 @@
                     </div>
 
                     <div class="border-t border-slate-50 pt-4">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2 text-center italic">Example JSON Response</p>
+                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2 text-center italic">Contoh Respons JSON</p>
                         <pre class="bg-slate-50 rounded-lg p-4 font-mono text-[10px] text-slate-600 border border-slate-100 overflow-x-auto custom-scrollbar"><?= esc($api['example']) ?></pre>
                     </div>
                 </div>
