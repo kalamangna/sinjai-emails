@@ -49,12 +49,15 @@ class UserManagementController extends BaseController
 
         $role = $this->request->getPost('role');
 
-        $this->userModel->insert([
+        $insertId = $this->userModel->insert([
             'username'   => $username,
             'name'       => $name ?: null,
             'password'   => $this->request->getPost('password'),
             'role'       => $role
         ]);
+
+        helper('audit');
+        log_audit('CREATE', 'User', $insertId, "Tambah user admin: {$username} (role: {$role})");
 
         $this->sendUserNotification('TAMBAH USER ADMIN', '👤', [
             ['Username', $username, '🪪'],
@@ -118,6 +121,9 @@ class UserManagementController extends BaseController
             ? "{$user['role']} → {$data['role']}"
             : $data['role'];
 
+        helper('audit');
+        log_audit('UPDATE', 'User', $id, "Ubah user admin: {$data['username']} (role: {$roleInfo}, password: " . ($passwordChanged ? 'diubah' : 'tetap') . ")");
+
         $this->sendUserNotification('UBAH USER ADMIN', '✏️', [
             ['Username', $data['username'], '🪪'],
             ['Role', $roleInfo, '🔐'],
@@ -137,6 +143,9 @@ class UserManagementController extends BaseController
         $this->userModel->delete($id);
 
         if ($user) {
+            helper('audit');
+            log_audit('DELETE', 'User', $id, "Hapus user admin: " . ($user['username'] ?? '-') . " (role: " . ($user['role'] ?? '-') . ")");
+
             $this->sendUserNotification('HAPUS USER ADMIN', '🗑️', [
                 ['Username', $user['username'] ?? '-', '🪪'],
                 ['Nama', $user['name'] ?: '-', '👤'],

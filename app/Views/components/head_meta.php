@@ -9,7 +9,7 @@ $fontWeights = $meta_font_weights ?? '400;500;600;700';
 $iconUrl     = base_url('logo.png');
 ?>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1e293b">
     <meta name="robots" content="<?= esc($pageRobots, 'attr') ?>">
     <title><?= esc($pageTitle) ?></title>

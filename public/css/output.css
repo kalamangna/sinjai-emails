@@ -2069,6 +2069,10 @@ input::placeholder,
   clear: none;
 }
 
+.-m-1 {
+  margin: -0.25rem;
+}
+
 .m-0 {
   margin: 0px;
 }
@@ -4452,10 +4456,6 @@ input::placeholder,
 
 .\!p-1\.5 {
   padding: 0.375rem !important;
-}
-
-.p-0\.5 {
-  padding: 0.125rem;
 }
 
 .p-1 {

@@ -3,6 +3,21 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [1 Januari 2027] — Audit Log Admin, Adapt/Clarify Lanjutan, dan Polish Kontras
+
+### Ditambahkan
+- Pencatatan `log_audit()` pada `CREATE`, `UPDATE`, dan `DELETE` user admin di [`UserManagementController.php`](app/Domains/Auth/Controllers/UserManagementController.php) (tanpa mencatat password asli), operasi whitelist bridge di [`BridgeWhitelistController.php`](app/Domains/Bridge/Controllers/BridgeWhitelistController.php), serta `FORCE_DELETE` hapus permanen akun langsung di [`EmailController.php`](app/Domains/Email/Controllers/EmailController.php).
+
+### Diubah
+- Menumpuk 4 grid `grid-cols-2` menjadi `grid-cols-1 sm:grid-cols-2` di [`detail.php`](app/Views/email/detail.php) dan peran khusus di [`edit_profile.php`](app/Views/email/edit_profile.php) (plus `px-5 sm:px-8` dan `aria-label` select `pimpinan`/`pimpinan_desa`).
+- Menambahkan `viewport-fit=cover` pada [`head_meta.php`](app/Views/components/head_meta.php), `flex-wrap` pada footer [`modal.php`](app/Views/components/modal.php), `tabular-nums` pada angka KPI [`card_metric.php`](app/Views/components/card_metric.php), serta memperbesar target sentuh tombol tutup/reveal di [`login.php`](app/Views/auth/login.php), [`portal_pk_login.php`](app/Views/auth/portal_pk_login.php), [`portal_pk_dashboard.php`](app/Views/email/portal_pk_dashboard.php), dan [`api/index.php`](app/Views/api/index.php).
+- Menyeragamkan tombol `Export PDF` menjadi `Ekspor PDF` pada [`web_desa_kelurahan/index.php`](app/Views/web_desa_kelurahan/index.php), [`web_opd/index.php`](app/Views/web_opd/index.php), [`assistance/index.php`](app/Views/assistance/index.php), [`pimpinan.php`](app/Views/email/pimpinan.php), dan [`pimpinan_desa.php`](app/Views/email/pimpinan_desa.php); meringkas konfirmasi hapus riwayat di [`history.php`](app/Views/email/exports/history.php); serta menyelaraskan pesan error/komentar header di [`unit-kerja-batch.js`](public/js/unit-kerja-batch.js), [`session-timeout.js`](public/js/session-timeout.js), dan [`utils.js`](public/js/utils.js).
+
+### Diperbaiki
+- Mengganti kelas Tailwind v4 tidak aktif (`shadow-xs` ke `shadow-sm`) di [`login.php`](app/Views/auth/login.php), [`portal_pk_login.php`](app/Views/auth/portal_pk_login.php), [`portal_pk_dashboard.php`](app/Views/email/portal_pk_dashboard.php), dan [`history.php`](app/Views/email/exports/history.php), lalu mengompilasi ulang [`output.css`](public/css/output.css).
+- Menyelaraskan kontras `amber` ke `text-amber-800` pada latar `bg-amber-50` di 10 view (serta `text-amber-700` di [`create.php`](app/Views/email/create.php) dan [`tte_bupati.php`](app/Views/email/tte_bupati.php)), dan menaikkan 40 `<label>` filter dari `text-slate-400` ke `text-slate-500` di 14 view daftar.
+- Menambahkan `aria-label="Hapus Tiket"` pada tombol hapus di [`admin_index.php`](app/Views/helpdesk/admin_index.php).
+
 # [1 Januari 2027] — Perluasan Notifikasi Telegram, Dokumentasi Produk/Desain, dan Perbaikan Audit UI
 
 ### Ditambahkan

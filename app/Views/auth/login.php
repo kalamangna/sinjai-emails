@@ -52,12 +52,12 @@
                 </div>
 
                 <?php if (session()->getFlashdata('error')): ?>
-                    <div class="flash-message bg-red-50 border border-red-200 px-4 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-red-700 shadow-xs" role="alert">
+                    <div class="flash-message bg-red-50 border border-red-200 px-4 py-2.5 rounded-lg flex items-center justify-between text-xs font-medium text-red-700 shadow-sm" role="alert">
                         <div class="flex items-center gap-2">
                             <i class="fas fa-exclamation-circle text-red-600 shrink-0"></i>
                             <span><?= session()->getFlashdata('error') ?></span>
                         </div>
-                        <button onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded cursor-pointer p-0.5" aria-label="Tutup">
+                        <button onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded cursor-pointer p-1.5 -m-1" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>

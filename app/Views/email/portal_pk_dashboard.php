@@ -12,7 +12,7 @@
 
 <body class="font-sans bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
     <!-- Navbar Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 shrink-0">
                 <img src="<?= base_url('logo.png') ?>" alt="Logo" class="w-8 h-8 object-contain">
@@ -50,7 +50,7 @@
                             <i class="fas fa-check-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= $msg === true ? 'Berhasil' : esc($msg) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-1.5 -m-1" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -62,7 +62,7 @@
                             <i class="fas fa-exclamation-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= esc($err) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-1.5 -m-1" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -74,7 +74,7 @@
                             <i class="fas fa-info-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= esc($info) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-1.5 -m-1" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -179,7 +179,7 @@
                                 Menunggu TTE Bupati
                             </span>
                         <?php else: ?>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border bg-amber-50 text-amber-700 border-amber-200">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border bg-amber-50 text-amber-800 border-amber-200">
                                 Menunggu TTE Anda
                             </span>
                         <?php endif; ?>

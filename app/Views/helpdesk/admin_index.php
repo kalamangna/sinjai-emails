@@ -62,7 +62,7 @@
                                     </a>
                                     <form action="<?= site_url('helpdesk/manage/delete/' . $t['id']) ?>" method="POST" onsubmit="return confirm('Hapus tiket <?= esc($t['tiket_id'], 'js') ?> secara permanen?');" class="inline">
                                         <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-outline btn-xs text-red-600 border-red-200 hover:bg-red-50 !p-1.5" title="Hapus Permohonan">
+                                        <button type="submit" class="btn btn-outline btn-xs text-red-600 border-red-200 hover:bg-red-50 !p-1.5" title="Hapus Tiket" aria-label="Hapus Tiket">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
                                     </form>

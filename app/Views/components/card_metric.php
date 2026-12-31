@@ -33,7 +33,7 @@ $theme = $colorClasses[$color] ?? $colorClasses['blue'];
     <div>
         <p class="text-[11px] font-bold text-slate-700 uppercase tracking-widest mb-1"><?= $label ?></p>
         <div class="flex items-baseline justify-between">
-            <h3 class="text-2xl font-bold text-slate-800 tracking-tight"><?= $value ?></h3>
+            <h3 class="text-2xl font-bold text-slate-800 tracking-tight tabular-nums"><?= $value ?></h3>
             <?php if (isset($link)): ?>
             <a href="<?= $link ?>" class="text-[10px] font-bold <?= $theme['text'] ?> uppercase tracking-wider hover:underline">
                 Kelola <i class="fas fa-chevron-right ml-1"></i>

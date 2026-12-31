@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 } else {
                     if (typeof window.showGlobalError === 'function') {
-                        window.showGlobalError('Gagal Menyimpan Data Massal', result.message || 'Terjadi kesalahan saat memproses data.');
+                        window.showGlobalError('Gagal Menyimpan Data Massal', result.message || 'Server gagal memproses data.');
                     }
                 }
             } catch (error) {

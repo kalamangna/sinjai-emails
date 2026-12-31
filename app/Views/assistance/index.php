@@ -12,7 +12,7 @@
                     <i class="fas fa-plus mr-2 text-white/80"></i> Tambah
                 </a>
                 <a href="<?= site_url('assistance/export_pdf?' . ($_SERVER['QUERY_STRING'] ?? '')) ?>" target="_blank" rel="noopener noreferrer" class="flex-1 lg:flex-none btn btn-outline no-underline">
-                    <i class="fas fa-file-pdf mr-2"></i> Export PDF
+                    <i class="fas fa-file-pdf mr-2"></i> Ekspor PDF
                 </a>
             </div>
         <?php endif; ?>

@@ -77,7 +77,7 @@
         </a>
         <a href="<?= site_url($route . '?tab=unsigned' . (!empty($search) ? '&search=' . urlencode($search) : '') . (!empty($unit_kerja_id) ? '&unit_kerja_id=' . $unit_kerja_id : '')) ?>" 
            class="py-3 px-6 border-b-2 font-bold text-xs uppercase tracking-wider transition-all <?= ($tab === 'unsigned') ? 'border-slate-800 text-slate-900 bg-slate-50/50' : 'border-transparent text-slate-400 hover:text-slate-600' ?>">
-            <i class="fas fa-hourglass-start mr-1.5 text-amber-500"></i> <?= $labelBelumTte ?> (<?= number_format($belum_tte_count ?? 0, 0, ',', '.') ?>)
+            <i class="fas fa-hourglass-start mr-1.5 text-amber-700"></i> <?= $labelBelumTte ?> (<?= number_format($belum_tte_count ?? 0, 0, ',', '.') ?>)
         </a>
         <a href="<?= site_url($route . '?tab=completed' . (!empty($search) ? '&search=' . urlencode($search) : '') . (!empty($unit_kerja_id) ? '&unit_kerja_id=' . $unit_kerja_id : '')) ?>" 
            class="py-3 px-6 border-b-2 font-bold text-xs uppercase tracking-wider transition-all <?= ($tab === 'completed') ? 'border-slate-800 text-slate-900 bg-slate-50/50' : 'border-transparent text-slate-400 hover:text-slate-600' ?>">
@@ -92,7 +92,7 @@
                 <input type="hidden" name="tab" value="<?= esc($tab) ?>">
                 
                 <div class="md:col-span-5">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Pencarian</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Pencarian</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
@@ -102,7 +102,7 @@
                 </div>
 
                 <div class="md:col-span-5">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Unit Kerja</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Unit Kerja</label>
                     <select name="unit_kerja_id" id="filter-unit-kerja" class="choices-search block w-full px-3 py-2 bg-white border <?= !empty($unit_kerja_id) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm cursor-pointer transition-all" data-search-placeholder="Cari Unit Kerja...">
                         <option value="">Semua Unit Kerja</option>
                         <?php foreach ($unit_kerja_list as $uk): ?>
@@ -201,7 +201,7 @@
                                             Menunggu TTE Bupati
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-1.5 py-0.5 rounded text-[8px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200 block w-max">
+                                        <span class="px-1.5 py-0.5 rounded text-[8px] font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200 block w-max">
                                             Belum TTE PPPK
                                         </span>
                                     <?php endif; ?>

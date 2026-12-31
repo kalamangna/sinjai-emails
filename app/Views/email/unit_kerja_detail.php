@@ -194,7 +194,7 @@
         <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50">
             <form id="unitDetailFilterForm" method="GET" action="" class="grid grid-cols-1 md:grid-cols-12 gap-y-4 gap-x-4 items-end">
                 <div class="md:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Pencarian</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Pencarian</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
@@ -203,7 +203,7 @@
                     </div>
                 </div>
                 <div class="md:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status ASN</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Status ASN</label>
                     <select name="status_asn" class="block w-full px-3 py-2 bg-white border <?= !empty($status_asn) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
                         <?php foreach ($status_asn_options as $option): ?>
@@ -212,7 +212,7 @@
                     </select>
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status TTE</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Status TTE</label>
                     <select name="bsre_status" class="block w-full px-3 py-2 bg-white border <?= !empty($bsre_status) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
                         <?php foreach ($bsre_status_options as $key => $label): ?>
@@ -221,7 +221,7 @@
                     </select>
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Password</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Password</label>
                     <select name="password_status" class="block w-full px-3 py-2 bg-white border <?= !empty($password_status) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
                         <option value="empty" <?= (($password_status ?? '') === 'empty') ? 'selected' : '' ?>>Tanpa Password</option>
@@ -832,7 +832,7 @@
             } else {
                 if (jabatanTarget) {
                     if (isRateLimit) {
-                        jabatanTarget.innerHTML = `<span class="inline-flex items-center w-fit self-start px-2 py-0.5 rounded text-[8px] font-bold uppercase border bg-amber-50 text-amber-700 border-amber-300" title="API Terkena Rate Limit (Silakan coba beberapa saat lagi)">RATE LIMIT</span>`;
+                        jabatanTarget.innerHTML = `<span class="inline-flex items-center w-fit self-start px-2 py-0.5 rounded text-[8px] font-bold uppercase border bg-amber-50 text-amber-800 border-amber-300" title="API Terkena Rate Limit (Silakan coba beberapa saat lagi)">RATE LIMIT</span>`;
                     } else {
                         jabatanTarget.innerHTML = `<span class="inline-flex items-center w-fit self-start px-2 py-0.5 rounded text-[8px] font-bold uppercase border bg-red-50 text-red-600 border-red-200" title="${((lastData && lastData.message) ? lastData.message : 'Sinkronisasi Gagal').replace(/"/g, '&quot;')}">FAILED</span>`;
                     }

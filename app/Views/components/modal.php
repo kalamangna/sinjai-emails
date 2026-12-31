@@ -54,7 +54,7 @@ $isFullscreen = ($size ?? '') === 'full';
 
         <!-- Footer -->
         <?php if (isset($footer)): ?>
-            <div class="bg-slate-50 p-4 border-t border-slate-100 flex justify-end shrink-0 gap-3">
+            <div class="bg-slate-50 p-4 border-t border-slate-100 flex flex-wrap justify-end shrink-0 gap-3">
                 <?= $footer ?>
             </div>
         <?php endif; ?>

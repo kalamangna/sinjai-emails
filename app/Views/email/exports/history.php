@@ -17,7 +17,7 @@
     <?php
     $statusMap = [
         'PENDING'    => ['class' => 'bg-slate-100 text-slate-600 border-slate-200', 'icon' => 'fa-clock', 'label' => 'Menunggu'],
-        'PROCESSING' => ['class' => 'bg-amber-50 text-amber-700 border-amber-200', 'icon' => 'fa-spinner fa-spin', 'label' => 'Memproses'],
+        'PROCESSING' => ['class' => 'bg-amber-50 text-amber-800 border-amber-200', 'icon' => 'fa-spinner fa-spin', 'label' => 'Memproses'],
         'COMPLETED'  => ['class' => 'bg-emerald-50 text-emerald-700 border-emerald-200', 'icon' => 'fa-check-circle', 'label' => 'Selesai'],
         'FAILED'     => ['class' => 'bg-rose-50 text-rose-700 border-rose-200', 'icon' => 'fa-exclamation-circle', 'label' => 'Gagal'],
     ];
@@ -75,7 +75,7 @@
                                     <i class="fas <?= $isZip ? 'fa-file-archive text-amber-600' : 'fa-file-pdf text-red-600' ?> mr-1.5"></i> <?= $isZip ? 'Unduh ZIP' : 'Lihat PDF' ?>
                                 </a>
                             <?php elseif ($h['status'] === 'FAILED') : ?>
-                                <button type="button" onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.', 'js') ?>')" class="flex-1 h-10 btn btn-outline !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
+                                <button type="button" onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Server gagal memproses laporan.', 'js') ?>')" class="flex-1 h-10 btn btn-outline !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
                                     <i class="fas fa-info-circle mr-1.5"></i> Info
                                 </button>
                             <?php else : ?>
@@ -84,7 +84,7 @@
                                 </button>
                             <?php endif; ?>
 
-                            <form action="<?= site_url('reports/delete/' . $h['id']) ?>" method="post" class="inline shrink-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus riwayat ini? Berkas terkait juga akan terhapus.')">
+                            <form action="<?= site_url('reports/delete/' . $h['id']) ?>" method="post" class="inline shrink-0" onsubmit="return confirm('Hapus riwayat ekspor ini beserta berkasnya?')">
                                 <button type="submit" aria-label="Hapus Riwayat" class="btn btn-outline !w-10 !h-10 !p-0 text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 justify-center" title="Hapus Riwayat">
                                     <i class="fas fa-trash-alt text-xs"></i>
                                 </button>
@@ -156,11 +156,11 @@
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
                                     <div class="flex items-center justify-end gap-1.5 flex-nowrap">
                                         <?php if ($h['status'] === 'COMPLETED' && $h['file_path']) : ?>
-                                            <a href="<?= site_url('reports/download/' . $h['id']) ?>" target="_blank" rel="noopener noreferrer" id="download-btn-<?= $h['id'] ?>" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-slate-700 hover:text-slate-900 no-underline shadow-xs">
+                                            <a href="<?= site_url('reports/download/' . $h['id']) ?>" target="_blank" rel="noopener noreferrer" id="download-btn-<?= $h['id'] ?>" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-slate-700 hover:text-slate-900 no-underline shadow-sm">
                                                 <i class="fas <?= $isZip ? 'fa-file-archive text-amber-600' : 'fa-file-pdf text-red-600' ?> mr-1.5"></i> <?= $isZip ? 'Unduh ZIP' : 'Lihat PDF' ?>
                                             </a>
                                         <?php elseif ($h['status'] === 'FAILED') : ?>
-                                            <button onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.', 'js') ?>')" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
+                                            <button onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Server gagal memproses laporan.', 'js') ?>')" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
                                                 <i class="fas fa-info-circle mr-1.5"></i> Info
                                             </button>
                                         <?php else : ?>
@@ -169,7 +169,7 @@
                                             </button>
                                         <?php endif; ?>
                                         
-                                        <form action="<?= site_url('reports/delete/' . $h['id']) ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus riwayat ini? Berkas terkait juga akan terhapus.')">
+                                        <form action="<?= site_url('reports/delete/' . $h['id']) ?>" method="post" class="inline" onsubmit="return confirm('Hapus riwayat ekspor ini beserta berkasnya?')">
                                             <button type="submit" aria-label="Hapus Riwayat" class="btn btn-outline shrink-0 !w-8 !h-8 !p-0 text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 justify-center" title="Hapus Riwayat">
                                                 <i class="fas fa-trash-alt text-xs"></i>
                                             </button>

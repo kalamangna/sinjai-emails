@@ -52,7 +52,7 @@
                 
                 <!-- Pencarian -->
                 <div class="md:col-span-6 xl:col-span-4">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Cari Entri</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Cari Entri</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fas fa-search text-xs"></i>
@@ -63,7 +63,7 @@
 
                 <!-- Status Kode -->
                 <div class="md:col-span-6 xl:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status Kode</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Status Kode</label>
                     <select name="status" class="block w-full px-3 py-2 bg-white border <?= !empty($filterStatus) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
                         <option value="2xx" <?= $filterStatus === '2xx' ? 'selected' : '' ?>>Status Berhasil 2xx</option>
@@ -79,7 +79,7 @@
 
                 <!-- Metode HTTP -->
                 <div class="md:col-span-4 xl:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Metode</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Metode</label>
                     <select name="method" class="block w-full px-3 py-2 bg-white border <?= !empty($filterMethod) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Metode</option>
                         <option value="GET" <?= $filterMethod === 'GET' ? 'selected' : '' ?>>GET</option>
@@ -89,7 +89,7 @@
 
                 <!-- Filter User -->
                 <div class="md:col-span-4 xl:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">User</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">User</label>
                     <select name="user" class="block w-full px-3 py-2 bg-white border <?= !empty($filterUser) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua User</option>
                         <?php foreach ($userOptions as $userOption): ?>

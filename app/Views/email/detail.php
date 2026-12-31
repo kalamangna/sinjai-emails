@@ -184,7 +184,7 @@ if ((int)$parentId === 348) {
                                     <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Pendidikan Terakhir</label>
                                     <p class="text-sm font-semibold text-slate-800 uppercase"><?= esc($email['pendidikan']) ?: '-' ?></p>
                                 </div>
-                                <div class="grid grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Gelar Depan</label>
                                         <p id="gelar-depan-text" class="text-sm font-semibold text-slate-800"><?= esc($email['gelar_depan']) ?: '-' ?></p>
@@ -217,7 +217,7 @@ if ((int)$parentId === 348) {
                                             <?php
                                             $bupBadgeClass = $bupInfo['is_pensiun']
                                                 ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                                : 'bg-amber-50 text-amber-700 border-amber-200';
+                                                : 'bg-amber-50 text-amber-800 border-amber-200';
                                             ?>
                                             <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase border <?= $bupBadgeClass ?>" title="<?= esc($bupInfo['sisa_waktu_label']) ?>">
                                                 BUP <?= $bupInfo['bup_age'] ?> • TMT <?= formatSingkat($bupInfo['tmt_pensiun']) ?>
@@ -225,7 +225,7 @@ if ((int)$parentId === 348) {
                                         <?php endif; ?>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Status ASN</label>
                                         <p class="text-sm font-semibold text-slate-800 uppercase mt-1">
@@ -241,7 +241,7 @@ if ((int)$parentId === 348) {
                                 </div>
 
                                 <?php if (($email['status_asn_id'] ?? 0) == 1): ?>
-                                    <div class="grid grid-cols-2 gap-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-tight">Pangkat</label>
                                             <p id="pangkat-text" class="text-sm font-semibold text-slate-800 uppercase leading-snug"><?= esc($email['pangkat_nama'] ?? '') ?: '-' ?></p>
@@ -331,7 +331,7 @@ if ((int)$parentId === 348) {
                                         Menunggu TTE Bupati
                                     </span>
                                 <?php else: ?>
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200">
                                         Belum TTE
                                     </span>
                                 <?php endif; ?>
@@ -560,7 +560,7 @@ if ((int)$parentId === 348) {
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
                             <p class="text-[9px] font-bold text-slate-700 uppercase tracking-widest mb-1">Digunakan</p>
                             <p class="text-xs font-bold text-slate-800"><?= $email['humandiskused'] ?? '0 KB' ?></p>

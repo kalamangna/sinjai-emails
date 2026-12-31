@@ -36,7 +36,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             <a href="<?= site_url('email/export_pimpinan_desa_pdf') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-xs px-3 py-2 no-underline">
-                <i class="fas fa-file-pdf mr-1.5 text-red-600"></i> Export PDF
+                <i class="fas fa-file-pdf mr-1.5 text-red-600"></i> Ekspor PDF
             </a>
 
             <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
@@ -81,7 +81,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div class="md:col-span-8 lg:col-span-9">
-                <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Pencarian</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Pencarian</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                         <i class="fas fa-search text-xs"></i>
@@ -90,7 +90,7 @@
                 </div>
             </div>
             <div class="md:col-span-4 lg:col-span-3">
-                <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Status TTE</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Status TTE</label>
                 <div class="flex items-center gap-2">
                     <select id="filter-status" class="flex-1 block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                         <option value="">Semua Status</option>

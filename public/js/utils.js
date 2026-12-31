@@ -1,5 +1,5 @@
 /**
- * utils.js — Shared utility functions for the email management system.
+ * utils.js: Fungsi utilitas bersama untuk sistem manajemen email.
  * Loaded globally before page-specific scripts.
  */
 

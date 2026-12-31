@@ -123,7 +123,9 @@ class BridgeWhitelistController extends BaseController
             'last_resolved_at' => $cleanIps ? date('Y-m-d H:i:s') : null,
         ];
 
-        $this->whitelistModel->insert($data);
+        $insertId = $this->whitelistModel->insert($data);
+        helper('audit');
+        log_audit('CREATE', 'BridgeWhitelist', $insertId, "Tambah whitelist bridge: {$cleanHost} ({$label})");
         $this->sendWhitelistNotification('TAMBAH WHITELIST BRIDGE', '🛡️', $data);
 
         if ($cleanIps) {
@@ -210,6 +212,9 @@ class BridgeWhitelistController extends BaseController
 
         $this->whitelistModel->update($id, $updatedData);
 
+        helper('audit');
+        log_audit('UPDATE', 'BridgeWhitelist', $id, "Ubah whitelist bridge: {$cleanHost} (aktif: {$isActive}, IP: " . ($resolvedIps ?: 'belum ada') . ")");
+
         if (
             $cleanHost !== $entry['domain']
             || $resolvedIps !== $entry['ip_address']
@@ -238,6 +243,8 @@ class BridgeWhitelistController extends BaseController
         $this->whitelistModel->update($id, ['is_active' => $newStatus]);
 
         $statusLabel = $newStatus ? 'diaktifkan' : 'dinonaktifkan';
+        helper('audit');
+        log_audit('UPDATE', 'BridgeWhitelist', $id, ($newStatus ? 'Aktifkan' : 'Nonaktifkan') . " whitelist bridge: {$entry['domain']}");
         $this->sendWhitelistNotification(
             $newStatus ? 'AKTIFKAN WHITELIST BRIDGE' : 'NONAKTIFKAN WHITELIST BRIDGE',
             $newStatus ? '🟢' : '🔴',
@@ -325,6 +332,8 @@ class BridgeWhitelistController extends BaseController
         }
 
         $this->whitelistModel->delete($id);
+        helper('audit');
+        log_audit('DELETE', 'BridgeWhitelist', $id, "Hapus whitelist bridge: {$entry['domain']} ({$entry['label']})");
         $this->sendWhitelistNotification('HAPUS WHITELIST BRIDGE', '🗑️', $entry);
 
         return redirect()->to(site_url('bridge/whitelist'))

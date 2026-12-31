@@ -121,12 +121,12 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-slate-700 mb-1 uppercase tracking-tight">Peran Khusus</label>
-                            <div class="grid grid-cols-2 gap-4">
-                                <select name="pimpinan" id="pimpinan" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-xs font-bold text-slate-800 uppercase appearance-none cursor-pointer transition-all">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <select name="pimpinan" id="pimpinan" aria-label="Status pimpinan" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-xs font-bold text-slate-800 uppercase appearance-none cursor-pointer transition-all">
                                     <option value="0" <?= ($email['pimpinan'] ?? 0) == 0 ? 'selected' : '' ?>>Bukan Pimpinan</option>
                                     <option value="1" <?= ($email['pimpinan'] ?? 0) == 1 ? 'selected' : '' ?>>Pimpinan</option>
                                 </select>
-                                <select name="pimpinan_desa" id="pimpinan_desa" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-xs font-bold text-slate-800 uppercase appearance-none cursor-pointer transition-all">
+                                <select name="pimpinan_desa" id="pimpinan_desa" aria-label="Status kepala desa" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-xs font-bold text-slate-800 uppercase appearance-none cursor-pointer transition-all">
                                     <option value="0" <?= ($email['pimpinan_desa'] ?? 0) == 0 ? 'selected' : '' ?>>Bukan Kepala Desa</option>
                                     <option value="1" <?= ($email['pimpinan_desa'] ?? 0) == 1 ? 'selected' : '' ?>>Kepala Desa</option>
                                 </select>
@@ -137,7 +137,7 @@
             </div>
 
             <!-- Tombol Aksi -->
-            <div class="bg-slate-50 px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
+            <div class="bg-slate-50 px-5 sm:px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
                 <a href="<?= site_url('email/detail/' . $email['user']) ?>" class="order-2 sm:order-1 btn btn-outline no-underline">
                     <i class="fas fa-times mr-2"></i> Batal
                 </a>

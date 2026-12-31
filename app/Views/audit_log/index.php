@@ -63,7 +63,7 @@
 
                 <!-- Search -->
                 <div class="md:col-span-4">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Cari Pengguna</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Cari Pengguna</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
@@ -74,7 +74,7 @@
 
                 <!-- Filter Aksi -->
                 <div class="md:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Aksi</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Aksi</label>
                     <select name="action" id="filter_action" class="block w-full px-3 py-2 bg-white border <?= !empty($filterAction) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Aksi</option>
                         <?php foreach ($actions as $a): ?>
@@ -85,7 +85,7 @@
 
                 <!-- Filter Entitas -->
                 <div class="md:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Entitas</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Entitas</label>
                     <select name="entity" id="filter_entity" class="block w-full px-3 py-2 bg-white border <?= !empty($filterEntity) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Entitas</option>
                         <?php foreach ($entities as $e): ?>

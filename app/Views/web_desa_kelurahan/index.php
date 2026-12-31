@@ -42,7 +42,7 @@
 
         <div class="flex items-center gap-2 w-full lg:w-auto">
             <a href="<?= site_url('web_desa_kelurahan/export_pdf') ?>" target="_blank" rel="noopener noreferrer" class="flex-1 lg:flex-none btn btn-outline no-underline">
-                <i class="fas fa-file-pdf mr-2"></i> Export PDF
+                <i class="fas fa-file-pdf mr-2"></i> Ekspor PDF
             </a>
             <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
                 <button type="button" class="flex-1 lg:flex-none btn btn-solid" id="batchSyncBtn" onclick="startBatchSync()">
@@ -125,7 +125,7 @@
         <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                 <div class="md:col-span-6 lg:col-span-4">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Pencarian</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Pencarian</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                             <i class="fas fa-search text-xs"></i>
@@ -135,7 +135,7 @@
                 </div>
 
                 <div class="md:col-span-6 lg:col-span-2">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Tipe</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Tipe</label>
                     <select id="filter-type" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                         <option value="">Semua Tipe</option>
                         <option value="DESA">DESA</option>
@@ -144,7 +144,7 @@
                 </div>
 
                 <div class="md:col-span-6 lg:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Platform</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Platform</label>
                     <select id="filter-platform" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                         <option value="">Semua Platform</option>
                         <option value="NULL">TIDAK TERDAFTAR</option>
@@ -155,7 +155,7 @@
                 </div>
 
                 <div class="md:col-span-6 lg:col-span-3">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase tracking-widest">Status</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-widest">Status</label>
                     <div class="flex items-center gap-2">
                         <select id="filter-status" class="flex-1 block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 font-medium cursor-pointer transition-all h-[40px]">
                             <option value="">Semua Status</option>

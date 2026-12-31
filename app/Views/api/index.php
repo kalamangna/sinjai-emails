@@ -35,7 +35,7 @@
                             <span id="token-masked" class="text-slate-500 tracking-widest select-none">••••••••••••••••</span>
                             <span id="token-revealed" class="text-white hidden select-all"><?= esc($token) ?></span>
                         </div>
-                        <button type="button" onclick="toggleTokenReveal()" class="text-slate-300 hover:text-white transition-colors p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded shrink-0" title="Lihat/Sembunyikan" aria-label="Tampilkan atau sembunyikan token API">
+                        <button type="button" onclick="toggleTokenReveal()" class="text-slate-300 hover:text-white transition-colors p-2 -mr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded shrink-0" title="Lihat/Sembunyikan" aria-label="Tampilkan atau sembunyikan token API">
                             <i id="token-eye-icon" class="fas fa-eye text-xs"></i>
                         </button>
                     </div>

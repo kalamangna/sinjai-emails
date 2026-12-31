@@ -12,7 +12,7 @@
 <body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
     <main class="flex-grow flex items-center justify-center p-6">
         <div class="bg-white p-6 sm:p-12 rounded-2xl shadow-2xl flex flex-col items-center gap-6 max-w-md w-full border border-slate-200 text-center">
-            <div class="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
+            <div class="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800">
                 <i class="fas fa-exclamation-circle text-3xl" aria-hidden="true"></i>
             </div>
             <div class="space-y-1">

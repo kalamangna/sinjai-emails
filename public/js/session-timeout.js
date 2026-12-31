@@ -1,7 +1,7 @@
 /**
- * session-timeout.js — Auto-logout Inactivity Tracker
+ * session-timeout.js: Pelacak waktu tidak aktif untuk logout otomatis
  *
- * Memantau aktivitas pengguna dan secara otomatis melakukan logout langsung
+ * Memantau aktivitas pengguna dan mengakhiri sesi saat tidak aktif.
  * jika tidak ada aktivitas (idle) tanpa perlu konfirmasi dialog/modal.
  * Mendukung sinkronisasi multi-tab melalui localStorage dan keep-alive berkala di latar belakang.
  */

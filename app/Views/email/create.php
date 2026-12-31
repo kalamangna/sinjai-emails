@@ -495,7 +495,7 @@
         const colors = {
             'SUCCESS': 'text-slate-500',
             'FAILURE': 'text-red-500',
-            'WEAK PW': 'text-amber-500',
+            'WEAK PW': 'text-amber-700',
             'INFO': 'text-slate-500'
         };
         const entry = `<div>[<span class="${colors[status] || 'text-white'} font-bold">${status}</span>] ${email}: ${message}</div>`;

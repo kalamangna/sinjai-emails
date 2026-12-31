@@ -54,7 +54,7 @@
                 
                 <!-- Pencarian -->
                 <div class="md:col-span-5 xl:col-span-6">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Cari Entri</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Cari Entri</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fas fa-search text-xs"></i>
@@ -65,7 +65,7 @@
 
                 <!-- Status Aktif atau Nonaktif -->
                 <div class="md:col-span-4 xl:col-span-4">
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Status Whitelist</label>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-1 uppercase tracking-widest">Status Whitelist</label>
                     <select name="status" class="block w-full px-3 py-2 bg-white border <?= !empty($filterStatus) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm appearance-none cursor-pointer transition-all">
                         <option value="">Semua Status</option>
                         <option value="1" <?= $filterStatus === '1' ? 'selected' : '' ?>>Domain Aktif</option>
@@ -138,7 +138,7 @@
                                             <?php endforeach; ?>
                                         </div>
                                     <?php else: ?>
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
                                             Belum teresolusi
                                         </span>
                                     <?php endif; ?>

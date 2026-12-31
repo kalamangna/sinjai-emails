@@ -452,6 +452,9 @@ class EmailController extends BaseController
             $cpanelApi->delete_email_account($email['email']);
             $this->emailModel->delete($id, true); // True to purge from soft deletes
 
+            helper('audit');
+            log_audit('FORCE_DELETE', 'Email', $id, 'Hapus permanen: ' . $email['email']);
+
             // Send Telegram Notification
             try {
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
