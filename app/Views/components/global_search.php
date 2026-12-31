@@ -9,8 +9,9 @@ $id_suffix = $id_suffix ?? ''; // Default to empty string if not provided
         <input 
             type="text" 
             id="global-search-input<?= $id_suffix ?>"
+            aria-label="Cari pegawai, email, NIP, atau NIK"
             class="block w-full h-10 pl-9 pr-9 bg-slate-100/50 border border-slate-200 rounded-lg text-[13px] font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-4 focus:ring-slate-100 focus:border-slate-400 transition-all uppercase tracking-tight"
-            placeholder="Cari..."
+            placeholder="Cari nama, email, NIP, atau NIK..."
             autocomplete="off"
         >
         <button
@@ -38,7 +39,7 @@ $id_suffix = $id_suffix ?? ''; // Default to empty string if not provided
             <div class="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-2 text-slate-300">
                 <i class="fas fa-search text-sm"></i>
             </div>
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</p>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest italic">Pegawai atau akun tidak ditemukan</p>
         </div>
     </div>
 </div>

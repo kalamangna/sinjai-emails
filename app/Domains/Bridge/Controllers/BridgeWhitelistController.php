@@ -124,6 +124,7 @@ class BridgeWhitelistController extends BaseController
         ];
 
         $this->whitelistModel->insert($data);
+        $this->sendWhitelistNotification('TAMBAH WHITELIST BRIDGE', '🛡️', $data);
 
         if ($cleanIps) {
             return redirect()->to(site_url('bridge/whitelist'))
@@ -199,13 +200,23 @@ class BridgeWhitelistController extends BaseController
             $resolvedIps = $entry['ip_address'];
         }
 
-        $this->whitelistModel->update($id, [
+        $updatedData = [
             'label'            => $label,
             'domain'           => $cleanHost,
             'ip_address'       => $resolvedIps,
             'is_active'        => $isActive,
             'last_resolved_at' => $lastResolved,
-        ]);
+        ];
+
+        $this->whitelistModel->update($id, $updatedData);
+
+        if (
+            $cleanHost !== $entry['domain']
+            || $resolvedIps !== $entry['ip_address']
+            || (int) $isActive !== (int) $entry['is_active']
+        ) {
+            $this->sendWhitelistNotification('UBAH WHITELIST BRIDGE', '✏️', $updatedData);
+        }
 
         return redirect()->to(site_url('bridge/whitelist'))
             ->with('success', "Data domain {$cleanHost} berhasil diperbarui.");
@@ -227,6 +238,11 @@ class BridgeWhitelistController extends BaseController
         $this->whitelistModel->update($id, ['is_active' => $newStatus]);
 
         $statusLabel = $newStatus ? 'diaktifkan' : 'dinonaktifkan';
+        $this->sendWhitelistNotification(
+            $newStatus ? 'AKTIFKAN WHITELIST BRIDGE' : 'NONAKTIFKAN WHITELIST BRIDGE',
+            $newStatus ? '🟢' : '🔴',
+            $entry
+        );
 
         return redirect()->to(site_url('bridge/whitelist'))
             ->with('success', "Domain {$entry['domain']} berhasil {$statusLabel}.");
@@ -309,8 +325,29 @@ class BridgeWhitelistController extends BaseController
         }
 
         $this->whitelistModel->delete($id);
+        $this->sendWhitelistNotification('HAPUS WHITELIST BRIDGE', '🗑️', $entry);
 
         return redirect()->to(site_url('bridge/whitelist'))
             ->with('success', "Domain {$entry['domain']} berhasil dihapus dari whitelist.");
+    }
+
+    private function sendWhitelistNotification(string $title, string $emoji, array $entry): void
+    {
+        try {
+            $esc = static fn ($val) => htmlspecialchars((string) $val, ENT_NOQUOTES, 'UTF-8');
+            $executor = session()->get('name') ?: (session()->get('username') ?: 'Admin');
+
+            $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
+            $builder->setTitle($title, $emoji)
+                    ->addKeyValue('Instansi', $esc($entry['label'] ?? '-'), '🏛️')
+                    ->addKeyValue('Domain', $esc($entry['domain'] ?? '-'), '🌐')
+                    ->addKeyValue('IP', $esc(!empty($entry['ip_address']) ? $entry['ip_address'] : 'IP belum ada'), '📍')
+                    ->addKeyValue('Admin', $esc($executor), '👤');
+
+            $telegram = new \App\Shared\Libraries\TelegramLibrary();
+            $telegram->sendMessage($builder->build());
+        } catch (\Throwable $te) {
+            log_message('error', 'Failed to send Telegram notification for bridge whitelist: ' . $te->getMessage());
+        }
     }
 }

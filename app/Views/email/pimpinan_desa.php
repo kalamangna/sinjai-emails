@@ -35,7 +35,7 @@
         </button>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="<?= site_url('email/export_pimpinan_desa_pdf') ?>" target="_blank" class="btn btn-outline text-xs px-3 py-2 no-underline">
+            <a href="<?= site_url('email/export_pimpinan_desa_pdf') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-xs px-3 py-2 no-underline">
                 <i class="fas fa-file-pdf mr-1.5 text-red-600"></i> Export PDF
             </a>
 
@@ -86,7 +86,7 @@
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                         <i class="fas fa-search text-xs"></i>
                     </span>
-                    <input type="text" id="search-input" class="block w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all h-[40px]" placeholder="Cari...">
+                    <input type="text" id="search-input" class="block w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all h-[40px]" placeholder="Cari nama desa, kepala desa, atau email...">
                 </div>
             </div>
             <div class="md:col-span-4 lg:col-span-3">
@@ -160,8 +160,8 @@
 
                                         if ($st === 'ISSUE') $colorClass = 'bg-emerald-100 text-emerald-800 border-transparent';
                                         elseif (in_array($st, ['EXPIRED', 'REVOKE', 'SUSPEND'])) $colorClass = 'bg-red-100 text-red-700 border-transparent';
-                                        elseif (in_array($st, ['WAITING_FOR_VERIFICATION', 'RENEW', 'NO_CERTIFICATE'])) $colorClass = 'bg-amber-50 text-amber-500 border-amber-200';
-                                        elseif ($st === 'NEW') $colorClass = 'bg-blue-100 text-slate-700 border-transparent';
+                                        elseif (in_array($st, ['WAITING_FOR_VERIFICATION', 'RENEW', 'NO_CERTIFICATE'])) $colorClass = 'bg-amber-50 text-amber-800 border-amber-200';
+                                        elseif ($st === 'NEW') $colorClass = 'bg-blue-100 text-blue-800 border-transparent';
                                         ?>
                                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase border <?= $colorClass ?>">
                                             <?= $label ?>
@@ -191,7 +191,7 @@
                                                         <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                                             <i class="fas fa-search text-slate-300 text-lg"></i>
                                                         </div>
-                                                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Akun kepala desa tidak ditemukan</span>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -202,7 +202,7 @@
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-search text-slate-300 text-lg"></i>
                                     </div>
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Akun kepala desa tidak ditemukan</span>
                                 </div>
                             </td>
                         </tr>

@@ -288,7 +288,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@8.10.2" integrity="sha384-mp9eyDKes5DLPKVHJH19q2dLBz04F6s92W+NqH1HNtvMrWaCg4+wkn5VBp0ShP/L" crossorigin="anonymous"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const commonOptions = {

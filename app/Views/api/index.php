@@ -25,7 +25,7 @@
                 <div class="bg-slate-900 rounded-xl p-4 font-mono text-xs text-slate-300 space-y-2 border border-slate-800">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                         <span class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Header Request</span>
-                        <button type="button" onclick="copyToken('<?= esc($token) ?>', this)" class="text-slate-400 hover:text-emerald-400 transition-colors text-[10px] flex items-center gap-1 font-sans font-bold uppercase tracking-wider focus:outline-none" title="Salin Header">
+                        <button type="button" onclick="copyToken('<?= esc($token) ?>', this)" class="text-slate-300 hover:text-emerald-400 transition-colors text-[10px] flex items-center gap-1 font-sans font-bold uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded px-1" title="Salin Header" aria-label="Salin Header Authorization">
                             <i class="fas fa-copy"></i> <span>Salin Header</span>
                         </button>
                     </div>
@@ -35,7 +35,7 @@
                             <span id="token-masked" class="text-slate-500 tracking-widest select-none">••••••••••••••••</span>
                             <span id="token-revealed" class="text-white hidden select-all"><?= esc($token) ?></span>
                         </div>
-                        <button type="button" onclick="toggleTokenReveal()" class="text-slate-400 hover:text-white transition-colors p-1 focus:outline-none shrink-0" title="Lihat/Sembunyikan">
+                        <button type="button" onclick="toggleTokenReveal()" class="text-slate-300 hover:text-white transition-colors p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded shrink-0" title="Lihat/Sembunyikan" aria-label="Tampilkan atau sembunyikan token API">
                             <i id="token-eye-icon" class="fas fa-eye text-xs"></i>
                         </button>
                     </div>
@@ -243,7 +243,7 @@
                         <div class="flex-1 bg-slate-50 border border-slate-200 rounded px-3 py-1.5 font-mono text-[11px] text-slate-700 truncate">
                             <?= $base_url . $api['path'] ?>
                         </div>
-                        <button onclick="copyToClipboard('<?= $base_url . $api['path'] ?>', this)" class="p-1.5 text-slate-400 hover:text-slate-800 transition-colors focus:outline-none" title="Salin URL">
+                        <button onclick="copyToClipboard('<?= esc($base_url . $api['path'], 'js') ?>', this)" class="p-1.5 text-slate-500 hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded" title="Salin URL" aria-label="Salin URL endpoint">
                             <i class="fas fa-copy"></i>
                         </button>
                     </div>
@@ -270,7 +270,7 @@
         <div class="mb-6">
             <div class="relative">
                 <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
-                <input type="text" id="unitSearch" onkeyup="filterUnits()" placeholder="Cari..." 
+                <input type="text" id="unitSearch" onkeyup="filterUnits()" placeholder="Cari nama unit kerja..." 
                        class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200 transition-all placeholder-slate-400">
             </div>
         </div>
@@ -302,7 +302,7 @@
     ';
 
     $modalFooter = '
-        <button onclick="closeModal(\'unitModal\')" class="px-8 py-2.5 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors shadow-lg shadow-slate-200 focus:outline-none">
+        <button onclick="closeModal(\'unitModal\')" class="px-8 py-2.5 bg-slate-800 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg hover:bg-slate-700 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
             Tutup
         </button>
     ';

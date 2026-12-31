@@ -97,7 +97,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" name="search" value="<?= esc($search ?? '') ?>" autocomplete="off" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari nama, NIP, no PK...">
+                        <input type="text" name="search" aria-label="Cari dokumen PK berdasarkan nama, NIP, atau nomor PK" value="<?= esc($search ?? '') ?>" autocomplete="off" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari nama, NIP, no PK...">
                     </div>
                 </div>
 
@@ -208,7 +208,7 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-center">
                                     <div class="flex justify-center items-center gap-2">
-                                        <a href="<?= site_url('email/export_single_perjanjian_kerja_pdf/' . $item['user'] . ($item['tte_status'] !== 'completed' && $item['tte_status'] !== 'signed_pppk' ? '?draft=1' : '')) ?>" target="_blank" class="btn btn-table" title="Pratinjau PDF">
+                                        <a href="<?= site_url('email/export_single_perjanjian_kerja_pdf/' . $item['user'] . ($item['tte_status'] !== 'completed' && $item['tte_status'] !== 'signed_pppk' ? '?draft=1' : '')) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-table" title="Pratinjau PDF" aria-label="Pratinjau PDF">
                                             <i class="fas fa-file-pdf text-xs text-rose-600"></i>
                                         </a>
 
@@ -255,7 +255,7 @@ $singleModalContent = '
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-tight mb-1.5">Passphrase TTE</label>
             <div class="relative">
                 <input type="password" id="single-passphrase" name="passphrase" required placeholder="Masukkan passphrase..." autocomplete="new-password" class="w-full text-xs rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 focus:ring-0 transition-all p-2.5 pr-10">
-                <button type="button" onclick="togglePasswordVisibility(\'single-passphrase\', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
+                <button type="button" onclick="togglePasswordVisibility(\'single-passphrase\', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded" aria-label="Tampilkan atau sembunyikan passphrase">
                     <i class="fas fa-eye text-xs"></i>
                 </button>
             </div>
@@ -293,7 +293,7 @@ $batchModalContent = '
         <label class="block text-xs font-bold text-slate-700 uppercase tracking-tight mb-1.5">Passphrase TTE</label>
         <div class="relative">
             <input type="password" id="batch-passphrase" required placeholder="Masukkan passphrase..." autocomplete="new-password" class="w-full text-xs rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 focus:ring-0 transition-all p-2.5 pr-10">
-            <button type="button" onclick="togglePasswordVisibility(\'batch-passphrase\', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
+            <button type="button" onclick="togglePasswordVisibility(\'batch-passphrase\', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded" aria-label="Tampilkan atau sembunyikan passphrase">
                 <i class="fas fa-eye text-xs"></i>
             </button>
         </div>

@@ -3,6 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+    ::selection {
+        @apply bg-slate-800 text-white;
+    }
+
+    body {
+        caret-color: #1e293b;
+    }
+
+    a {
+        text-underline-offset: 2px;
+    }
+
     input::placeholder,
     textarea::placeholder {
         @apply text-slate-400 font-normal;
@@ -60,7 +72,7 @@
     }
 
     .btn-xs {
-        @apply px-2.5 py-2 sm:px-2 sm:py-1 text-[9px] tracking-wider;
+        @apply px-2.5 py-2 sm:px-2 sm:py-1 text-[10px] tracking-wider;
     }
 
     .btn-lg {

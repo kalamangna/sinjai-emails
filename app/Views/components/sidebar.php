@@ -70,7 +70,7 @@
 
         <!-- Pegawai Submenu -->
         <div>
-            <button data-sidebar-toggle="pegawai" aria-expanded="<?= $default_active === 'pegawai' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+            <button data-sidebar-toggle="pegawai" aria-expanded="<?= $default_active === 'pegawai' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                 <div class="flex items-center">
                     <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                         <i class="fas fa-users text-slate-300"></i>
@@ -94,7 +94,7 @@
 
         <!-- Pejabat Submenu -->
         <div>
-            <button data-sidebar-toggle="pejabat" aria-expanded="<?= $default_active === 'pejabat' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+            <button data-sidebar-toggle="pejabat" aria-expanded="<?= $default_active === 'pejabat' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                 <div class="flex items-center">
                     <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                         <i class="fas fa-user-tie text-slate-300"></i>
@@ -115,7 +115,7 @@
 
         <!-- Organisasi Submenu -->
         <div>
-            <button data-sidebar-toggle="organisasi" aria-expanded="<?= $default_active === 'organisasi' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+            <button data-sidebar-toggle="organisasi" aria-expanded="<?= $default_active === 'organisasi' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                 <div class="flex items-center">
                     <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                         <i class="fas fa-building text-slate-300"></i>
@@ -137,7 +137,7 @@
         <!-- Batch Submenu -->
         <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
             <div>
-                <button data-sidebar-toggle="batch" aria-expanded="<?= $default_active === 'batch' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+                <button data-sidebar-toggle="batch" aria-expanded="<?= $default_active === 'batch' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                     <div class="flex items-center">
                         <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                             <i class="fas fa-layer-group text-slate-300"></i>
@@ -173,7 +173,7 @@
             $isPppkPwActive = ($current_clean_url === site_url('tte-pk/pppk-pw') || $current_clean_url === site_url('tte-bupati/pppk-pw'));
             ?>
             <div>
-                <button data-sidebar-toggle="tte_pk" aria-expanded="<?= $default_active === 'tte_pk' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+                <button data-sidebar-toggle="tte_pk" aria-expanded="<?= $default_active === 'tte_pk' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                     <div class="flex items-center">
                         <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                             <i class="fas fa-file-signature text-slate-300"></i>
@@ -203,7 +203,7 @@
         <!-- Layanan Submenu -->
         <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
             <div>
-                <button data-sidebar-toggle="layanan" aria-expanded="<?= $default_active === 'layanan' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+                <button data-sidebar-toggle="layanan" aria-expanded="<?= $default_active === 'layanan' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                     <div class="flex items-center">
                         <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                             <i class="fas fa-headset text-slate-300"></i>
@@ -227,7 +227,7 @@
 
         <!-- Website Submenu -->
         <div>
-            <button data-sidebar-toggle="website" aria-expanded="<?= $default_active === 'website' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+            <button data-sidebar-toggle="website" aria-expanded="<?= $default_active === 'website' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                 <div class="flex items-center">
                     <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                         <i class="fas fa-globe text-slate-300"></i>
@@ -249,7 +249,7 @@
         <!-- Integrasi Submenu -->
         <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
             <div>
-                <button data-sidebar-toggle="integrasi" aria-expanded="<?= $default_active === 'integrasi' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+                <button data-sidebar-toggle="integrasi" aria-expanded="<?= $default_active === 'integrasi' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                     <div class="flex items-center">
                         <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                             <i class="fas fa-network-wired text-slate-300"></i>
@@ -278,7 +278,7 @@
         <!-- Master Data Submenu -->
         <?php if (session()->get('role') === 'super_admin'): ?>
             <div>
-                <button data-sidebar-toggle="master" aria-expanded="<?= $default_active === 'master' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none">
+                <button data-sidebar-toggle="master" aria-expanded="<?= $default_active === 'master' ? 'true' : 'false' ?>" class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-slate-100 rounded-lg hover:bg-slate-700/80 hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-inset">
                     <div class="flex items-center">
                         <div class="w-5 h-5 flex items-center justify-center mr-3 shrink-0">
                             <i class="fas fa-database text-slate-300"></i>

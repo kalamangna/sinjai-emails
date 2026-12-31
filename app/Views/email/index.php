@@ -52,7 +52,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" name="search" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="Cari...">
+                        <input type="text" name="search" aria-label="Cari akun email" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="Cari nama, email, atau NIP...">
                     </div>
                 </div>
 
@@ -139,9 +139,9 @@
                                         } elseif (in_array($status, ['EXPIRED', 'REVOKE', 'SUSPEND'])) {
                                             $colorClass = 'bg-red-100 text-red-700 border-transparent';
                                         } elseif (in_array($status, ['WAITING_FOR_VERIFICATION', 'RENEW', 'NO_CERTIFICATE'])) {
-                                            $colorClass = 'bg-amber-50 text-amber-500 border-amber-200';
+                                            $colorClass = 'bg-amber-50 text-amber-800 border-amber-200';
                                         } elseif ($status === 'NEW') {
-                                            $colorClass = 'bg-blue-100 text-slate-700 border-transparent';
+                                            $colorClass = 'bg-blue-100 text-blue-800 border-transparent';
                                         }
                                     } else {
                                         $statusLabel = 'NON_TTE';
@@ -191,7 +191,7 @@
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-search text-slate-300 text-lg"></i>
                                     </div>
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Akun email tidak ditemukan</span>
                                 </div>
                             </td>
                         </tr>

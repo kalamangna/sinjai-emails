@@ -75,7 +75,7 @@
                                     <i class="fas <?= $isZip ? 'fa-file-archive text-amber-600' : 'fa-file-pdf text-red-600' ?> mr-1.5"></i> <?= $isZip ? 'Unduh ZIP' : 'Lihat PDF' ?>
                                 </a>
                             <?php elseif ($h['status'] === 'FAILED') : ?>
-                                <button type="button" onclick="showGlobalError('Detail Kesalahan Export', '<?= addslashes($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.') ?>')" class="flex-1 h-10 btn btn-outline !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
+                                <button type="button" onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.', 'js') ?>')" class="flex-1 h-10 btn btn-outline !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
                                     <i class="fas fa-info-circle mr-1.5"></i> Info
                                 </button>
                             <?php else : ?>
@@ -160,7 +160,7 @@
                                                 <i class="fas <?= $isZip ? 'fa-file-archive text-amber-600' : 'fa-file-pdf text-red-600' ?> mr-1.5"></i> <?= $isZip ? 'Unduh ZIP' : 'Lihat PDF' ?>
                                             </a>
                                         <?php elseif ($h['status'] === 'FAILED') : ?>
-                                            <button onclick="showGlobalError('Detail Kesalahan Export', '<?= addslashes($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.') ?>')" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
+                                            <button onclick="showGlobalError('Detail Galat Ekspor', '<?= esc($h['error_message'] ?? 'Terjadi kesalahan saat memproses laporan.', 'js') ?>')" class="btn btn-outline whitespace-nowrap shrink-0 !py-1.5 !px-3 !text-[10px] !font-bold uppercase tracking-wider text-rose-600 hover:bg-rose-50 border-rose-200">
                                                 <i class="fas fa-info-circle mr-1.5"></i> Info
                                             </button>
                                         <?php else : ?>

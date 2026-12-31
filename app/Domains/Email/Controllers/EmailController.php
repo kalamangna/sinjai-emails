@@ -245,6 +245,22 @@ class EmailController extends BaseController
             $successMsg = 'Password berhasil diperbarui.';
             if ($cleanStorage) {
                 $successMsg = 'Password berhasil diperbarui dan seluruh storage mailbox telah dibersihkan.';
+
+                // Notifikasi hanya saat pembersihan storage karena aksi bersifat permanen
+                try {
+                    $esc = static fn ($val) => htmlspecialchars((string) $val, ENT_NOQUOTES, 'UTF-8');
+                    $executor = session()->get('name') ?: (session()->get('username') ?: 'Admin');
+                    $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
+                    $builder->setTitle('KOSONGKAN MAILBOX', '🧹')
+                            ->addKeyValue('Akun', $esc($username . '@sinjaikab.go.id'), '📧')
+                            ->addKeyValue('Admin', $esc($executor), '👤')
+                            ->addText('ℹ️ <i>Admin mengganti password dan mengosongkan mailbox serta antrean spam.</i>');
+
+                    $telegram = new TelegramLibrary();
+                    $telegram->sendMessage($builder->build());
+                } catch (\Throwable $te) {
+                    log_message('error', 'Failed to send Telegram notification for storage cleanup: ' . $te->getMessage());
+                }
             }
 
             return redirect()->to('email/detail/' . $username)->with('success', $successMsg);
@@ -439,7 +455,7 @@ class EmailController extends BaseController
             // Send Telegram Notification
             try {
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $builder->setTitle('AKUN DIHAPUS PERMANEN', '🔥')
+                $builder->setTitle('HAPUS PERMANEN AKUN', '🔥')
                         ->addDivider()
                         ->addUserProfile(
                             $email['name'] ?? '',
@@ -477,6 +493,22 @@ class EmailController extends BaseController
         try {
             $this->emailService->swapAccountData($email1, $email2);
             log_audit('SWAP_DATA', 'emails', null, "Tukar data profil antara $email1 dan $email2");
+
+            try {
+                $esc = static fn ($val) => htmlspecialchars((string) $val, ENT_NOQUOTES, 'UTF-8');
+                $executor = session()->get('name') ?: (session()->get('username') ?: 'Admin');
+                $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
+                $builder->setTitle('TUKAR DATA AKUN', '🔀')
+                        ->addKeyValue('Akun 1', $esc($email1), '📧')
+                        ->addKeyValue('Akun 2', $esc($email2), '📧')
+                        ->addKeyValue('Admin', $esc($executor), '👤');
+
+                $telegram = new TelegramLibrary();
+                $telegram->sendMessage($builder->build());
+            } catch (\Throwable $te) {
+                log_message('error', 'Failed to send Telegram notification for swap data: ' . $te->getMessage());
+            }
+
             return redirect()->to('email')->with('success', 'Data profil akun berhasil ditukar.');
         } catch (\Throwable $e) {
             return redirect()->back()->with('error', $e->getMessage())->withInput();

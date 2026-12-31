@@ -35,7 +35,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" name="search" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari nama, email, NIP...">
+                        <input type="text" name="search" aria-label="Cari PNS berdasarkan nama, email, atau NIP" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari nama, email, NIP...">
                     </div>
                 </div>
                 <div class="md:col-span-3">
@@ -148,7 +148,7 @@
                     <?php else: ?>
                         <tr>
                             <td colspan="5" class="px-6 py-20 text-center">
-                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Akun PNS tidak ditemukan</span>
                             </td>
                         </tr>
                     <?php endif; ?>

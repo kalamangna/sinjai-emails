@@ -3,6 +3,27 @@
 Semua perubahan penting pada proyek ini dicatat di berkas ini.
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [1 Januari 2027] — Perluasan Notifikasi Telegram, Dokumentasi Produk/Desain, dan Perbaikan Audit UI
+
+### Ditambahkan
+- Notifikasi Telegram tiket publik baru (`TIKET HELPDESK BARU`) lengkap dengan no. tiket, data pemohon, layanan, keperluan, dan tautan detail pada [`HelpdeskPublicController.php`](app/Domains/Helpdesk/Controllers/HelpdeskPublicController.php).
+- Notifikasi Telegram aksi sensitif dan keamanan: `KOSONGKAN MAILBOX` (saat ubah password dengan pembersihan storage) dan `TUKAR DATA AKUN` di [`EmailController.php`](app/Domains/Email/Controllers/EmailController.php), `TAMBAH`/`UBAH`/`HAPUS USER ADMIN` di [`UserManagementController.php`](app/Domains/Auth/Controllers/UserManagementController.php) (tanpa mengirim password asli), serta `TAMBAH`/`UBAH`/`AKTIFKAN`/`NONAKTIFKAN`/`HAPUS WHITELIST BRIDGE` di [`BridgeWhitelistController.php`](app/Domains/Bridge/Controllers/BridgeWhitelistController.php).
+- Dokumentasi [`PRODUCT.md`](PRODUCT.md), [`DESIGN.md`](DESIGN.md), dan sidecar [`.impeccable/design.json`](.impeccable/design.json) sebagai acuan sistem desain "The Civic Ledger".
+
+### Diubah
+- Menampilkan seluruh OPD pada laporan `TTE Pegawai Expired` saat sinkronisasi `BULANAN`/`PENUH` (split per 40 OPD), seluruh akun pada laporan `KUOTA EMAIL (>90%)` (split per 10 akun), dan seluruh website pada `DOMAIN EXPIRED (<30 HARI)` (split per 15 website) melalui `$extraMessages` di [`AlertService.php`](app/Shared/Services/AlertService.php) dan [`QueueWorker.php`](app/Commands/QueueWorker.php).
+- Menampilkan seluruh akun terhapus permanen pada `BERSIHKAN KOTAK SAMPAH` (split per 35 akun) dengan escape HTML di [`SyncAllCommand.php`](app/Commands/SyncAllCommand.php).
+- Meringkas dan mengaktifkan seluruh teks notifikasi Telegram di 11 berkas controller, service, dan command (hapus em dash, ubah label `Dieksekusi oleh` menjadi `Admin`, ubah judul pasif ke bentuk aktif, serta escape pesan error antrean di [`QueueWorker.php`](app/Commands/QueueWorker.php)).
+- Mengubah warna `::selection`, `caret-color`, `text-underline-offset`, dan menaikkan `.btn-xs` dari `text-[9px]` ke `text-[10px]` pada [`input.css`](public/css/input.css) lalu mengompilasi ulang [`output.css`](public/css/output.css).
+
+### Diperbaiki
+- Menambahkan `rel="noopener noreferrer"` pada 11 tautan `target="_blank"`, `focus-visible:ring-*` pada 9 toggle [`sidebar.php`](app/Views/components/sidebar.php) dan tombol kontrol lain, `aria-label` pada 13 input pencarian serta tombol ikon, tautan `<label for>` di [`bridge/whitelist.php`](app/Views/bridge/whitelist.php) dan [`email/edit_pk.php`](app/Views/email/edit_pk.php), serta `alt` pada QR template PDF.
+- Memperbaiki kontras badge `warning` (`text-amber-500` ke `text-amber-800`) dan `info` (`text-slate-700` ke `text-blue-800`) di [`badge.php`](app/Views/components/badge.php), [`card_metric.php`](app/Views/components/card_metric.php), dan 6 view daftar; menyamakan radius kartu `Total Email` di [`unit_kerja_detail.php`](app/Views/email/unit_kerja_detail.php).
+- Memperbaiki dropdown hover-only (`Export`/`Ekspor`, `Batch PK`, `Sync`) dengan `group-focus-within` di [`pimpinan.php`](app/Views/email/pimpinan.php) dan [`unit_kerja_detail.php`](app/Views/email/unit_kerja_detail.php), serta menyesuaikan padding mobile `p-5 sm:p-8` / `p-6 sm:p-12` pada 8 view formulir/error/verifikasi.
+- Menambahkan `esc(..., 'js')` pada inline handler di [`modal.php`](app/Views/components/modal.php), [`api/index.php`](app/Views/api/index.php), dan [`email/exports/history.php`](app/Views/email/exports/history.php); memigrasikan [`error_400.php`](app/Views/errors/html/error_400.php), [`error_403.php`](app/Views/errors/html/error_403.php), [`bridge/index.php`](app/Views/bridge/index.php), dan [`bridge/panduan.php`](app/Views/bridge/panduan.php) ke [`head_meta.php`](app/Views/components/head_meta.php).
+- Mengunci versi dan menambahkan SRI SHA-384 pada CDN `apexcharts@8.10.2`, `choices.js@11.2.4`, dan `flowbite@2.5.2` di [`layouts/main.php`](app/Views/layouts/main.php), [`home/index.php`](app/Views/home/index.php), [`web_desa_kelurahan/index.php`](app/Views/web_desa_kelurahan/index.php), [`web_opd/index.php`](app/Views/web_opd/index.php), [`email/unit_kerja_detail.php`](app/Views/email/unit_kerja_detail.php), [`helpdesk/public_form.php`](app/Views/helpdesk/public_form.php), dan [`email/portal_pk_dashboard.php`](app/Views/email/portal_pk_dashboard.php).
+- Mengganti seluruh teks kosong generik `"Data tidak ditemukan"` dan `placeholder="Cari..."` dengan label spesifik, serta menyelaraskan istilah `Ekspor`, `Perbarui Status`, `Perbarui PK`, dan `Detail Galat Ekspor`.
+
 # [22 Desember 2026] — Perbaikan Responsivitas Mobile dan Tablet, serta Normalisasi Gelar Ak.
 
 - **Perbaikan**: Menambahkan pemetaan `'ak' => 'Ak.'` pada `EmailService::normalizeGelarToken()` ([`EmailService.php`](app/Domains/Email/Services/EmailService.php)) agar gelar Akuntan memiliki titik akhir (contoh: `IFA MULYANA, SE, Ak.M.Si` menjadi `S.E., Ak., M.Si.`).

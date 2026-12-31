@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T00:38:00+08:00",
+  "title": "Design System: Sistem Identitas Digital Sinjai",
+  "extensions": {
+    "colorMeta": {
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#f1f5f9"]
+      },
+      "civic-slate": {
+        "role": "primary",
+        "displayName": "Civic Slate",
+        "canonical": "#1e293b",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"]
+      },
+      "steel-slate": {
+        "role": "primary",
+        "displayName": "Steel Slate",
+        "canonical": "#334155",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#64748b",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#e2e8f0", "#f8fafc"]
+      },
+      "slate-border": {
+        "role": "neutral",
+        "displayName": "Slate Border",
+        "canonical": "#e2e8f0",
+        "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"]
+      },
+      "ledger-surface": {
+        "role": "neutral",
+        "displayName": "Ledger Surface",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc", "#ffffff"]
+      },
+      "status-success-fg": {
+        "role": "semantic",
+        "displayName": "Status Success Text",
+        "canonical": "#065f46",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#059669", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "status-success-bg": {
+        "role": "semantic",
+        "displayName": "Status Success Surface",
+        "canonical": "#d1fae5",
+        "tonalRamp": ["#064e3b", "#065f46", "#047857", "#059669", "#10b981", "#6ee7b7", "#d1fae5", "#ecfdf5"]
+      },
+      "status-info-fg": {
+        "role": "semantic",
+        "displayName": "Status Info Text",
+        "canonical": "#1e40af",
+        "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "status-info-bg": {
+        "role": "semantic",
+        "displayName": "Status Info Surface",
+        "canonical": "#dbeafe",
+        "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe", "#eff6ff"]
+      },
+      "status-warning-fg": {
+        "role": "semantic",
+        "displayName": "Status Warning Text",
+        "canonical": "#92400e",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fffbeb"]
+      },
+      "status-warning-bg": {
+        "role": "semantic",
+        "displayName": "Status Warning Surface",
+        "canonical": "#fffbeb",
+        "tonalRamp": ["#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fcd34d", "#fde68a", "#fffbeb"]
+      },
+      "status-warning-border": {
+        "role": "semantic",
+        "displayName": "Status Warning Border",
+        "canonical": "#fde68a",
+        "tonalRamp": ["#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fde68a", "#fef3c7"]
+      },
+      "status-danger-fg": {
+        "role": "semantic",
+        "displayName": "Status Danger Text",
+        "canonical": "#b91c1c",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#f87171", "#fecaca", "#fef2f2"]
+      },
+      "status-danger-bg": {
+        "role": "semantic",
+        "displayName": "Status Danger Surface",
+        "canonical": "#fee2e2",
+        "tonalRamp": ["#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#fca5a5", "#fee2e2", "#fef2f2"]
+      },
+      "status-danger-solid": {
+        "role": "semantic",
+        "displayName": "Status Danger Solid",
+        "canonical": "#dc2626",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#fca5a5", "#fef2f2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Judul halaman utama dan angka KPI di kartu ringkasan." },
+      "headline": { "displayName": "Headline", "purpose": "Judul halaman error, login, dan kartu identitas publik." },
+      "title": { "displayName": "Title", "purpose": "Judul kartu, header modal, dan tombol utama (huruf kapital)." },
+      "body": { "displayName": "Body", "purpose": "Paragraf penjelasan, pesan galat, dan navigasi sidebar." },
+      "label": { "displayName": "Label", "purpose": "Lencana status, label kolom, header tabel, footer paginasi, dan tombol tabel ringkas." },
+      "mono": { "displayName": "Mono", "purpose": "NIP, NIK, ID tiket, URL endpoint, dan blok kode." }
+    },
+    "shadows": [
+      { "name": "subtle-rest", "value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)", "purpose": "Kartu dashboard dan tombol utama dalam keadaan diam." },
+      { "name": "ambient-hover", "value": "0 10px 15px -3px rgba(226, 232, 240, 0.5), 0 4px 6px -4px rgba(226, 232, 240, 0.5)", "purpose": "Status hover kartu metrik dan kartu landing." },
+      { "name": "overlay-lift", "value": "0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1)", "purpose": "Modal Flowbite, dropdown menu, dan kartu fokus halaman publik." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Transisi warna, border, bayangan, dan pembukaan submenu." },
+      { "name": "reduced-motion-cap", "value": "0.08s", "purpose": "Batas durasi transisi saat prefers-reduced-motion aktif." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tombol aksi utama (.btn.btn-solid).",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">SIMPAN PERUBAHAN</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; background: #334155; color: #ffffff; border: none; border-radius: 8px; padding: 8px 16px; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 1px 2px 0 rgba(15,23,42,0.1); transition: background 0.15s cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: #1e293b; } .ds-btn-primary:focus-visible { outline: 2px solid #64748b; outline-offset: 2px; } .ds-btn-primary:active { background: #0f172a; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Tombol aksi sekunder (.btn.btn-outline).",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">EXPORT PDF</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; background: #ffffff; color: #334155; border: 1px solid #334155; border-radius: 8px; padding: 8px 16px; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.15s cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover { background: #f1f5f9; } .ds-btn-secondary:focus-visible { outline: 2px solid #64748b; outline-offset: 2px; } .ds-btn-secondary:active { background: #e2e8f0; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Tombol aksi destruktif permanen (.btn.btn-solid-danger).",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">HAPUS PERMANEN</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; background: #dc2626; color: #ffffff; border: none; border-radius: 8px; padding: 8px 16px; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 1px 2px 0 rgba(127,29,29,0.12); transition: background 0.15s cubic-bezier(0.4,0,0.2,1); } .ds-btn-danger:hover { background: #b91c1c; } .ds-btn-danger:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; } .ds-btn-danger:active { background: #991b1b; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Varian lencana status terstandar (success, info, warning, danger).",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-success\">ISSUE</span><span class=\"ds-badge ds-badge-info\">NEW</span><span class=\"ds-badge ds-badge-warning\">MENUNGGU</span><span class=\"ds-badge ds-badge-danger\">EXPIRED</span></div>",
+      "css": ".ds-badge-row { display: inline-flex; flex-wrap: wrap; gap: 8px; font-family: Inter, system-ui, sans-serif; } .ds-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 8px; border: 1px solid transparent; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; } .ds-badge-success { background: #d1fae5; color: #065f46; } .ds-badge-info { background: #dbeafe; color: #1e40af; } .ds-badge-warning { background: #fffbeb; color: #92400e; border-color: #fde68a; } .ds-badge-danger { background: #fee2e2; color: #b91c1c; }"
+    },
+    {
+      "name": "Metric Card",
+      "kind": "card",
+      "refersTo": "card-metric",
+      "description": "Kartu ringkasan KPI dengan aksen tepi kiri 4px khas modul admin.",
+      "html": "<div class=\"ds-card-metric\"><div class=\"ds-card-label\">TOTAL EMAIL</div><div class=\"ds-card-value\">3.340</div></div>",
+      "css": ".ds-card-metric { background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #334155; border-radius: 16px; padding: 24px; font-family: Inter, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); transition: box-shadow 0.2s cubic-bezier(0.4,0,0.2,1), border-color 0.2s cubic-bezier(0.4,0,0.2,1); } .ds-card-metric:hover { box-shadow: 0 10px 15px -3px rgba(226,232,240,0.5), 0 4px 6px -4px rgba(226,232,240,0.5); } .ds-card-label { font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; } .ds-card-value { font-size: 24px; font-weight: 700; color: #1e293b; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "button-secondary",
+      "description": "Kolom input teks standar pada formulir admin dan publik.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-nip\">NIP</label><input id=\"ds-nip\" class=\"ds-input\" type=\"text\" placeholder=\"198501012010011001\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Inter, system-ui, sans-serif; } .ds-label { font-size: 12px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.025em; } .ds-input { width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 14px; color: #1e293b; caret-color: #1e293b; transition: background 0.15s, border-color 0.15s; } .ds-input::placeholder { color: #94a3b8; font-weight: 400; } .ds-input:focus { background: #ffffff; border-color: #1e293b; outline: 2px solid #cbd5e1; outline-offset: 0; }"
+    },
+    {
+      "name": "Modal Header",
+      "kind": "custom",
+      "refersTo": "card-metric",
+      "description": "Header modal Flowbite dengan tombol tutup ramah sentuh.",
+      "html": "<div class=\"ds-modal-header\"><span class=\"ds-modal-title\">TANDA TANGAN ELEKTRONIK</span><button class=\"ds-modal-close\" type=\"button\" aria-label=\"Tutup\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1 1l12 12M13 1L1 13\"/></svg></button></div>",
+      "css": ".ds-modal-header { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px 16px 0 0; padding: 16px 24px; font-family: Inter, system-ui, sans-serif; } .ds-modal-title { font-size: 12px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: -0.01em; } .ds-modal-close { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #64748b; padding: 8px; margin-right: -4px; border-radius: 8px; cursor: pointer; } .ds-modal-close:hover { color: #334155; background: #e2e8f0; } .ds-modal-close:focus-visible { outline: 2px solid #64748b; outline-offset: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Ledger",
+    "overview": "Sistem Identitas Digital Sinjai mengikuti prinsip buku besar pemerintahan: tenang, presisi, dan bebas dekorasi berlebih. Warna slate netral menopang navigasi, tombol utama, dan tipografi. Hijau, biru, kuning, dan merah muncul untuk status sertifikat, masa aktif domain, atau tindakan berisiko.\n\nOperator harian dapat memindai angka dan identitas pegawai dengan cepat lewat kontras tinggi, label huruf kapital berjarak, dan layout stabil dari ponsel (360px) hingga desktop lebar. Antarmuka bebas teks gradien, efek neon, dan animasi mencolok di luar transisi halus serta dukungan prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Palet slate netral dengan aksen warna semantik yang ditahan.",
+      "Border 1px, kanvas #f8fafc, dan kartu putih membentuk hierarki padat dan lapang.",
+      "Aksen tepi kiri 4px pada kartu metrik memisahkan kategori angka di dashboard.",
+      "Tipografi Inter untuk UI; monospace untuk NIP, NIK, email, token API, dan nomor tiket."
+    ],
+    "rules": [
+      {
+        "name": "The Quiet Slate Rule",
+        "body": "Tombol rutin, tautan navigasi, dan aksi tabel memakai keluarga slate. Pakai hijau, kuning, biru, dan merah khusus untuk status data atau aksi destruktif.",
+        "section": "colors"
+      },
+      {
+        "name": "The Matched-Hue Contrast Rule",
+        "body": "Pada permukaan berwarna (lencana info atau peringatan), teks sekunder memakai turunan rona gelap yang sama (#1e40af di atas #dbeafe, #92400e di atas #fffbeb), bukan abu netral atau kuning terang.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do gunakan komponen baku (badge.php, modal.php, pagination.php, head_meta.php, kelas .btn-*) agar halaman baru langsung selaras.",
+      "Do pertahankan focus-visible:ring-* pada setiap tombol tanpa outline default dan aria-label pada seluruh tombol ikon.",
+      "Do pasang rel=\"noopener noreferrer\" pada setiap tautan target=\"_blank\" dan esc(..., 'js') pada handler inline.",
+      "Do gunakan font 16px minimal pada input di viewport <1024px dan bungkus tabel dalam overflow-x-auto.",
+      "Do gunakan warna status dari pasangan baku (#065f46/#d1fae5, #1e40af/#dbeafe, #92400e/#fffbeb, #b91c1c/#fee2e2).",
+      "Do pakai aksen border-l-4 dengan radius seragam dalam satu baris kartu metrik di modul admin."
+    ],
+    "donts": [
+      "Don't gunakan kelas warna Tailwind fiktif (seperti slate-850, slate-650, amber-550, emerald-450); gunakan skala baku Tailwind.",
+      "Don't taruh teks abu netral atau warna kontras rendah (seperti text-amber-500 di atas bg-amber-50) pada lencana berwarna.",
+      "Don't gunakan text-[9px] atau lebih kecil untuk tombol aksi atau teks interaktif penting (minimal 10px pada .btn-xs).",
+      "Don't gunakan outline-none tanpa pengganti focus-visible:ring-*.",
+      "Don't mencampur radius berbeda (misalnya rounded-2xl dan rounded-lg) pada kartu metrik yang berdampingan dalam satu grup.",
+      "Don't menambahkan teks gradien, bayangan neon, atau animasi dekoratif yang mengabaikan prefers-reduced-motion."
+    ]
+  }
+}

@@ -1,23 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, follow">
-    <title><?= esc($title ?? 'Panduan Integrasi Bridge TTE') ?> | Sistem Identitas Digital</title>
-    <link rel="icon" type="image/png" href="<?= esc($logoUrl) ?>">
-    <link href="<?= esc($cssUrl) ?>" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <?= view('components/head_meta', [
+        'meta_title' => $title ?? 'Panduan Integrasi Bridge TTE',
+        'meta_description' => 'Dokumentasi API Bridge Tanda Tangan Elektronik Pemerintah Kabupaten Sinjai.',
+        'meta_robots' => 'noindex, follow',
+    ]) ?>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
         code, pre { font-family: 'JetBrains Mono', monospace; }
         summary::-webkit-details-marker { display: none; }
         details[open] .chevron-icon { transform: rotate(180deg); }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen p-4 sm:p-6">
+<body class="bg-slate-50 text-slate-800 antialiased font-sans min-h-screen p-4 sm:p-6">
 
     <div class="max-w-3xl mx-auto space-y-6">
 

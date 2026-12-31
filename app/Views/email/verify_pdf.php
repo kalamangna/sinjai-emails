@@ -44,7 +44,7 @@
                             <span id="file-name" class="text-xs font-medium text-slate-700 truncate"></span>
                             <span id="file-size" class="text-[10px] text-slate-500 shrink-0"></span>
                         </div>
-                        <button type="button" onclick="resetFile()" class="text-slate-400 hover:text-red-600 text-xs transition-colors">
+                        <button type="button" onclick="resetFile()" class="text-slate-600 hover:text-red-600 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded px-1">
                             <i class="fas fa-times-circle"></i> Batal
                         </button>
                     </div>

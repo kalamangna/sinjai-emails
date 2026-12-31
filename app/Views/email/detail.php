@@ -373,7 +373,7 @@ if ((int)$parentId === 348) {
                                             $isSignedDoc = in_array($pk_data['tte_status'] ?? '', ['completed', 'signed_pppk']);
                                             $pdfUrl = site_url('email/export_single_perjanjian_kerja_pdf/' . $email['user'] . (!$isSignedDoc ? '?draft=1' : ''));
                                         ?>
-                                        <a href="<?= $pdfUrl ?>" target="_blank" class="btn btn-outline btn-xs no-underline">
+                                        <a href="<?= $pdfUrl ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-xs no-underline">
                                             <i class="fas fa-file-pdf mr-1 text-rose-600"></i> Lihat PK
                                         </a>
                                         <?php if (!empty($pk_data['tte_bupati_at'])): ?>
@@ -430,7 +430,7 @@ if ((int)$parentId === 348) {
                                                     <?= !empty($history['archived_at']) ? date('d/m/Y H:i', strtotime($history['archived_at'])) : '-' ?>
                                                 </td>
                                                 <td class="py-2.5 pl-3 text-right">
-                                                    <a href="<?= site_url('email/export_single_perjanjian_kerja_pdf/' . $email['user'] . '?history_id=' . $history['id']) ?>" target="_blank" class="btn btn-outline btn-xs no-underline">
+                                                    <a href="<?= site_url('email/export_single_perjanjian_kerja_pdf/' . $email['user'] . '?history_id=' . $history['id']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-xs no-underline">
                                                         <i class="fas fa-file-pdf mr-1 text-rose-600"></i> Lihat PK
                                                     </a>
                                                 </td>

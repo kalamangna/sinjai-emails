@@ -11,10 +11,10 @@
         <div class="flex flex-wrap items-center gap-2">
             <!-- Dropdown Export -->
             <div class="relative group">
-                <button class="btn btn-outline text-xs px-3 py-2">
-                    <i class="fas fa-download mr-1.5 text-slate-600"></i> Export <i class="fas fa-chevron-down ml-1 text-[8px] opacity-50"></i>
+                <button type="button" class="btn btn-outline text-xs px-3 py-2">
+                    <i class="fas fa-download mr-1.5 text-slate-600"></i> Ekspor <i class="fas fa-chevron-down ml-1 text-[8px] opacity-50"></i>
                 </button>
-                <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50 overflow-hidden">
                     <a href="<?= site_url('email/export_unit_kerja_csv/' . $unit_kerja['id']) . ($_SERVER['QUERY_STRING'] ? '?' . $_SERVER['QUERY_STRING'] : '') ?>" class="block px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 border-b border-slate-100 transition-colors no-underline">
                         <i class="fas fa-fw fa-file-csv mr-2 text-slate-400"></i> CSV
                     </a>
@@ -33,10 +33,10 @@
             <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
                 <!-- Dropdown Batch PK -->
                 <div class="relative group">
-                    <button class="btn btn-outline text-xs px-3 py-2">
+                    <button type="button" class="btn btn-outline text-xs px-3 py-2">
                         <i class="fas fa-file-contract mr-1.5 text-slate-600"></i> Batch PK <i class="fas fa-chevron-down ml-1 text-[8px] opacity-50"></i>
                     </button>
-                    <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                    <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50 overflow-hidden">
                         <a href="<?= site_url('email/export_perjanjian_kerja_zip/' . $unit_kerja['id'] . '?pk_type=pppk') ?>" class="block px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 border-b border-slate-100 transition-colors no-underline">
                             <i class="fas fa-fw fa-user-tie mr-2 text-slate-500"></i> PPPK
                         </a>
@@ -48,14 +48,14 @@
 
                 <!-- Dropdown Sinkronisasi -->
                 <div class="relative group">
-                    <button id="mainSyncBtn" class="btn btn-solid text-xs px-3 py-2">
+                    <button type="button" id="mainSyncBtn" class="btn btn-solid text-xs px-3 py-2">
                         <i class="fas fa-sync-alt mr-1.5 text-white/80"></i> Sync <i class="fas fa-chevron-down ml-1 text-[8px] opacity-50"></i>
                     </button>
-                    <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
-                        <button id="syncAllTteBtn" onclick="syncAllBsreStatus()" class="w-full px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 border-b border-slate-100 transition-colors focus:outline-none">
+                    <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50 overflow-hidden">
+                        <button id="syncAllTteBtn" onclick="syncAllBsreStatus()" class="w-full px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 border-b border-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-400">
                             <i class="fas fa-fw fa-fingerprint mr-2 text-slate-500"></i> Sync TTE
                         </button>
-                        <button id="syncAllPegawaiBtn" onclick="syncAllPegawai('syncAllPegawaiBtn')" class="w-full px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition-colors focus:outline-none">
+                        <button id="syncAllPegawaiBtn" onclick="syncAllPegawai('syncAllPegawaiBtn')" class="w-full px-4 py-3 text-left text-[10px] font-bold text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-400">
                             <i class="fas fa-fw fa-user-check mr-2 text-slate-500"></i> Sync Pegawai
                         </button>
                     </div>
@@ -78,7 +78,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
-                <div class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-2xl p-3 text-center">
+                <div class="bg-white border border-slate-200 border-l-4 border-l-slate-700 rounded-lg p-3 text-center">
                     <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Total Email</p>
                     <p class="text-xl sm:text-2xl font-bold text-slate-800 mt-0.5"><?= number_format($total_emails ?? 0, 0, ',', '.') ?></p>
                 </div>
@@ -98,7 +98,7 @@
     <!-- Sub-Unit -->
     <?php if (!empty($child_units)): ?>
         <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-            <button onclick="toggleChildUnits()" class="w-full px-6 py-4 flex justify-between items-center hover:bg-slate-50 transition-all focus:outline-none">
+            <button onclick="toggleChildUnits()" class="w-full px-6 py-4 flex justify-between items-center hover:bg-slate-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-400">
                 <div class="flex items-center gap-3">
                     <h6 class="text-[11px] font-bold text-slate-800 uppercase tracking-widest">Daftar Sub-Unit</h6>
                 </div>
@@ -199,7 +199,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-700">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" name="search" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari...">
+                        <input type="text" name="search" aria-label="Cari pegawai di unit kerja" value="<?= esc($search ?? '') ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm transition-all placeholder-slate-400" placeholder="Cari nama, email, atau NIP...">
                     </div>
                 </div>
                 <div class="md:col-span-3">
@@ -340,9 +340,9 @@
                                             } elseif (in_array($st, ['EXPIRED', 'REVOKE', 'SUSPEND'])) {
                                                 $colorClass = 'bg-red-100 text-red-700 border-transparent';
                                             } elseif (in_array($st, ['WAITING_FOR_VERIFICATION', 'RENEW', 'NO_CERTIFICATE'])) {
-                                                $colorClass = 'bg-amber-50 text-amber-500 border-amber-200';
+                                                $colorClass = 'bg-amber-50 text-amber-800 border-amber-200';
                                             } elseif ($st === 'NEW') {
-                                                $colorClass = 'bg-blue-100 text-slate-700 border-transparent';
+                                                $colorClass = 'bg-blue-100 text-blue-800 border-transparent';
                                             }
                                         } else {
                                             $statusLabel = 'NON_TTE';
@@ -376,7 +376,7 @@
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-search text-slate-300 text-lg"></i>
                                     </div>
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Akun di unit kerja ini tidak ditemukan</span>
                                 </div>
                             </td>
                         </tr>
@@ -389,7 +389,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@8.10.2" integrity="sha384-mp9eyDKes5DLPKVHJH19q2dLBz04F6s92W+NqH1HNtvMrWaCg4+wkn5VBp0ShP/L" crossorigin="anonymous"></script>
 <script>
     function toggleChildUnits() {
         const list = document.getElementById('childUnitsList');

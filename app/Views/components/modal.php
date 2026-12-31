@@ -39,7 +39,7 @@ $isFullscreen = ($size ?? '') === 'full';
             </h3>
             <?php if ($showClose ?? true): ?>
                 <button type="button" 
-                        onclick="closeModal('<?= $id ?>')" 
+                        onclick="closeModal('<?= esc($id, 'js') ?>')" 
                         class="text-slate-500 hover:text-slate-700 transition-colors p-2 -mr-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
                         aria-label="Tutup">
                     <i class="fas fa-times text-sm" aria-hidden="true"></i>

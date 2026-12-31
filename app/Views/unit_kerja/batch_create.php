@@ -78,14 +78,14 @@
 
     <!-- Manual Input (Original) -->
     <div id="manual-input-container">
-        <button id="toggle-manual-btn" class="text-xs font-bold text-slate-500 uppercase tracking-widest hover:text-slate-800 transition-colors focus:outline-none flex items-center gap-2">
+        <button id="toggle-manual-btn" class="text-xs font-bold text-slate-600 uppercase tracking-widest hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded flex items-center gap-2">
             <i class="fas fa-plus-square" id="toggle-icon"></i> 
             <span id="toggle-text">Tampilkan Input Manual</span>
         </button>
 
         <div id="manual-input-content" class="mt-4 hidden opacity-0 scale-95 transition-all duration-300 origin-top">
             <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
-                <div class="p-8">
+                <div class="p-5 sm:p-8">
                     <form action="<?= site_url('unit_kerja/batch_store') ?>" method="post" class="space-y-6">
                         <?= csrf_field() ?>
 

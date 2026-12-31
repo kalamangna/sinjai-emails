@@ -758,7 +758,7 @@ class EmailService
                 }
 
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $builder->setTitle('AKUN BARU DIBUAT', '✅')
+                $builder->setTitle('AKUN BARU', '✅')
                         ->addDivider()
                         ->addUserProfile(
                             $data['name'] ?? '',
@@ -2736,7 +2736,7 @@ class EmailService
                             $email['unit_kerja_name'] ?? $email['nama_unit_kerja'] ?? '',
                             $emailAddress
                         )
-                        ->addText("\nℹ️ <i>Keterangan: {$reason}</i>");
+                        ->addText("\nℹ️ <i>Alasan: {$reason}</i>");
 
                 $telegram = new \App\Shared\Libraries\TelegramLibrary();
                 $telegram->sendMessage($builder->build());

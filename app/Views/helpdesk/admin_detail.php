@@ -37,7 +37,7 @@
                         <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Kontak WhatsApp</span>
                         <div class="flex items-center gap-3">
                             <p class="text-sm font-semibold text-slate-800 font-mono"><?= esc($ticket['kontak_whatsapp']) ?></p>
-                            <a href="https://wa.me/<?= preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $ticket['kontak_whatsapp'])) ?>" target="_blank" class="text-emerald-600 hover:text-emerald-700">
+                            <a href="https://wa.me/<?= preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $ticket['kontak_whatsapp'])) ?>" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:text-emerald-700" aria-label="Hubungi lewat WhatsApp">
                                 <i class="fab fa-whatsapp text-lg"></i>
                             </a>
                         </div>
@@ -77,7 +77,7 @@
                         <?= csrf_field() ?>
                         
                         <div>
-                            <label class="block text-[10px] font-bold text-slate-700 mb-1.5 uppercase tracking-widest">Update Status</label>
+                            <label class="block text-[10px] font-bold text-slate-700 mb-1.5 uppercase tracking-widest">Perbarui Status</label>
                             <select name="status" class="block w-full px-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 text-sm font-medium text-slate-800 cursor-pointer transition-all">
                                 <option value="Menunggu" <?= $ticket['status'] == 'Menunggu' ? 'selected' : '' ?>>Menunggu</option>
                                 <option value="Diproses" <?= $ticket['status'] == 'Diproses' ? 'selected' : '' ?>>Diproses</option>

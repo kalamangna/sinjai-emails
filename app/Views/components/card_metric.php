@@ -11,7 +11,7 @@
 $colorClasses = [
     'emerald' => ['bg' => 'bg-slate-50',   'icon' => 'bg-slate-600',   'text' => 'text-slate-600',   'border' => 'border-slate-200',   'ring' => 'group-hover:ring-slate-600'],
     'blue'    => ['bg' => 'bg-white border-l-4 border-l-slate-700',    'icon' => 'bg-slate-500',    'text' => 'text-slate-700',    'border' => 'border-slate-200',    'ring' => 'group-hover:ring-slate-500'],
-    'amber'   => ['bg' => 'bg-amber-50',   'icon' => 'bg-amber-500',   'text' => 'text-amber-500',   'border' => 'border-amber-200',   'ring' => 'group-hover:ring-amber-500'],
+    'amber'   => ['bg' => 'bg-amber-50',   'icon' => 'bg-amber-500',   'text' => 'text-amber-800',   'border' => 'border-amber-200',   'ring' => 'group-hover:ring-amber-500'],
     'rose'    => ['bg' => 'bg-red-50',     'icon' => 'bg-red-600',     'text' => 'text-red-600',     'border' => 'border-red-200',     'ring' => 'group-hover:ring-red-600'],
 ];
 

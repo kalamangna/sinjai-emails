@@ -93,7 +93,7 @@ class SyncAllCommand extends BaseCommand
         
         CLI::write("Starting Synchronization Process ($modeName)...", 'blue');
         $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-        $builder->setTitle("SINKRONISASI $modeName DIMULAI", '🔄');
+        $builder->setTitle("MULAI SINKRONISASI $modeName", '🔄');
 
         $objek = \App\Shared\Services\AlertService::getSyncObjectName($modeName);
         $builder->addKeyValue('Objek', $objek, '🎯');
@@ -410,8 +410,9 @@ class SyncAllCommand extends BaseCommand
                     // 2. Delete from local DB (Hard Delete)
                     $emailModel->delete($acc['id'], true);
                     
-                    $name = $acc['name'] ?: $acc['email'];
-                    $deletedList[] = "<b>{$name}</b> (<code>{$acc['email']}</code>)";
+                    $name = htmlspecialchars($acc['name'] ?: $acc['email'], ENT_NOQUOTES, 'UTF-8');
+                    $safeEmail = htmlspecialchars($acc['email'], ENT_NOQUOTES, 'UTF-8');
+                    $deletedList[] = "<b>{$name}</b> (<code>{$safeEmail}</code>)";
                     CLI::write('DONE', 'green');
                 } catch (\Throwable $e) {
                     CLI::write('FAILED: ' . $e->getMessage(), 'red');
@@ -420,18 +421,29 @@ class SyncAllCommand extends BaseCommand
 
             if (!empty($deletedList)) {
                 $totalDeleted = count($deletedList);
-                $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $builder->setTitle('PEMBERSIHAN KOTAK SAMPAH', '🧹');
-                $builder->addText("🗑️ <b>$totalDeleted Akun Dihapus Permanen (Retensi 30 Hari):</b>");
+                // Split per 35 akun agar aman dari batas 4096 karakter Telegram
+                $chunks = array_chunk($deletedList, 35);
+                $totalParts = count($chunks);
 
-                foreach (array_slice($deletedList, 0, 5) as $item) {
-                    $builder->addBullet($item);
-                }
-                if ($totalDeleted > 5) {
-                    $builder->addItalicText("...dan " . ($totalDeleted - 5) . " akun lainnya.");
-                }
+                foreach ($chunks as $idx => $chunk) {
+                    $partNum = $idx + 1;
+                    $title = $totalParts > 1
+                        ? "BERSIHKAN KOTAK SAMPAH ({$partNum}/{$totalParts})"
+                        : 'BERSIHKAN KOTAK SAMPAH';
 
-                $this->telegram->sendMessage($builder->build());
+                    $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
+                    $builder->setTitle($title, '🧹');
+                    $builder->addText("🗑️ <b>{$totalDeleted} akun lewat retensi 30 hari:</b>");
+
+                    foreach ($chunk as $item) {
+                        $builder->addBullet($item);
+                    }
+
+                    $this->telegram->sendMessage($builder->build());
+                    if ($partNum < $totalParts) {
+                        sleep(1);
+                    }
+                }
             }
 
         } catch (\Throwable $e) {

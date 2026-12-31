@@ -11,7 +11,7 @@
                 <a href="<?= site_url('assistance/create') ?>" class="flex-1 lg:flex-none btn btn-solid no-underline">
                     <i class="fas fa-plus mr-2 text-white/80"></i> Tambah
                 </a>
-                <a href="<?= site_url('assistance/export_pdf?' . ($_SERVER['QUERY_STRING'] ?? '')) ?>" target="_blank" class="flex-1 lg:flex-none btn btn-outline no-underline">
+                <a href="<?= site_url('assistance/export_pdf?' . ($_SERVER['QUERY_STRING'] ?? '')) ?>" target="_blank" rel="noopener noreferrer" class="flex-1 lg:flex-none btn btn-outline no-underline">
                     <i class="fas fa-file-pdf mr-2"></i> Export PDF
                 </a>
             </div>
@@ -117,7 +117,7 @@
                                     <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                         <i class="fas fa-search text-slate-300 text-lg"></i>
                                     </div>
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Log layanan tidak ditemukan</span>
                                 </div>
                             </td>
                         </tr>

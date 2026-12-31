@@ -13,7 +13,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col">
         <form action="<?= site_url('email/update_details/' . $email['user']) ?>" method="post">
             <?= csrf_field() ?>
-            <div class="p-8 space-y-10">
+            <div class="p-5 sm:p-8 space-y-6 sm:space-y-10">
 
                 <!-- Bagian: Informasi Personal -->
                 <div class="space-y-6">

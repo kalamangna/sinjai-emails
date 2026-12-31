@@ -59,7 +59,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" name="search" value="<?= esc($search) ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="desa-tongketongke.sinjaikab.go.id atau Diskominfo">
+                        <input type="text" name="search" aria-label="Cari domain, instansi, atau IP whitelist" value="<?= esc($search) ?>" class="block w-full pl-9 pr-3 py-2 bg-white border <?= !empty($search) ? 'border-slate-800 ring-1 ring-slate-800' : 'border-slate-200' ?> rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="desa-tongketongke.sinjaikab.go.id atau Diskominfo">
                     </div>
                 </div>
 
@@ -202,16 +202,16 @@ $addContent = '
     ' . csrf_field() . '
     <div class="space-y-4">
         <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Instansi atau Aplikasi</label>
-            <input type="text" name="label" required maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="Pemerintah Desa Tongke-tongke">
+            <label for="add-domain-label" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Instansi atau Aplikasi</label>
+            <input type="text" id="add-domain-label" name="label" required maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all" placeholder="Pemerintah Desa Tongke-tongke">
         </div>
         <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Domain</label>
-            <input type="text" name="domain" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="tongketongke.desa.id">
+            <label for="add-domain-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Domain</label>
+            <input type="text" id="add-domain-name" name="domain" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="tongketongke.desa.id">
         </div>
         <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alamat IP Server</label>
-            <input type="text" name="ip_address" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="165.101.18.95">
+            <label for="add-domain-ip" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alamat IP Server</label>
+            <input type="text" id="add-domain-ip" name="ip_address" maxlength="255" class="block w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-mono transition-all" placeholder="165.101.18.95">
             <p class="text-[11px] text-slate-500 mt-1.5">Isi manual untuk server di balik Cloudflare atau beda IP dari DNS publik. Pisahkan IP dengan koma; kosongkan agar sistem membaca DNS otomatis.</p>
         </div>
     </div>

@@ -47,11 +47,19 @@ class UserManagementController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Validasi gagal: ' . implode(', ', $this->validator->getErrors()));
         }
 
+        $role = $this->request->getPost('role');
+
         $this->userModel->insert([
             'username'   => $username,
             'name'       => $name ?: null,
             'password'   => $this->request->getPost('password'),
-            'role'       => $this->request->getPost('role')
+            'role'       => $role
+        ]);
+
+        $this->sendUserNotification('TAMBAH USER ADMIN', '👤', [
+            ['Username', $username, '🪪'],
+            ['Nama', $name ?: '-', '👤'],
+            ['Role', $role, '🔐'],
         ]);
 
         return redirect()->to('/auth/users')->with('success', 'Pengguna berhasil ditambahkan.');
@@ -99,11 +107,22 @@ class UserManagementController extends BaseController
             'role'       => $this->request->getPost('role')
         ];
 
-        if ($this->request->getPost('password')) {
+        $passwordChanged = (bool) $this->request->getPost('password');
+        if ($passwordChanged) {
             $data['password'] = $this->request->getPost('password');
         }
 
         $this->userModel->update($id, $data);
+
+        $roleInfo = $user['role'] !== $data['role']
+            ? "{$user['role']} → {$data['role']}"
+            : $data['role'];
+
+        $this->sendUserNotification('UBAH USER ADMIN', '✏️', [
+            ['Username', $data['username'], '🪪'],
+            ['Role', $roleInfo, '🔐'],
+            ['Password', $passwordChanged ? 'Diubah' : 'Tetap', '🔑'],
+        ]);
 
         return redirect()->to('/auth/users')->with('success', 'Pengguna berhasil diperbarui.');
     }
@@ -114,8 +133,40 @@ class UserManagementController extends BaseController
             return redirect()->to('/auth/users')->with('error', 'Tidak dapat menghapus akun sendiri.');
         }
 
+        $user = $this->userModel->find($id);
         $this->userModel->delete($id);
+
+        if ($user) {
+            $this->sendUserNotification('HAPUS USER ADMIN', '🗑️', [
+                ['Username', $user['username'] ?? '-', '🪪'],
+                ['Nama', $user['name'] ?: '-', '👤'],
+                ['Role', $user['role'] ?? '-', '🔐'],
+            ]);
+        }
+
         return redirect()->to('/auth/users')->with('success', 'Pengguna berhasil dihapus.');
+    }
+
+    private function sendUserNotification(string $title, string $emoji, array $fields): void
+    {
+        try {
+            $esc = static fn ($val) => htmlspecialchars((string) $val, ENT_NOQUOTES, 'UTF-8');
+            $executor = session()->get('name') ?: (session()->get('username') ?: 'Admin');
+
+            $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
+            $builder->setTitle($title, $emoji);
+
+            foreach ($fields as [$label, $value, $icon]) {
+                $builder->addKeyValue($label, $esc($value), $icon);
+            }
+
+            $builder->addKeyValue('Admin', $esc($executor), '👤');
+
+            $telegram = new \App\Shared\Libraries\TelegramLibrary();
+            $telegram->sendMessage($builder->build());
+        } catch (\Throwable $te) {
+            log_message('error', 'Failed to send Telegram notification for user management: ' . $te->getMessage());
+        }
     }
 }
 

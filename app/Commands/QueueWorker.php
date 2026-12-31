@@ -239,8 +239,8 @@ class QueueWorker extends BaseCommand
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
                 $builder->setTitle('ANTREAN EKSPOR GAGAL', '❌')
                         ->addDivider()
-                        ->addKeyValue('Job', "#{$job['id']} — $type", '📋')
-                        ->addKeyValue('Error', $e->getMessage(), '❌');
+                        ->addKeyValue('Job', "#{$job['id']} ($type)", '📋')
+                        ->addKeyValue('Error', htmlspecialchars($e->getMessage(), ENT_NOQUOTES, 'UTF-8'), '❌');
                 
                 $telegram->sendMessage($builder->build());
                 $jobModel->delete($job['id']);
@@ -267,19 +267,19 @@ class QueueWorker extends BaseCommand
         if ($mode === 'HARIAN') {
             $totalTte = $stats['tte']['success'] ?? 0;
             if ($totalTte > 0) {
-                $builder->addKeyValue('Diperiksa', number_format($totalTte, 0, ',', '.') . ' Akun', '📊');
+                $builder->addKeyValue('Cek', number_format($totalTte, 0, ',', '.') . ' akun', '📊');
             }
         }
 
         // 1. TTE Section (Harian / Bulanan / Penuh)
         $extraMessages = [];
         if (isset($stats['tte']['executed'])) {
-            $extraMessages = $alertService->appendTteReport($builder, $mode, true);
+            $extraMessages = array_merge($extraMessages, $alertService->appendTteReport($builder, $mode, true));
         }
 
         // 2. cPanel / Quota Section (Mingguan / Penuh)
         if (isset($stats['cpanel']['executed'])) {
-            $alertService->appendQuotaReport($builder, true);
+            $extraMessages = array_merge($extraMessages, $alertService->appendQuotaReport($builder, true));
         }
 
         // 3. Pegawai Section (Bulanan / Penuh)
@@ -292,7 +292,7 @@ class QueueWorker extends BaseCommand
 
         // 4. Website Section (Bulanan / Penuh)
         if (isset($stats['website']['executed'])) {
-            $alertService->appendWebExpirationReport($builder, true);
+            $extraMessages = array_merge($extraMessages, $alertService->appendWebExpirationReport($builder, true));
         }
 
         $msg = $builder->build();

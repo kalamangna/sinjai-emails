@@ -65,7 +65,7 @@ class BackupCommand extends BaseCommand
             $this->cleanOldBackups($backupDir, 7);
 
             $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-            $builder->setTitle('BACKUP DATABASE BERHASIL', '✅')
+            $builder->setTitle('BACKUP DATABASE SELESAI', '✅')
                     ->addDivider()
                     ->addKeyValue('File', "<code>{$filename}</code>", '📁')
                     ->addKeyValue('Ukuran', $sizeFormatted, '📊');

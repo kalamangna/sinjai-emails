@@ -50,7 +50,7 @@
                             <i class="fas fa-check-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= $msg === true ? 'Berhasil' : esc($msg) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -62,7 +62,7 @@
                             <i class="fas fa-exclamation-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= esc($err) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -74,7 +74,7 @@
                             <i class="fas fa-info-circle mr-3 text-white"></i>
                             <span class="font-bold text-xs uppercase tracking-wider"><?= esc($info) ?></span>
                         </div>
-                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/50 hover:text-white transition-colors focus:outline-none cursor-pointer" aria-label="Tutup">
+                        <button type="button" onclick="dismissToast(this.closest('[role=\'alert\']'))" class="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer p-0.5" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>
@@ -346,7 +346,7 @@
     </script>
 
     <!-- Flowbite JS (for Modal & interactive UI) -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js" integrity="sha384-1kLJYX46ZnwQlslYwA2oUgv/EzbmdyB4kkcJ7y1lTUYKb8kIKDM0o8JAUE0iBnii" crossorigin="anonymous"></script>
 </body>
 
 </html>

@@ -14,7 +14,7 @@
 <body class="font-sans bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4">
     <main class="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden flex flex-col my-auto">
         <!-- Header Identity -->
-        <div class="bg-slate-800 p-8 text-center relative overflow-hidden shrink-0">
+        <div class="bg-slate-800 p-6 sm:p-8 text-center relative overflow-hidden shrink-0">
             <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
                 <i class="fas fa-fingerprint text-white text-[120px] absolute -right-8 -bottom-8 rotate-12" aria-hidden="true"></i>
             </div>

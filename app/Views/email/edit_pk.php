@@ -13,7 +13,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
         <form action="<?= site_url('email/update_pk/' . $email['user']) ?>" method="post">
             <?= csrf_field() ?>
-            <div class="p-8 space-y-10">
+            <div class="p-5 sm:p-8 space-y-6 sm:space-y-10">
 
                 <!-- Bagian: Informasi Akun -->
                 <div class="space-y-6">
@@ -26,8 +26,8 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-slate-700 mb-1 uppercase tracking-tight">Nama Lengkap</label>
-                            <input type="text" value="<?= esc($email['name']) ?>" class="block w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-500 uppercase cursor-not-allowed" readonly>
+                            <label for="pk-nama-lengkap" class="block text-sm font-medium text-slate-700 mb-1 uppercase tracking-tight">Nama Lengkap</label>
+                            <input type="text" id="pk-nama-lengkap" value="<?= esc($email['name']) ?>" class="block w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-500 uppercase cursor-not-allowed" readonly>
                         </div>
                         <div>
                             <label for="nomor" class="block text-sm font-medium text-slate-700 mb-1 uppercase tracking-tight">Nomor PK</label>
@@ -66,12 +66,12 @@
             </div>
 
             <!-- Tombol Aksi -->
-            <div class="bg-slate-50 px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
+            <div class="bg-slate-50 px-5 sm:px-8 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-200">
                 <a href="<?= site_url('email/detail/' . $email['user']) ?>" class="order-2 sm:order-1 btn btn-outline no-underline">
                     <i class="fas fa-times mr-2"></i> Batal
                 </a>
                 <button type="submit" class="order-1 sm:order-2 btn btn-solid">
-                    <i class="fas fa-save mr-2 text-white/80"></i> Update PK
+                    <i class="fas fa-save mr-2 text-white/80"></i> Perbarui PK
                 </button>
             </div>
         </form>

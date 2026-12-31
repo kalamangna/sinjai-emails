@@ -29,7 +29,7 @@
                 </a>
             <?php endforeach; ?>
         <?php else: ?>
-            <div class="col-span-full bg-white border border-slate-200 rounded-lg p-12 text-center">
+            <div class="col-span-full bg-white border border-slate-200 rounded-lg p-6 sm:p-12 text-center">
                 <p class="text-slate-700 italic text-sm">Belum ada data eselon.</p>
             </div>
         <?php endif; ?>

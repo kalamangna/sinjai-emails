@@ -57,7 +57,7 @@
                             <i class="fas fa-exclamation-circle text-red-600 shrink-0"></i>
                             <span><?= session()->getFlashdata('error') ?></span>
                         </div>
-                        <button onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-700 transition-colors focus:outline-none cursor-pointer p-0.5" aria-label="Tutup">
+                        <button onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded cursor-pointer p-0.5" aria-label="Tutup">
                             <i class="fas fa-times text-xs"></i>
                         </button>
                     </div>

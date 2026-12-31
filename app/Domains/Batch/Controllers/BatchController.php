@@ -322,9 +322,9 @@ class BatchController extends BaseController
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
                 $builder->setTitle($label, $emoji)
                         ->addDivider()
-                        ->addKeyValue('Dieksekusi oleh', "<b>$adminName</b>", '👤')
-                        ->addKeyValue('Berhasil', "<b>$successCount</b> Akun", '✅')
-                        ->addKeyValue('Gagal', "<b>$failCount</b> Akun", '❌');
+                        ->addKeyValue('Admin', $adminName, '👤')
+                        ->addKeyValue('Berhasil', "$successCount akun", '✅')
+                        ->addKeyValue('Gagal', "$failCount akun", '❌');
 
                 $telegram = new \App\Shared\Libraries\TelegramLibrary();
                 $telegram->sendMessage($builder->build());

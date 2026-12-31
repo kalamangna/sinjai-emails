@@ -114,7 +114,7 @@ class AlertService
             $totalParts = count($chunks);
 
             $sectionTitle = $totalParts > 1 
-                ? "TTE Expired: {$count} Akun — Bagian 1 dari {$totalParts}" 
+                ? "TTE Expired: {$count} Akun (Bagian 1/{$totalParts})" 
                 : "TTE Expired: {$count} Akun";
 
             $builder->addSection($sectionTitle, '⚠️');
@@ -123,8 +123,8 @@ class AlertService
             for ($i = 1; $i < $totalParts; $i++) {
                 $partNum = $i + 1;
                 $extraBuilder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $extraBuilder->setTitle("TTE PIMPINAN EXPIRED BAGIAN {$partNum} DARI {$totalParts}", '⚠️')
-                             ->addKeyValue('Total Akun', "{$count} Akun", '📊');
+                $extraBuilder->setTitle("TTE PIMPINAN EXPIRED ({$partNum}/{$totalParts})", '⚠️')
+                             ->addKeyValue('Total', "{$count} akun", '📊');
 
                 $this->addExpiredAccountsToBuilder($extraBuilder, $chunks[$i]);
                 $extraMessages[] = $extraBuilder->build();
@@ -132,7 +132,7 @@ class AlertService
 
             return $extraMessages;
         } else {
-            // Mode Bulanan / Penuh: Tampilkan rekap per unit kerja
+            // Mode Bulanan / Penuh: Tampilkan rekap semua OPD/unit kerja (split aman dari batas 4096 karakter Telegram)
             $grouped = $this->getExpiredTtePegawaiGroupedByUnitKerja();
             if (empty($grouped)) {
                 return [];
@@ -140,24 +140,39 @@ class AlertService
 
             $totalExpired = array_sum(array_column($grouped, 'total'));
             $totalUnits = count($grouped);
+            $chunks = array_chunk($grouped, 40);
+            $totalParts = count($chunks);
 
-            $builder->addSection("TTE Pegawai Expired: {$totalExpired} Akun", '⚠️');
+            $sectionTitle = $totalParts > 1
+                ? "TTE Pegawai Expired: {$totalExpired} Akun ({$totalUnits} OPD, Bagian 1/{$totalParts})"
+                : "TTE Pegawai Expired: {$totalExpired} Akun ({$totalUnits} OPD)";
 
-            $unitLines = [];
-            foreach (array_slice($grouped, 0, 6) as $row) {
-                $unitName = htmlspecialchars(mb_strtoupper(trim($row['unit_name'])), ENT_NOQUOTES, 'UTF-8');
-                $total = (int)$row['total'];
-                $unitLines[] = "🏛️ <b>{$unitName}</b>: {$total} Akun";
+            $builder->addSection($sectionTitle, '⚠️');
+            $builder->addText($this->formatExpiredUnitLines($chunks[0]));
+
+            for ($i = 1; $i < $totalParts; $i++) {
+                $partNum = $i + 1;
+                $extraBuilder = new \App\Shared\Libraries\TelegramMessageBuilder();
+                $extraBuilder->setTitle("TTE PEGAWAI EXPIRED ({$partNum}/{$totalParts})", '⚠️')
+                             ->addKeyValue('Total', "{$totalExpired} akun ({$totalUnits} OPD)", '📊')
+                             ->addText($this->formatExpiredUnitLines($chunks[$i]));
+                $extraMessages[] = $extraBuilder->build();
             }
 
-            $builder->addText(implode("\n", $unitLines));
-
-            if ($totalUnits > 6) {
-                $builder->addText("<i>...dan " . ($totalUnits - 6) . " unit kerja lainnya.</i>");
-            }
-
-            return [];
+            return $extraMessages;
         }
+    }
+
+    private function formatExpiredUnitLines(array $rows): string
+    {
+        $unitLines = [];
+        foreach ($rows as $row) {
+            $unitName = htmlspecialchars(mb_strtoupper(trim($row['unit_name'])), ENT_NOQUOTES, 'UTF-8');
+            $total = (int)$row['total'];
+            $unitLines[] = "🏛️ <b>{$unitName}</b>: {$total} akun";
+        }
+
+        return implode("\n", $unitLines);
     }
 
     private function addExpiredAccountsToBuilder(\App\Shared\Libraries\TelegramMessageBuilder $builder, array $accounts): void
@@ -194,18 +209,41 @@ class AlertService
         }
     }
 
-    public function appendQuotaReport(\App\Shared\Libraries\TelegramMessageBuilder $builder, bool $isSummary = false)
+    public function appendQuotaReport(\App\Shared\Libraries\TelegramMessageBuilder $builder, bool $isSummary = false): array
     {
         $highUsage = $this->getHighQuotaAccounts(90.0);
         $count = count($highUsage);
 
         if ($count === 0) {
-            return;
+            return [];
         }
 
-        $builder->addSection("Kuota Kritis ($count Akun)", "⚠️");
+        // Split per 10 akun agar tetap rapi dan aman di bawah batas 4096 karakter Telegram
+        $chunks = array_chunk($highUsage, 10);
+        $totalParts = count($chunks);
+        $sectionTitle = $totalParts > 1
+            ? "Kuota Kritis ($count Akun, Bagian 1/{$totalParts})"
+            : "Kuota Kritis ($count Akun)";
 
-        foreach (array_slice($highUsage, 0, 5) as $acc) {
+        $builder->addSection($sectionTitle, "⚠️");
+        $this->addQuotaAccountsToBuilder($builder, $chunks[0]);
+
+        $extraMessages = [];
+        for ($i = 1; $i < $totalParts; $i++) {
+            $partNum = $i + 1;
+            $extraBuilder = new \App\Shared\Libraries\TelegramMessageBuilder();
+            $extraBuilder->setTitle("KUOTA EMAIL (&gt;90%) ({$partNum}/{$totalParts})", '⚠️')
+                         ->addKeyValue('Total', "{$count} akun", '📊');
+            $this->addQuotaAccountsToBuilder($extraBuilder, $chunks[$i]);
+            $extraMessages[] = $extraBuilder->build();
+        }
+
+        return $extraMessages;
+    }
+
+    private function addQuotaAccountsToBuilder(\App\Shared\Libraries\TelegramMessageBuilder $builder, array $accounts): void
+    {
+        foreach ($accounts as $acc) {
             $name = htmlspecialchars(mb_strtoupper(trim($acc['name'] ?? $acc['email'])), ENT_NOQUOTES, 'UTF-8');
             $percent = round($acc['diskusedpercent_float'], 1);
             $used = htmlspecialchars($acc['humandiskused'] ?? '', ENT_NOQUOTES, 'UTF-8');
@@ -219,24 +257,43 @@ class AlertService
 
             $builder->addText(implode("\n", $lines));
         }
-
-        if ($count > 5) {
-            $builder->addText("<i>...dan " . ($count - 5) . " akun lainnya.</i>");
-        }
     }
 
-    public function appendWebExpirationReport(\App\Shared\Libraries\TelegramMessageBuilder $builder, bool $isSummary = false)
+    public function appendWebExpirationReport(\App\Shared\Libraries\TelegramMessageBuilder $builder, bool $isSummary = false): array
     {
         $expiring = $this->getExpiringWebsites(30);
         $count = count($expiring);
 
         if ($count === 0) {
-            return;
+            return [];
         }
 
-        $builder->addSection("Domain Expired &lt;30 Hari ($count Web)", "🌐");
+        // Split per 15 website agar tetap rapi dan aman di bawah batas 4096 karakter Telegram
+        $chunks = array_chunk($expiring, 15);
+        $totalParts = count($chunks);
+        $sectionTitle = $totalParts > 1
+            ? "Domain Expired &lt;30 Hari ($count Web, Bagian 1/{$totalParts})"
+            : "Domain Expired &lt;30 Hari ($count Web)";
 
-        foreach (array_slice($expiring, 0, 5) as $web) {
+        $builder->addSection($sectionTitle, "🌐");
+        $this->addWebExpirationsToBuilder($builder, $chunks[0]);
+
+        $extraMessages = [];
+        for ($i = 1; $i < $totalParts; $i++) {
+            $partNum = $i + 1;
+            $extraBuilder = new \App\Shared\Libraries\TelegramMessageBuilder();
+            $extraBuilder->setTitle("DOMAIN EXPIRED (&lt;30 HARI) ({$partNum}/{$totalParts})", '🌐')
+                         ->addKeyValue('Total', "{$count} website", '📊');
+            $this->addWebExpirationsToBuilder($extraBuilder, $chunks[$i]);
+            $extraMessages[] = $extraBuilder->build();
+        }
+
+        return $extraMessages;
+    }
+
+    private function addWebExpirationsToBuilder(\App\Shared\Libraries\TelegramMessageBuilder $builder, array $websites): void
+    {
+        foreach ($websites as $web) {
             $domain = htmlspecialchars($web['domain'] ?? '', ENT_NOQUOTES, 'UTF-8');
             $sisa = (int)$web['sisa_hari'];
             $sisaText = $sisa <= 0 ? 'Expired' : "Sisa {$sisa} hari";
@@ -246,9 +303,13 @@ class AlertService
 
             $builder->addText(implode("\n", $lines));
         }
+    }
 
-        if ($count > 5) {
-            $builder->addText("<i>...dan " . ($count - 5) . " website lainnya.</i>");
+    private function sendExtraMessages(array $extraMessages): void
+    {
+        foreach ($extraMessages as $extraMsg) {
+            sleep(1);
+            $this->telegram->sendMessage($extraMsg);
         }
     }
 
@@ -264,8 +325,9 @@ class AlertService
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
                 $builder->setTitle('KUOTA EMAIL (&gt;90%)', '⚠️')
                         ->addDivider();
-                $this->appendQuotaReport($builder);
+                $extraMessages = $this->appendQuotaReport($builder);
                 $this->telegram->sendMessage($builder->build());
+                $this->sendExtraMessages($extraMessages);
             } else {
                 if (is_cli()) CLI::write('No high usage accounts found.', 'green');
             }
@@ -287,7 +349,7 @@ class AlertService
                     $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
                     $builder->setTitle('TTE PIMPINAN EXPIRED', '🔏')
                             ->addDivider()
-                            ->addText("✅ Seluruh TTE pimpinan dalam kondisi aman.");
+                            ->addText("✅ Tidak ada TTE pimpinan expired.");
                     $this->telegram->sendMessage($builder->build());
                 }
                 return;
@@ -299,13 +361,7 @@ class AlertService
                     ->addDivider();
             $extraMessages = $this->appendTteReport($builder);
             $this->telegram->sendMessage($builder->build());
-
-            if (!empty($extraMessages)) {
-                foreach ($extraMessages as $extraMsg) {
-                    sleep(1);
-                    $this->telegram->sendMessage($extraMsg);
-                }
-            }
+            $this->sendExtraMessages($extraMessages);
 
         } catch (\Throwable $e) {
             if (is_cli()) CLI::error('Error checking TTE expired alerts: ' . $e->getMessage());
@@ -324,8 +380,9 @@ class AlertService
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
                 $builder->setTitle('DOMAIN EXPIRED (&lt;30 HARI)', '🌐')
                         ->addDivider();
-                $this->appendWebExpirationReport($builder);
+                $extraMessages = $this->appendWebExpirationReport($builder);
                 $this->telegram->sendMessage($builder->build());
+                $this->sendExtraMessages($extraMessages);
             } else {
                 if (is_cli()) CLI::write('No expiring website domains found.', 'green');
             }

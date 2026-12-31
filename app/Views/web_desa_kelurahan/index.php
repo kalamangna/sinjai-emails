@@ -41,7 +41,7 @@
         </div>
 
         <div class="flex items-center gap-2 w-full lg:w-auto">
-            <a href="<?= site_url('web_desa_kelurahan/export_pdf') ?>" target="_blank" class="flex-1 lg:flex-none btn btn-outline no-underline">
+            <a href="<?= site_url('web_desa_kelurahan/export_pdf') ?>" target="_blank" rel="noopener noreferrer" class="flex-1 lg:flex-none btn btn-outline no-underline">
                 <i class="fas fa-file-pdf mr-2"></i> Export PDF
             </a>
             <?php if (in_array(session()->get('role'), ['super_admin', 'admin'])): ?>
@@ -130,7 +130,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                             <i class="fas fa-search text-xs"></i>
                         </span>
-                        <input type="text" id="search-input" class="block w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all h-[40px]" placeholder="Cari...">
+                        <input type="text" id="search-input" class="block w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-slate-700 text-sm text-slate-800 placeholder-slate-400 font-medium transition-all h-[40px]" placeholder="Cari domain, desa, atau kelurahan...">
                     </div>
                 </div>
 
@@ -208,7 +208,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 <?php if (!empty($web['domain'])): ?>
-                                    <a href="http://<?= esc($web['domain']) ?>" target="_blank" class="text-slate-700 hover:underline text-xs font-medium block">
+                                    <a href="http://<?= esc($web['domain']) ?>" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:underline text-xs font-medium block">
                                         <?= esc($web['domain']) ?>
                                     </a>
                                 <?php endif; ?>
@@ -253,7 +253,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <?php if ($web['dikelola_kominfo'] === 'YA'): ?>
-                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-100 text-slate-700 border-transparent cursor-help" data-tooltip-target="tooltip-kominfo-<?= $web['id'] ?>">
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-100 text-blue-800 border-transparent cursor-help" data-tooltip-target="tooltip-kominfo-<?= $web['id'] ?>">
                                         <i class="fas fa-check text-[10px]"></i>
                                     </span>
                                     <div id="tooltip-kominfo-<?= $web['id'] ?>" role="tooltip" class="absolute z-10 invisible inline-block px-2.5 py-1 text-[10px] font-bold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip" x-cloak>
@@ -290,7 +290,7 @@
                                 <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                     <i class="fas fa-search text-slate-300 text-lg"></i>
                                 </div>
-                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Website desa atau kelurahan tidak ditemukan</span>
                             </div>
                         </td>
                     </tr>
@@ -301,7 +301,7 @@
                                 <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
                                     <i class="fas fa-search text-slate-300 text-lg"></i>
                                 </div>
-                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Data tidak ditemukan</span>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">Website desa atau kelurahan tidak ditemukan</span>
                             </div>
                         </td>
                     </tr>
@@ -317,7 +317,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@8.10.2" integrity="sha384-mp9eyDKes5DLPKVHJH19q2dLBz04F6s92W+NqH1HNtvMrWaCg4+wkn5VBp0ShP/L" crossorigin="anonymous"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         // Initialize Choices.js for Filter Form Dropdowns

@@ -53,7 +53,7 @@ class TrashController extends BaseController
             // Send Telegram Notification
             try {
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $builder->setTitle('AKUN DIPULIHKAN', '✅')
+                $builder->setTitle('AKUN PULIH', '✅')
                         ->addDivider()
                         ->addUserProfile(
                             $email['name'] ?? '',
@@ -98,7 +98,7 @@ class TrashController extends BaseController
             // Send Telegram Notification
             try {
                 $builder = new \App\Shared\Libraries\TelegramMessageBuilder();
-                $builder->setTitle('AKUN DIHAPUS PERMANEN', '🔥')
+                $builder->setTitle('HAPUS PERMANEN AKUN', '🔥')
                         ->addDivider()
                         ->addUserProfile(
                             $email['name'] ?? '',
